@@ -1036,6 +1036,134 @@ td.esc-trav{background:rgba(255,106,19,.05)}
 .bomba-baixo{border-color:var(--red)!important}
 .bomba-baixo .kval{color:var(--red)}
 .pill.p-info{color:var(--blue);border-color:var(--blue)}
+
+/* ===== formato novo (nov/2026) — o mesmo do Comercial (referência Maven) =====
+   Ícones de traço no menu (todas as telas). No computador, o Painel ganha: brilho leve da cor da área no topo,
+   saudação grande, ferramentas do topo numa pílula; as Rotas de hoje continuam em cima; logo depois delas (antes do mapa)
+   vêm o cartão de ações em bolinhas, os números rápidos e "Para fazer hoje".
+   O celular não muda nesta etapa. */
+.side-ico svg{width:18px;height:18px;display:block;margin:0 auto}
+.side-ico.logo-mini svg{width:22px;height:22px}
+.acoes-cel,#pn-fazer,#pn-res{display:none}
+.hj-card{padding:17px 18px}
+.hj-tit{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hj-tit a{font-size:12.5px;font-weight:600;color:var(--primary);text-decoration:none;cursor:pointer}
+.hj-it{display:flex;align-items:center;gap:12px;width:100%;padding:9px 6px;border:0;border-top:1px solid var(--border);background:none;
+       color:var(--text);font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.hj-it:first-of-type{border-top:0}
+.hj-it:hover{background:var(--card-2)}
+.hj-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hj-ic svg{width:18px;height:18px}
+.hj-ic.bad{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.hj-ic.warn{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.hj-ic.info{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.hj-ic.ok{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.hj-it b{display:block;font-size:13.5px;font-weight:600}
+.hj-it small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.hj-it .seta{margin-left:auto;color:var(--muted)}
+@media(min-width:901px){
+  html[data-mc] body[data-pg="painel"]{
+    background:radial-gradient(70% 380px at 62% -90px, rgba(var(--area-rgb),.24) 0%, rgba(var(--area-rgb),.07) 50%, rgba(var(--area-rgb),0) 78%) no-repeat, var(--bg)}
+  html[data-mc][data-theme="light"] body[data-pg="painel"]{
+    background:radial-gradient(70% 380px at 62% -90px, rgba(var(--area-rgb),.14) 0%, rgba(var(--area-rgb),0) 75%) no-repeat, var(--bg)}
+  /* topo: saudação grande à esquerda, ferramentas numa pílula só à direita; o "+ Lançar" vai para as bolinhas */
+  body[data-pg="painel"] .topbar h1{font-size:28px;font-weight:800;letter-spacing:-.7px}
+  body[data-pg="painel"] .topbar .h1sub{font-size:14px}
+  body[data-pg="painel"] .topbar .top-r{gap:2px!important;height:46px;padding:0 12px 0 6px;border-radius:23px;border:1px solid var(--border);background:var(--card);flex-wrap:nowrap!important}
+  body[data-pg="painel"] .topbar .top-r > .btn{height:34px;border-radius:17px;margin-right:4px}
+  body[data-pg="painel"] .topbar .top-r .luabtn,body[data-pg="painel"] .topbar .top-r .warnbtn{width:36px;height:36px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:50%}
+  body[data-pg="painel"] .topbar .top-r .luabtn:hover,body[data-pg="painel"] .topbar .top-r .warnbtn:hover{background:var(--card-2)!important}
+  body[data-pg="painel"] .topbar .top-r .warnbtn{display:flex;align-items:center;justify-content:center;padding:0}
+  body[data-pg="painel"] .topbar .top-r #freshness{padding-left:6px}
+  /* Rotas de hoje em cima, largura total; depois, duas colunas: ações à esquerda, "Para fazer hoje" à direita; o resto em largura total */
+  body[data-pg="painel"] #page-painel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  body[data-pg="painel"] #page-painel > *{grid-column:1 / -1;min-width:0}
+  body[data-pg="painel"] #page-painel > .pn-esq{grid-column:1;margin:6px 0 18px;display:flex;flex-direction:column;gap:14px}
+  body[data-pg="painel"] .pn-esq .acoes-cel{display:block}
+  body[data-pg="painel"] #page-painel > #pn-fazer{display:block;grid-column:2;margin:6px 0 18px}
+  body[data-pg="painel"] #pn-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  body[data-pg="painel"] .pn-r{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:20px;border:1px solid var(--border);
+     background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;min-width:0}
+  body[data-pg="painel"] .pn-r:hover{border-color:var(--muted)}
+  body[data-pg="painel"] .pn-rl{font-size:12px;color:var(--muted);font-weight:600}
+  body[data-pg="painel"] .pn-rv{font-size:22px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+  body[data-pg="painel"] .pn-rh{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body[data-pg="painel"] .ac-aba{display:flex;justify-content:space-between;align-items:flex-start;width:calc(100% - 24px);margin:0 12px;height:42px;padding:10px 16px 0;
+     border-radius:16px 16px 0 0;border:1px solid var(--border);border-bottom:0;background:var(--card-2);box-shadow:inset 0 2px 0 var(--primary);
+     color:var(--text);font:600 13.5px 'Archivo',sans-serif;cursor:pointer}
+  body[data-pg="painel"] .ac-aba span:last-child{color:var(--muted);font-weight:600}
+  body[data-pg="painel"] .ac-card{display:flex;justify-content:space-around;margin-top:-12px;position:relative;border-radius:20px;background:var(--card);border:1px solid var(--border);padding:15px 4px 13px;box-shadow:var(--shadow)}
+  body[data-pg="painel"] .ac-b{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--text);font:600 12.5px 'Archivo',sans-serif;cursor:pointer;width:84px;padding:0}
+  body[data-pg="painel"] .ac-b i{width:48px;height:48px;border-radius:50%;background:var(--card-2);display:flex;align-items:center;justify-content:center;color:var(--text);transition:transform .12s}
+  body[data-pg="painel"] .ac-b:hover i{transform:translateY(-2px)}
+  body[data-pg="painel"] .ac-b.p i{background:var(--primary);color:#fff;box-shadow:0 8px 20px var(--prim-sombra)}
+  /* cartões mais arredondados, como no Comercial */
+  body[data-pg="painel"] .card{border-radius:20px}
+  body[data-pg="painel"] .hj-card{padding:20px 22px}
+  body[data-pg="painel"] .hj-tit{font-size:16.5px}
+}
+
+/* ===== PADRÃO DE TELAS (regra de todos os apps, nov/2026) =====
+   - tabela: a linha do cabeçalho fica presa no topo enquanto a PÁGINA rola; nada de rolagem dentro da lista
+     (lista longa mostra um pedaço e "Mostrar mais"); o texto quebra na célula em vez de rolar de lado;
+   - notebook (até 1400px): menu encolhido (ver pinPadrao) e filtros mais compactos;
+   - monitor comum, inclusive Full HD: largura toda; só acima de 2400px o conteúdo ganha largura máxima;
+   - menu encolhido: ícone centralizado e contador no canto do ícone;
+   - celular: abas embaixo numa pílula e "Mais" com as outras telas. */
+.mais-w{text-align:center;margin:12px 0 18px}
+.err-leit{margin:0 0 14px;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.45;
+  background:color-mix(in srgb,var(--red) 12%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);color:var(--text)}
+#tab-mais{display:none}
+main{overflow-x:clip}
+@media(min-width:901px){
+  .page .tscroll{overflow:visible!important;max-height:none!important}
+  .page .tw{overflow:clip}
+  .page table thead th{position:sticky;top:0;z-index:3;background:var(--card-2);box-shadow:inset 0 -1px 0 var(--border)}
+  .page td{white-space:normal}
+  .page td.r,.page td.num,.page td.mono,.page th{white-space:nowrap}
+  .navbtn{position:relative}
+  html[data-pal="brasa"] .side:not(.pin):not(:hover) .navbtn .cnt{display:block;position:absolute;top:2px;right:6px;margin:0;min-width:15px;height:15px;line-height:15px;font-size:9.5px;padding:0 3px}
+}
+@media (max-width:1400px) and (min-width:901px){
+  main{padding:18px 20px 50px}
+  .tools{gap:7px;margin-bottom:12px}
+  .tools input,.tools select{min-width:118px;font-size:13px}
+  .kpis{gap:10px}
+  .kpis .card{padding:13px 15px}
+  .kval{font-size:20px}
+}
+@media (min-width:2400px){ .shell>main > *{max-width:2100px;margin-left:auto;margin-right:auto} }
+@media(max-width:900px){
+  .side,.side:hover,.side.pin{position:fixed!important;top:auto!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:auto!important;height:auto!important;flex-direction:row!important;overflow:visible!important;gap:3px!important;justify-content:space-between;align-items:center;
+    padding:7px!important;border:none!important;border-radius:30px;background:#232327!important;z-index:800;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)!important}
+  .side-logo,.side-sec,.side-foot,.pinbtn,.cobli-card{display:none!important}
+  .side .navbtn:not(.tab-cel){display:none!important}
+  #tab-mais{display:flex!important}
+  .side .navbtn{position:relative;flex:1 1 40px;width:auto!important;max-width:52px;min-width:40px;min-height:46px;gap:6px!important;border-radius:23px!important;
+    color:#c9c9cf!important;padding:0!important;justify-content:center;box-shadow:none!important;background:transparent}
+  .side .navbtn .lbl{display:none!important}
+  .side .navbtn.on{flex:0 0 auto;max-width:none;background:var(--primary)!important;color:#fff!important;padding:0 14px!important}
+  .side .navbtn.on .lbl{display:inline!important;font-size:13.5px;font-weight:700}
+  .side .navbtn .side-ico{width:auto;flex:none;margin:0}
+  .side .navbtn .side-ico svg{width:21px;height:21px}
+  .side .navbtn .cnt{position:absolute;top:2px;right:2px;margin:0;min-width:15px;height:15px;line-height:15px;font-size:9.5px;padding:0 3px}
+  .shell>main,.side.pin ~ main,main{margin-left:0!important;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  #mc-voltar-hub{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+  .modal-host .mask,#modal-host .mask{z-index:1000}
+}
+.mais-fundo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:900}
+.mais-fundo.show{display:block}
+.mais-sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--card);border-top:1px solid var(--border);
+  border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:var(--sombra-pop,0 -10px 30px rgba(0,0,0,.4));max-height:85vh;overflow-y:auto}
+.mais-sheet.show{display:block}
+.mais-h{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 4px 10px}
+.mais-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mais-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px;border-radius:14px;background:var(--card-2);
+  border:1px solid var(--border);color:var(--text);font:600 12.5px 'Archivo',sans-serif;cursor:pointer;text-align:center}
+.mais-it.on{border-color:var(--primary);color:var(--primary)}
+.mais-it svg{width:22px;height:22px}
+.mais-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 4px 0;font-size:13px;color:var(--muted)}
 </style>
 <!-- base visual comum dos apps (cores, fonte, aviso ⚠): raiz do hub -->
 <link rel="stylesheet" href="https://monte-castelo-ind.github.io/mc-base.css?v=1">
@@ -1087,30 +1215,31 @@ td.esc-trav{background:rgba(255,106,19,.05)}
 <div class="shell">
   <nav class="side" id="sidebar">
     <button class="pinbtn" onclick="togglePin(event)" title="Fixar menu aberto">◨</button>
-    <div class="side-logo">
-      <span class="side-ico logo-mini">⛟</span>
+    <div class="side-logo" onclick="location.href='https://monte-castelo-ind.github.io/'" title="Voltar para a lista de apps" style="cursor:pointer">
+      <span class="side-ico logo-mini"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span>
       <div class="brand-logo-box"></div>
       <div class="brand-cap">Frota</div>
     </div>
     <div class="side-sec lbl">Menu</div>
-    <button class="navbtn on gestao-only" data-p="painel" onclick="nav('painel')"><span class="side-ico">◷</span><span class="lbl">Painel</span></button>
-    <button class="navbtn" data-p="veiculos" onclick="nav('veiculos')"><span class="side-ico">⛟</span><span class="lbl">Veículos</span></button>
-    <button class="navbtn" data-p="mov" onclick="nav('mov')"><span class="side-ico">⇅</span><span class="lbl">Lançamentos</span></button>
-    <button class="navbtn" data-p="chk" onclick="nav('chk')"><span class="side-ico">☑</span><span class="lbl">Checklist</span><span class="cnt" id="cntChk" style="display:none">0</span></button>
-    <button class="navbtn" data-p="docs" onclick="nav('docs')"><span class="side-ico">▣</span><span class="lbl">Documentos</span></button>
-    <button class="navbtn" data-p="estoque" onclick="nav('estoque')"><span class="side-ico">◉</span><span class="lbl">Pneus e óleos</span></button>
-    <button class="navbtn" data-p="bomba" onclick="nav('bomba')"><span class="side-ico">🛢</span><span class="lbl">Bomba de diesel</span></button>
-    <button class="navbtn gestao-only" data-p="custos" onclick="nav('custos')"><span class="side-ico">◷</span><span class="lbl">Custos e consumo</span></button>
+    <button class="navbtn tab-cel on gestao-only" data-p="painel" onclick="nav('painel')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span><span class="lbl">Painel</span></button>
+    <button class="navbtn tab-cel" data-p="veiculos" onclick="nav('veiculos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><span class="lbl">Veículos</span></button>
+    <button class="navbtn tab-cel" data-p="mov" onclick="nav('mov')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="lbl">Lançamentos</span></button>
+    <button class="navbtn tab-cel" data-p="chk" onclick="nav('chk')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span><span class="lbl">Checklist</span><span class="cnt" id="cntChk" style="display:none">0</span></button>
+    <button class="navbtn" data-p="docs" onclick="nav('docs')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="lbl">Documentos</span></button>
+    <button class="navbtn" data-p="estoque" onclick="nav('estoque')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><span class="lbl">Pneus e óleos</span></button>
+    <button class="navbtn" data-p="bomba" onclick="nav('bomba')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg></span><span class="lbl">Bomba de diesel</span></button>
+    <button class="navbtn gestao-only" data-p="custos" onclick="nav('custos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lbl">Custos e consumo</span></button>
     <div class="side-sec lbl">Expedição</div>
-    <button class="navbtn" data-p="caixas" onclick="nav('caixas')"><span class="side-ico">▤</span><span class="lbl">Caixas Conversor</span></button>
-    <button class="navbtn cobli-only" data-p="cobli" onclick="nav('cobli')" style="display:none"><span class="side-ico">⇪</span><span class="lbl">Cobli Conversor</span></button>
+    <button class="navbtn" data-p="caixas" onclick="nav('caixas')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span><span class="lbl">Caixas Conversor</span></button>
+    <button class="navbtn cobli-only" data-p="cobli" onclick="nav('cobli')" style="display:none"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><span class="lbl">Cobli Conversor</span></button>
     <div class="side-sec lbl">Rotas</div>
-    <button class="navbtn gestao-only" data-p="roteirizar" onclick="nav('roteirizar')"><span class="side-ico">⤳</span><span class="lbl">Roteirizar</span></button>
-    <button class="navbtn gestao-only" data-p="rotashist" onclick="nav('rotashist')"><span class="side-ico">◴</span><span class="lbl">Histórico de rotas</span></button>
-    <button class="navbtn gestao-only" data-p="escala" onclick="nav('escala')"><span class="side-ico">⇄</span><span class="lbl">Escala da semana</span></button>
-    <button class="navbtn admin-only" data-p="territorios" onclick="nav('territorios')" style="display:none"><span class="side-ico">◈</span><span class="lbl">Territórios</span></button>
+    <button class="navbtn gestao-only" data-p="roteirizar" onclick="nav('roteirizar')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 16v-5a3 3 0 0 1 3-3h7M18 8v5a3 3 0 0 1-3 3H8"/></svg></span><span class="lbl">Roteirizar</span></button>
+    <button class="navbtn gestao-only" data-p="rotashist" onclick="nav('rotashist')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></span><span class="lbl">Histórico de rotas</span></button>
+    <button class="navbtn gestao-only" data-p="escala" onclick="nav('escala')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 10h18M8 3v4M16 3v4"/></svg></span><span class="lbl">Escala da semana</span></button>
+    <button class="navbtn admin-only" data-p="territorios" onclick="nav('territorios')" style="display:none"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="lbl">Territórios</span></button>
     <div class="side-sec lbl">Ajustes</div>
-    <button class="navbtn config-only" data-p="config" onclick="nav('config')"><span class="side-ico">⚙</span><span class="lbl">Configurações</span></button>
+    <button class="navbtn config-only" data-p="config" onclick="nav('config')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"/></svg></span><span class="lbl">Configurações</span></button>
+    <button class="navbtn tab-cel" id="tab-mais" onclick="abrirMais()"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="lbl">Mais</span></button>
     <div class="side-foot">
       <div class="cobli-card cobli-only" style="display:none">
         <b>Carga para o Cobli</b>
@@ -1130,7 +1259,7 @@ td.esc-trav{background:rgba(255,106,19,.05)}
   <main>
     <div class="topbar">
       <div><h1 id="ptitle">Veículos</h1><div class="h1sub" id="psub">—</div></div>
-      <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap">
+      <div class="top-r" style="display:flex;align-items:center;gap:11px;flex-wrap:wrap">
         <button class="btn btn-sm frota-mov" onclick="abrirLancEscolha()">+ Lançar</button>
         <div class="warnwrap" id="warnWrap">
           <button class="warnbtn" id="warnBtn" onclick="toggleAvisos(event)" title="Pendências">&#9888;<span class="warnbadge" id="warnBadge">0</span></button>
@@ -1144,6 +1273,19 @@ td.esc-trav{background:rgba(255,106,19,.05)}
     <!-- PAINEL -->
     <div class="page on" id="page-painel">
       <div id="rhBox"></div>
+      <div class="pn-esq">
+      <div class="acoes-cel">
+        <button class="ac-aba" onclick="nav('veiculos')"><span>Minha frota ›</span><span id="ac-aba-n"></span></button>
+        <div class="ac-card">
+          <button class="ac-b p frota-mov" onclick="abrirLancEscolha()"><i><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>Lançar</button>
+          <button class="ac-b frota-mov" onclick="abrirLanc('abastecimento',null,{ origem:'posto' })"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg></i>Abastecer</button>
+          <button class="ac-b" onclick="nav('chk')"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></i>Checklist</button>
+          <button class="ac-b" onclick="nav('roteirizar')"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 16v-5a3 3 0 0 1 3-3h7M18 8v5a3 3 0 0 1-3 3H8"/></svg></i>Roteirizar</button>
+        </div>
+      </div>
+      <div class="pn-res" id="pn-res"></div>
+      </div>
+      <div class="card hj-card" id="pn-fazer"></div>
       <section id="rhMapaSec" class="rh-mapa-sec" style="display:none">
         <div class="rh-cab"><h2>Mapa da frota agora</h2><span class="rh-sub" id="rhMapaInfo"></span>
           <span class="tools rh-mapa-tools" id="rhMapaCtr">
@@ -1240,7 +1382,7 @@ td.esc-trav{background:rgba(255,106,19,.05)}
         <button class="btn btn-sm btn-ghost" onclick="exportarMov()" style="margin-left:auto">⤓ CSV</button>
       </div>
       <div class="grid kpis" id="mk"></div>
-      <div class="tw" style="margin-top:13px"><div class="tscroll"><table id="tbl-mov"></table></div></div>
+      <div class="tw" style="margin-top:13px"><div class="tscroll"><table id="tbl-mov"></table></div></div><div id="mov-mais"></div>
     </div>
 
     <!-- CHECKLIST -->
@@ -1266,7 +1408,7 @@ td.esc-trav{background:rgba(255,106,19,.05)}
       <div class="tw"><div class="tscroll" style="max-height:300px"><table id="ck-semana"></table></div></div>
 
       <div class="sect">Histórico</div>
-      <div class="tw"><div class="tscroll" style="max-height:340px"><table id="ck-hist"></table></div></div>
+      <div class="tw"><div class="tscroll" style="max-height:340px"><table id="ck-hist"></table></div></div><div id="ck-mais"></div>
     </div>
 
     <!-- DOCUMENTOS -->
@@ -1733,12 +1875,19 @@ window.togglePin=function(e){
   try{ localStorage.setItem('mc_frota_pin',on?'1':'0'); }catch(err){}
   pintarPin(on);
 };
+/* padrão dos apps: sem escolha da pessoa, quem decide é a tela — notebook (até 1400px) abre com o menu
+   encolhido (só ícones), monitor maior abre fixo. A escolha no botão ⇤/⇥ fica guardada em mc_frota_pin. */
+function pinPadrao(){ return window.innerWidth>1400; }
 (function(){
-  var on=true;                                    /* padrão: menu fixo, aberto; suspenso só para quem escolher */
-  try{ on=(localStorage.getItem('mc_frota_pin')!=='0'); }catch(e){}
+  var v=null; try{ v=localStorage.getItem('mc_frota_pin'); }catch(e){}
+  var on = v===null ? pinPadrao() : v!=='0';
   var s=document.getElementById('sidebar');
-  if(s && on) s.classList.add('pin');
+  if(s) s.classList.toggle('pin', on);
   pintarPin(on);
+  window.addEventListener('resize', function(){
+    var w=null; try{ w=localStorage.getItem('mc_frota_pin'); }catch(e){}
+    if(w===null){ var sb=document.getElementById('sidebar'), o=pinPadrao(); if(sb && sb.classList.contains('pin')!==o){ sb.classList.toggle('pin',o); pintarPin(o); } }
+  });
 })();
 
 window.nav=function(p){
@@ -1751,6 +1900,7 @@ window.nav=function(p){
   document.querySelectorAll('.page').forEach(function(el){ el.classList.remove('on'); });
   var pg=document.getElementById('page-'+p); if(pg) pg.classList.add('on');
   document.querySelectorAll('.navbtn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p')===p); });
+  var tm=document.getElementById('tab-mais'); if(tm) tm.classList.toggle('on', ['painel','veiculos','mov','chk'].indexOf(p)<0);
   document.getElementById('ptitle').textContent=TITLES[p][0];
   document.getElementById('psub').textContent=TITLES[p][1];
   try{ localStorage.setItem('mc_frota_page',p); }catch(e){}
@@ -5674,7 +5824,15 @@ window.setMenuTopo=function(on){
 };
 /* menu no topo desligado na Logística: o padrão dela é o menu lateral com seções */
 
+/* listas longas (padrão dos apps): mostra um pedaço e "Mostrar mais (N)" no fim; nunca corta sem avisar */
+var LIM={ mov:200, chk:100, bomba:150, rhaCli:100 };
+window.LIM=LIM;
+function maisBtn(total, chave, passo, fn){
+  var resto=total-LIM[chave];
+  return resto>0 ? '<div class="mais-w"><button class="btn btn-ghost" onclick="LIM.'+chave+'+='+passo+';'+fn+'">Mostrar mais ('+resto.toLocaleString('pt-BR')+')</button></div>' : '';
+}
 function render(){
+  document.body.setAttribute('data-pg', pagina);   /* o formato novo do Painel vale só nele */
   setTimeout(function(){ if(window.menuTopoAtualizar) menuTopoAtualizar(); },0);
   if(!veiculos && !movs) return;
   if(ultimaCarga) document.getElementById('freshness').textContent='Dados de '+ultimaCarga;
@@ -5861,7 +6019,7 @@ function renderChk(){
   });
   var hh='<thead><tr><th>Semana</th><th>Data</th><th>Veículo</th><th class="r">Km</th><th class="r">Itens</th><th class="r">Reprovados</th><th class="r">Abertos</th><th>Quem</th></tr></thead><tbody>';
   if(!hist.length) hh+='<tr><td colspan="8" class="empty">Nenhum checklist no período.</td></tr>';
-  hist.slice(0,200).forEach(function(c){
+  hist.slice(0,LIM.chk).forEach(function(c){
     var itens=(c.itens||[]);
     var nrep=itens.filter(function(x){ return x.ok===false; }).length;
     var abertos=itens.filter(function(x){ return x.ok===false && !(c.resolvidos||{})[x.id]; }).length;
@@ -5876,6 +6034,7 @@ function renderChk(){
       '<td style="color:var(--muted);font-size:11.5px">'+esc(String(c.quem||'').split('@')[0])+'</td></tr>';
   });
   document.getElementById('ck-hist').innerHTML=hh+'</tbody>';
+  var cm=document.getElementById('ck-mais'); if(cm) cm.innerHTML=maisBtn(hist.length,'chk',100,'render()');
   document.getElementById('psub').textContent=feitos.length+' de '+at.length+' feitos · '+pend.length+' pendência(s)';
 }
 
@@ -6281,7 +6440,7 @@ function rhCartao(r){
     : r.ultima ? 'Última entrega: <b>'+esc(r.ultima.nome)+'</b> às '+esc(rhHora(r.ultima.chegada)) : 'Sem entregas registradas ainda';
   var volta = semEncerrar ? 'Rota <b>não encerrada</b> no app do Cobli' : r.fimReal ? (r.filial?'Rotas encerradas':'Rota encerrada') : (r.status==='PLANNED'?'Ainda não saiu':'Em andamento');
   var sub=(r.ehFilial&&r.data?rhDia(r.data)+' · ':'')+[r.motorista,r.placa].filter(Boolean).join(' · ')+(r.filial?' · '+r.qtdRotas+' rota'+(r.qtdRotas>1?'s':''):'');
-  var h='<div class="card rh-card'+(r.filial||r.ehFilial?' rh-filial':'')+'"><div class="rh-top"><span class="rh-ico">'+(r.filial?'⇄':'⛟')+'</span><div class="rh-tit"><b>'+esc(r.nome)+'</b><span>'+esc(sub||'—')+'</span></div>'
+  var h='<div class="card rh-card'+(r.filial||r.ehFilial?' rh-filial':'')+'"><div class="rh-top"><span class="rh-ico">'+(r.filial?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>')+'</span><div class="rh-tit"><b>'+esc(r.nome)+'</b><span>'+esc(sub||'—')+'</span></div>'
     +'<span class="rh-badge rh-'+st[1]+'">'+esc(st[0])+'</span></div>'
     +'<div class="rh-lin"><span>Entregas <b>('+pct+'%)</b></span><span class="rh-num"><b>'+(r.feitas||0)+' / '+(r.total||0)+'</b> clientes</span></div>'
     +'<div class="rh-bar"><div style="width:'+pct+'%"></div>'+(pct>0&&pct<100?'<i style="left:'+pct+'%"></i>':'')+'</div>'
@@ -6741,9 +6900,9 @@ function renderRotasAnalise(){
     var lc=A.cli.filter(function(c){ return c.visitas>=2 && (!b || rhaNorm(c.nome).indexOf(b)>=0 || rhaNorm(c.cidade).indexOf(b)>=0); }).sort((ORD[rha.ordCli]||ORD.tempo)[1]);
     h+='<div class="tools" style="margin-top:12px"><select onchange="rhaSet(\'ordCli\',this.value)">'+Object.keys(ORD).map(function(k){ return '<option value="'+k+'"'+(rha.ordCli===k?' selected':'')+'>'+ORD[k][0]+'</option>'; }).join('')+'</select>'
       +'<input type="text" placeholder="Buscar cliente ou cidade" value="'+esc(rha.busca)+'" onchange="rhaSet(\'busca\',this.value)" style="min-width:210px">'
-      +'<span class="rh-sub">Clientes com 2 visitas ou mais · '+lc.length+' no total'+(lc.length>100?', mostrando 100':'')+'</span></div>';
+      +'<span class="rh-sub">Clientes com 2 visitas ou mais · '+lc.length+' no total</span></div>';
     h+=rhaTabela([['Cliente'],['Visitas',1],['Tempo médio',1],['Maior',1],['> '+RH_DEMORA_MIN+' min',1],['Na janela',1],['Atraso médio',1],['Não entregue',1]],
-      lc.slice(0,100).map(function(c){
+      lc.slice(0,LIM.rhaCli).map(function(c){
         var med=c.nDur?c.dur/c.nDur:0;
         return '<tr><td><b>'+esc(c.nome)+'</b><div class="rha-mut" style="font-size:11px">'+esc(c.cidade||'')+(Object.keys(c.rotas).length?' · '+esc(Object.keys(c.rotas).filter(Boolean).slice(0,3).join(', ')):'')+'</div></td>'
           +'<td class="r num">'+c.visitas+'</td>'
@@ -6753,7 +6912,7 @@ function renderRotasAnalise(){
           +'<td class="r num">'+rhaPctTxt(c.naJan,c.comJan)+'</td>'
           +'<td class="r num">'+rhaAtraso(c.comPrev?c.atrSoma/c.comPrev:null)+'</td>'
           +'<td class="r num">'+(c.falhas?'<span class="rh-err">'+c.falhas+'</span>':'0')+'</td></tr>';
-      }), 'Nenhum cliente com 2 visitas ou mais no período.');
+      }), 'Nenhum cliente com 2 visitas ou mais no período.')+maisBtn(lc.length,'rhaCli',100,'renderRotasAnalise()');
     h+='<div class="rh-sub" style="margin-top:9px;line-height:1.6"><b>Tempo médio</b> = da chegada à saída do cliente. <b>Na janela</b> = chegou dentro do horário de entrega cadastrado (só conta parada que tem janela). <b>Atraso médio</b> = chegada real menos a prevista pelo Cobli (negativo = chegou antes).</div>';
   }
   else if(rha.aba==='motoristas'){
@@ -7114,8 +7273,59 @@ function renderPainel(){
   });
   document.getElementById('pn-forn').innerHTML=hf+'</tbody>';
 
-  document.getElementById('psub').textContent=fmtR$k(total)+' em '+lista.length+' lançamentos'+(D.tipo?' · '+D.tipo:'');
+  /* formato novo (o mesmo do Comercial): saudação no título, data embaixo; o gasto do período já está nos quadros */
+  var dHj=new Date(), hr=dHj.getHours();
+  var nome=String(sessaoNome||'').split(/[ @.]/)[0]; nome=nome?nome.charAt(0).toUpperCase()+nome.slice(1):'';
+  document.getElementById('ptitle').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(nome?', '+nome:'');
+  document.getElementById('psub').textContent=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][dHj.getDay()]+', '+dHj.getDate()+' de '+
+    ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][dHj.getMonth()];
+  var nAt=ativos().length, an=document.getElementById('ac-aba-n'); if(an) an.textContent=nAt+' veículo'+(nAt===1?'':'s');
+  var fz=document.getElementById('pn-fazer'); if(fz) fz.innerHTML=pnFazerHtml();
+  var rs=document.getElementById('pn-res'); if(rs) rs.innerHTML=pnResumoHtml();
 }
+/* três números rápidos embaixo das ações: checklist da semana, bomba de diesel, documentos */
+function pnResumoHtml(){
+  var at=ativos(), sem=semanaAtual(), feitos=at.filter(function(v){ return !!chkDe(v.firestoreId, sem); }).length;
+  var b=bombaCalc(), temBomba=(b.lista||[]).length>0;
+  var venc=0, vcdo=0; (docs||[]).forEach(function(d){ var st=situacaoDoc(d).st; if(st==='vencido') venc++; else if(st==='vencendo') vcdo++; });
+  var it=[
+    ['chk','Checklist da semana', feitos+' de '+at.length, feitos>=at.length&&at.length?'todos feitos':(at.length-feitos)+' faltando', feitos<at.length?'var(--amber)':''],
+    ['bomba','Bomba de diesel', temBomba?fmtN(b.saldo,0)+' L':'—', temBomba?(b.dias!=null?'dá para ~'+fmtN(b.dias,0)+' dias':'sem consumo recente'):'sem lançamentos', ''],
+    ['docs','Documentos', venc?String(venc):String(vcdo), venc?'vencido'+(venc>1?'s':'')+(vcdo?' · '+vcdo+' vencendo':''):(vcdo?'vencendo em breve':'em dia'), venc?'var(--red)':(vcdo?'var(--amber)':'')]
+  ];
+  return it.map(function(x){ return '<button class="pn-r" onclick="nav(\''+x[0]+'\')"><span class="pn-rl">'+x[1]+'</span>'
+    +'<span class="pn-rv"'+(x[4]?' style="color:'+x[4]+'"':'')+'>'+esc(x[2])+'</span><span class="pn-rh">'+esc(x[3])+'</span></button>'; }).join('');
+}
+/* "Para fazer hoje": as mesmas pendências do aviso ⚠ do topo, em lista (igual ao Comercial) */
+var PN_FAZER=[];
+function pnSvg(d,w){ return '<svg width="'+(w||18)+'" height="'+(w||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+var PN_IC={ bad:'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+  warn:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  ok:'M5 12l5 5 9-10', seta:'M9 6l6 6-6 6' };
+function pnFazerHtml(){
+  var todos=diagnosticos(); PN_FAZER=todos.slice(0,5);
+  var tit='<div class="hj-tit">Para fazer hoje'+(todos.length>5?'<a onclick="toggleAvisos(event)">ver todos ('+todos.length+')</a>':'')+'</div>';
+  if(!PN_FAZER.length) return tit+'<div class="hj-it" style="cursor:default"><span class="hj-ic ok">'+pnSvg(PN_IC.ok)+'</span><span><b>Tudo em dia</b><small>Nenhuma pendência agora.</small></span></div>';
+  return tit+PN_FAZER.map(function(a,i){ var sv=a.sev==='bad'?'bad':(a.sev==='warn'?'warn':'info');
+    return '<button class="hj-it" onclick="pnIrFazer('+i+')"><span class="hj-ic '+sv+'">'+pnSvg(PN_IC[sv])+'</span>'
+      +'<span style="min-width:0"><b>'+esc(a.titulo)+'</b>'+(a.sub?'<small>'+esc(a.sub)+'</small>':'')+'</span><span class="seta">'+pnSvg(PN_IC.seta,16)+'</span></button>'; }).join('');
+}
+window.abrirMais=function(){
+  var g=document.getElementById('maisGrid'); if(!g) return;
+  var bs=[].slice.call(document.querySelectorAll('#sidebar .navbtn[data-p]')).filter(function(b){ return b.style.display!=='none'; });
+  g.innerHTML=bs.map(function(b){
+    var ico=b.querySelector('.side-ico'), lb=b.querySelector('.lbl'), p=b.getAttribute('data-p');
+    return '<button class="mais-it'+(p===pagina?' on':'')+'" onclick="fecharMais();nav(\''+p+'\')">'+(ico?ico.innerHTML:'')+'<span>'+esc(lb?lb.textContent:'')+'</span></button>';
+  }).join('');
+  var q=document.getElementById('maisQuem'); if(q) q.textContent=sessaoNome||'';
+  document.getElementById('maisFundo').classList.add('show');
+  document.getElementById('maisSheet').classList.add('show');
+};
+window.fecharMais=function(){
+  var f=document.getElementById('maisFundo'), sh=document.getElementById('maisSheet');
+  if(f) f.classList.remove('show'); if(sh) sh.classList.remove('show');
+};
+window.pnIrFazer=function(i){ var a=PN_FAZER[i]; if(a && a.pagina) nav(a.pagina); };
 window.exportarPainel=function(){
   var D=_pnDados(), lista=D.lista;
   var total=0; lista.forEach(function(x){ total+=x.valor; });
@@ -7349,7 +7559,7 @@ function renderMov(){
   ordenarPor(lista,'mov',COLS_MOV);
   var html=thead('mov',COLS_MOV)+'<tbody>';
   if(!lista.length) html+='<tr><td colspan="7" class="empty">Nenhum lançamento no período.</td></tr>';
-  lista.slice(0,400).forEach(function(m){
+  lista.slice(0,LIM.mov).forEach(function(m){
     var t=TIPOS_MOV[m.tipo]||['?','·','var(--muted)'];
     var det=[];
     if(m.tipo==='abastecimento'){
@@ -7382,6 +7592,7 @@ function renderMov(){
       '<td style="color:var(--muted);font-size:11.5px">'+esc(String(m.quem||'').split('@')[0])+'</td></tr>';
   });
   document.getElementById('tbl-mov').innerHTML=html+'</tbody>';
+  var mm=document.getElementById('mov-mais'); if(mm) mm.innerHTML=maisBtn(lista.length,'mov',200,'render()');
 }
 
 var COLS_DOCS=[
@@ -11890,7 +12101,7 @@ function renderBomba(){
     +'<div class="card"><div class="klabel">Última medição</div><div class="kval" style="font-size:18px">'+(c.ultMed?dataBR(c.ultMed.data):'nenhuma')+'</div><div class="khint">'
       +(c.ultMed?(c.ultMed._ini?'saldo inicial do controle':'diferença de '+(c.ultMed._dif>0?'+':'')+fmtN(c.ultMed._dif,0)+' L contra o sistema'):'o saldo parte de zero até a 1ª medição')+'</div></div>'
     +'</div>';
-  var l=c.lista.slice().reverse().slice(0,300);
+  var lTodos=c.lista.slice().reverse(), l=lTodos.slice(0,LIM.bomba);
   h+='<div class="tw" style="margin-top:14px"><div class="tscroll"><table><thead><tr><th>Data</th><th>Movimento</th><th>Veículo / origem</th><th class="r">Litros</th><th class="r">Valor</th><th class="r">Saldo depois</th><th>Quem</th><th>Obs.</th></tr></thead><tbody>';
   if(!l.length) h+='<tr><td colspan="8" class="empty">Nada lançado na bomba ainda. Comece por uma medição da régua (o que tem hoje) ou pela entrada de diesel.</td></tr>';
   l.forEach(function(m){
@@ -11902,7 +12113,7 @@ function renderBomba(){
       +'<td class="r num">'+(num(m.valor)>0?fmtR$(num(m.valor),2):'—')+'</td><td class="r num"><b>'+fmtN(m._saldo,0)+'</b></td>'
       +'<td>'+esc(m.quemNome||m.quem||'')+'</td><td style="white-space:normal">'+esc(m.obs||'')+'</td></tr>';
   });
-  h+='</tbody></table></div></div><div class="fhint" style="margin-top:8px">O saldo parte da última medição da régua e soma entradas e abastecimentos pela bomba. Meça de vez em quando (ex.: toda segunda): a diferença mostra perda, vazamento ou abastecimento que não foi lançado.</div>';
+  h+='</tbody></table></div></div>'+maisBtn(lTodos.length,'bomba',150,'render()')+'<div class="fhint" style="margin-top:8px">O saldo parte da última medição da régua e soma entradas e abastecimentos pela bomba. Meça de vez em quando (ex.: toda segunda): a diferença mostra perda, vazamento ou abastecimento que não foi lançado.</div>';
   box.innerHTML=h;
 }
 window.bombaEntrada=function(){
@@ -12011,11 +12222,21 @@ function negar(msg){
   document.getElementById('app').style.display='none';
   document.getElementById('s-negado').style.display='flex';
 }
+/* erro de leitura aparece na tela (padrão dos apps), com o nome do que não carregou */
+var ERR_LEIT={};
+function pintarErrLeit(){
+  var el=document.getElementById('errLeit');
+  if(!el){ var tb=document.querySelector('main .topbar'); if(!tb) return; el=document.createElement('div'); el.id='errLeit'; tb.parentNode.insertBefore(el, tb.nextSibling); }
+  var k=Object.keys(ERR_LEIT);
+  el.innerHTML=k.length ? '<div class="err-leit">⚠ Não foi possível ler '+k.map(function(c){ return '<b>'+esc(c)+'</b> ('+esc(ERR_LEIT[c]==='permission-denied'?'sem permissão':ERR_LEIT[c])+')'; }).join(', ')
+    +(k.some(function(c){ return ERR_LEIT[c]==='permission-denied'; })?' — tentando de novo; se continuar, feche a aba e abra de novo (Ctrl+Shift+R).':'.')+'</div>' : '';
+}
 function ouvir(chave, ref, onDados){
   if(subs[chave]) return;
-  subs[chave]=onSnapshot(ref, function(s){ onDados(s); }, function(e){
+  subs[chave]=onSnapshot(ref, function(s){ if(ERR_LEIT[chave]){ delete ERR_LEIT[chave]; pintarErrLeit(); } onDados(s); }, function(e){
     var code=(e&&e.code)||String(e&&e.message||'erro');
     console.warn(chave+':',code);
+    ERR_LEIT[chave]=code; pintarErrLeit();
     try{ if(subs[chave]) subs[chave](); }catch(err){}
     delete subs[chave];
     if(code==='permission-denied') setTimeout(function(){ if(!subs[chave]) ouvir(chave,ref,onDados); },8000);
@@ -12153,7 +12374,7 @@ function entrar(){
   setPersistence(auth, lembrar?browserLocalPersistence:browserSessionPersistence)
     .then(function(){ return signInWithEmailAndPassword(auth, em, pw); })
     .then(function(){ try{ if(lembrar) localStorage.setItem('mc_last_email',em); }catch(e){} })
-    .catch(function(e){ console.error('login:',e); erro.textContent=e.code||'Erro ao entrar'; })
+    .catch(function(e){ console.error('login:',e); erro.textContent=({'auth/invalid-credential':'E-mail ou senha não conferem.','auth/wrong-password':'E-mail ou senha não conferem.','auth/user-not-found':'E-mail ou senha não conferem.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/network-request-failed':'Sem conexão.'})[e.code]||('Erro ao entrar: '+(e.code||e.message)); })
     .then(function(){ btn.disabled=false; });
 }
 btn.onclick=entrar;
@@ -12169,6 +12390,13 @@ try{ document.getElementById('ptitle').textContent=TITLES[pagina][0]; }catch(e){
 /* Ao abrir o link, o app começa sempre no Painel (não volta para a última tela).
    Quem não tem acesso ao Painel cai em Veículos — o render() já faz esse desvio. */
 </script>
+<!-- "Mais" (celular): as outras telas numa janela que sobe de baixo -->
+<div class="mais-fundo" id="maisFundo" onclick="fecharMais()"></div>
+<div class="mais-sheet" id="maisSheet" role="dialog" aria-label="Mais telas">
+  <div class="mais-h">Telas</div>
+  <div class="mais-grid" id="maisGrid"></div>
+  <div class="mais-pe"><span id="maisQuem"></span><button class="btn btn-sm btn-ghost" onclick="fecharMais();sair()">Sair</button></div>
+</div>
 <script src="https://monte-castelo-ind.github.io/voltar.js"></script>
 </body>
 </html>
