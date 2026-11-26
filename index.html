@@ -6,7 +6,7 @@
 document.documentElement.setAttribute('data-theme',m==='claro'?'light':'dark');document.documentElement.setAttribute('data-pal','brasa');document.documentElement.setAttribute('data-mc','logistica');})();</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Frota · Monte Castelo</title>
+<title>Logística · Monte Castelo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -946,6 +946,8 @@ html[data-pal="brasa"] .placa{letter-spacing:.06em}
 .rh-sec-filial .rh-card{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
 @media(max-width:1000px){ .rh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(max-width:560px){ .rh-kpis{grid-template-columns:minmax(0,1fr)} .rh-sec-prog{margin-left:0;width:100%} }
+/* celular: das Rotas de hoje fica só o quadro "Entregas do dia" (Faltam, Não entregues e Rotas saem — pedido do João, 26/11/2026) */
+@media(max-width:900px){ .rh-kpis{grid-template-columns:minmax(0,1fr)} .rh-kpis > .rh-kpi:not(.rh-kpi-dest){display:none} }
 /* ===== ESCALA DA SEMANA ===== */
 .esc-dias{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .esc-grid td{vertical-align:top;padding:8px 8px;white-space:normal}
@@ -1140,14 +1142,17 @@ main{overflow-x:clip}
   .side-logo,.side-sec,.side-foot,.pinbtn,.cobli-card{display:none!important}
   .side .navbtn:not(.tab-cel){display:none!important}
   #tab-mais{display:flex!important}
-  .side .navbtn{position:relative;flex:1 1 40px;width:auto!important;max-width:52px;min-width:40px;min-height:46px;gap:6px!important;border-radius:23px!important;
-    color:#c9c9cf!important;padding:0!important;justify-content:center;box-shadow:none!important;background:transparent}
+  .side,.side:hover,.side.pin{background:rgba(21,21,23,.96)!important;border:1px solid #2a2a2f!important;padding:6px!important;border-radius:34px;gap:0!important}
+  .side .navbtn{position:relative;flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:56px;flex-direction:column!important;gap:3px!important;
+    border-radius:26px!important;color:#c9c9cf!important;padding:0!important;justify-content:center;align-items:center;box-shadow:none!important;background:transparent}
   .side .navbtn .lbl{display:none!important}
-  .side .navbtn.on{flex:0 0 auto;max-width:none;background:var(--primary)!important;color:#fff!important;padding:0 14px!important}
-  .side .navbtn.on .lbl{display:inline!important;font-size:13.5px;font-weight:700}
+  .side .navbtn .lab-m{display:inline!important;font-size:10.5px;font-weight:600;color:#8d8d95;line-height:1.1}
+  .side .navbtn.on{background:#2b2b30!important;color:#fff!important}
+  .side .navbtn.on .lab-m{color:#fff}
+  .side .navbtn.on .side-ico{color:var(--primary)}
   .side .navbtn .side-ico{width:auto;flex:none;margin:0}
-  .side .navbtn .side-ico svg{width:21px;height:21px}
-  .side .navbtn .cnt{position:absolute;top:2px;right:2px;margin:0;min-width:15px;height:15px;line-height:15px;font-size:9.5px;padding:0 3px}
+  .side .navbtn .side-ico svg{width:22px;height:22px}
+  .side .navbtn .cnt{position:absolute;top:3px;left:calc(50% + 6px);margin:0;min-width:15px;height:15px;line-height:15px;font-size:9.5px;padding:0 3px}
   .shell>main,.side.pin ~ main,main{margin-left:0!important;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
   #mc-voltar-hub{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
   .modal-host .mask,#modal-host .mask{z-index:1000}
@@ -1164,6 +1169,66 @@ main{overflow-x:clip}
 .mais-it.on{border-color:var(--primary);color:var(--primary)}
 .mais-it svg{width:22px;height:22px}
 .mais-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 4px 0;font-size:13px;color:var(--muted)}
+
+/* ===== CELULAR no formato do Comercial (26/11/2026): grafite com brilho leve da cor da área no topo; topo com
+   avatar · logo · pílula (pendências e claro/escuro); Painel com saudação no centro e ações em bolinhas;
+   cartões mais arredondados; botão + flutuante para lançar nas outras telas. Só até 900px. ===== */
+.lab-m,#topo-m,.fab{display:none}
+.conta-l{display:flex;flex-direction:column;gap:8px}
+.conta-b{height:50px;border-radius:14px;border:1px solid var(--border);background:var(--card-2);color:var(--text);font:600 15px 'Archivo',sans-serif;cursor:pointer;text-align:left;padding:0 16px}
+.conta-b.sair{color:var(--red)}
+@media(max-width:900px){
+  html[data-mc] body{background:radial-gradient(110% 340px at 50% -70px, rgba(var(--area-rgb),.30) 0%, rgba(var(--area-rgb),.09) 48%, rgba(var(--area-rgb),0) 78%) no-repeat, var(--bg)!important}
+  html[data-mc][data-theme="light"] body{background:radial-gradient(110% 340px at 50% -70px, rgba(var(--area-rgb),.16) 0%, rgba(var(--area-rgb),0) 75%) no-repeat, var(--bg)!important}
+  main{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+  #topo-m{display:grid!important;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;margin:2px 0 14px}
+  .tm-av{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font:700 16px 'Archivo',sans-serif;cursor:pointer}
+  .tm-logo{display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:0}
+  .tm-img{display:block;height:32px;width:118px;background:var(--logo-light) no-repeat center/contain}
+  html[data-theme="dark"] .tm-img{background-image:var(--logo-gold)}
+  .tm-logo small{font-size:9px;letter-spacing:.24em;font-weight:700;color:var(--muted);margin-top:3px}
+  .tm-grupo{display:flex;align-items:center;gap:0;height:44px;padding:0 4px;border-radius:22px;border:1px solid var(--border);background:var(--card)}
+  .tm-grupo .luabtn{position:relative;width:36px;height:36px;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--text);flex:0 0 36px}
+  .tm-grupo .luabtn svg{width:19px;height:19px}
+  .tm-warn{color:var(--amber)!important}
+  .tm-warn-n{position:absolute;top:2px;right:0;min-width:15px;height:15px;line-height:15px;border-radius:8px;padding:0 3px;font:700 9.5px 'Archivo',sans-serif;text-align:center}
+  .topbar .top-r{display:none!important}
+  .topbar{margin-bottom:14px}
+  .topbar h1{font-size:27px;letter-spacing:-.6px;font-weight:800}
+  body[data-pg="painel"] .topbar{text-align:center;justify-content:center}
+  body[data-pg="painel"] .topbar > div:first-child{width:100%}
+  body[data-pg="painel"] .topbar h1{font-size:30px}
+  /* Painel: ações em bolinhas em cima; depois as rotas e o "Para fazer hoje" */
+  body[data-pg="painel"] #page-painel.on{display:flex;flex-direction:column}
+  body[data-pg="painel"] #page-painel > *{min-width:0}
+  body[data-pg="painel"] #page-painel > .pn-esq{display:block;order:-1;margin-bottom:16px}
+  body[data-pg="painel"] .pn-esq .acoes-cel{display:block}
+  body[data-pg="painel"] #pn-res{display:none}
+  body[data-pg="painel"] #page-painel > #pn-fazer{display:block;margin:6px 0 18px}
+  .ac-aba{display:flex;justify-content:space-between;align-items:flex-start;width:calc(100% - 20px);margin:0 10px;height:50px;padding:13px 16px 0;
+          border-radius:18px 18px 0 0;border:1px solid var(--border);border-bottom:0;background:var(--card-2);box-shadow:inset 0 2px 0 var(--primary);
+          color:var(--text);font:600 14.5px 'Archivo',sans-serif;cursor:pointer}
+  .ac-aba span:last-child{color:var(--muted);font-weight:600}
+  .ac-card{display:flex;justify-content:space-around;margin-top:-14px;position:relative;border-radius:22px;background:var(--card);border:1px solid var(--border);padding:15px 4px 13px}
+  .ac-b{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--text);font:600 12.5px 'Archivo',sans-serif;cursor:pointer;width:78px;padding:0}
+  .ac-b i{width:56px;height:56px;border-radius:50%;background:var(--card-2);display:flex;align-items:center;justify-content:center;color:var(--text)}
+  .ac-b.p i{background:var(--primary);color:#fff;box-shadow:0 8px 20px var(--prim-sombra)}
+  /* cartões e buscas */
+  .card,.rh-card,.tw{border-radius:20px!important}
+  .tools input[type=search],.tools input[type=text]{border-radius:24px;padding-left:16px}
+  /* botão + flutuante (lançar) nas telas que não são o Painel */
+  .fab{display:flex;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:790;width:58px;height:58px;border-radius:50%;
+       background:var(--primary);color:#fff;border:none;font-size:28px;line-height:1;align-items:center;justify-content:center;box-shadow:0 10px 26px var(--prim-sombra);cursor:pointer}
+  body[data-pg="painel"] .fab{display:none!important}
+}
+@media(max-width:600px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .kpis .card{padding:10px 11px;border-radius:13px!important}
+  .klabel{font-size:9.5px;letter-spacing:.3px;line-height:1.25}
+  .kval{font-size:21px;margin-top:4px}
+  .khint{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .kpis>.card:last-child:nth-child(odd){grid-column:1/-1}
+}
 </style>
 <!-- base visual comum dos apps (cores, fonte, aviso ⚠): raiz do hub -->
 <link rel="stylesheet" href="https://monte-castelo-ind.github.io/mc-base.css?v=1">
@@ -1173,7 +1238,7 @@ main{overflow-x:clip}
 <div id="authOverlay">
   <div class="auth-card">
     <div class="auth-logo-box"></div>
-    <h1>Frota</h1>
+    <h1>Logística</h1>
     <p>Veículos, manutenção e consumo</p>
     <input id="authEmail" type="email" autocomplete="username" placeholder="E-mail">
     <input id="authSenha" type="password" autocomplete="current-password" placeholder="Senha">
@@ -1194,7 +1259,7 @@ main{overflow-x:clip}
 <div id="app">
 <header class="mtopo" id="mtopo">
   <div class="mtopo-in">
-    <div class="mtopo-marca" onclick="nav('veiculos')" title="Frota"><div class="mtopo-logo brand-logo-box"></div><span class="mtopo-cap">Frota</span></div>
+    <div class="mtopo-marca" onclick="nav('veiculos')" title="Logística"><div class="mtopo-logo brand-logo-box"></div><span class="mtopo-cap">Logística</span></div>
     <div class="mtopo-nav" id="mtopoNav"></div>
     <div class="mtopo-dir">
       <button class="mpill mpill-fill frota-mov" onclick="abrirLancEscolha()">+ Lançar</button>
@@ -1218,13 +1283,13 @@ main{overflow-x:clip}
     <div class="side-logo" onclick="location.href='https://monte-castelo-ind.github.io/'" title="Voltar para a lista de apps" style="cursor:pointer">
       <span class="side-ico logo-mini"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span>
       <div class="brand-logo-box"></div>
-      <div class="brand-cap">Frota</div>
+      <div class="brand-cap">Logística</div>
     </div>
     <div class="side-sec lbl">Menu</div>
-    <button class="navbtn tab-cel on gestao-only" data-p="painel" onclick="nav('painel')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span><span class="lbl">Painel</span></button>
-    <button class="navbtn tab-cel" data-p="veiculos" onclick="nav('veiculos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><span class="lbl">Veículos</span></button>
-    <button class="navbtn tab-cel" data-p="mov" onclick="nav('mov')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="lbl">Lançamentos</span></button>
-    <button class="navbtn tab-cel" data-p="chk" onclick="nav('chk')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span><span class="lbl">Checklist</span><span class="cnt" id="cntChk" style="display:none">0</span></button>
+    <button class="navbtn tab-cel on gestao-only" data-p="painel" onclick="nav('painel')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span><span class="lbl">Painel</span><span class="lab-m">Painel</span></button>
+    <button class="navbtn tab-cel" data-p="veiculos" onclick="nav('veiculos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><span class="lbl">Veículos</span><span class="lab-m">Veículos</span></button>
+    <button class="navbtn tab-cel" data-p="mov" onclick="nav('mov')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="lbl">Lançamentos</span><span class="lab-m">Lançam.</span></button>
+    <button class="navbtn tab-cel" data-p="chk" onclick="nav('chk')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span><span class="lbl">Checklist</span><span class="lab-m">Checklist</span><span class="cnt" id="cntChk" style="display:none">0</span></button>
     <button class="navbtn" data-p="docs" onclick="nav('docs')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="lbl">Documentos</span></button>
     <button class="navbtn" data-p="estoque" onclick="nav('estoque')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><span class="lbl">Pneus e óleos</span></button>
     <button class="navbtn" data-p="bomba" onclick="nav('bomba')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg></span><span class="lbl">Bomba de diesel</span></button>
@@ -1239,7 +1304,7 @@ main{overflow-x:clip}
     <button class="navbtn admin-only" data-p="territorios" onclick="nav('territorios')" style="display:none"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="lbl">Territórios</span></button>
     <div class="side-sec lbl">Ajustes</div>
     <button class="navbtn config-only" data-p="config" onclick="nav('config')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"/></svg></span><span class="lbl">Configurações</span></button>
-    <button class="navbtn tab-cel" id="tab-mais" onclick="abrirMais()"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="lbl">Mais</span></button>
+    <button class="navbtn tab-cel" id="tab-mais" onclick="abrirMais()"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="lbl">Mais</span><span class="lab-m">Mais</span></button>
     <div class="side-foot">
       <div class="cobli-card cobli-only" style="display:none">
         <b>Carga para o Cobli</b>
@@ -1257,6 +1322,14 @@ main{overflow-x:clip}
   </nav>
 
   <main>
+    <div id="topo-m">
+      <button class="tm-av" id="tm-av" onclick="abrirConta()" aria-label="Sua conta">·</button>
+      <div class="tm-logo" onclick="nav('painel')"><span class="tm-img"></span><small>LOGÍSTICA</small></div>
+      <div class="tm-grupo">
+        <button class="luabtn tm-warn" onclick="mAvisos()" aria-label="Pendências"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg><span class="tm-warn-n" id="tm-warn-n"></span></button>
+        <button class="luabtn lua-m" onclick="toggleTema()" aria-label="Claro ou escuro">☀</button>
+      </div>
+    </div>
     <div class="topbar">
       <div><h1 id="ptitle">Veículos</h1><div class="h1sub" id="psub">—</div></div>
       <div class="top-r" style="display:flex;align-items:center;gap:11px;flex-wrap:wrap">
@@ -1849,7 +1922,7 @@ function marcarPaletas(){
   document.querySelectorAll('.pbola').forEach(function(b){ b.classList.toggle('on', !escuro && (b.getAttribute('data-pal')||'')===p); });
 }
 window.applyTheme=function(t){ aplicarModo(t==='dark' ? 'escuro' : 'claro'); };
-window.toggleTema=function(){ aplicarModo(modoAtual()==='escuro' ? 'claro' : 'escuro'); };
+window.toggleTema=function(){ aplicarModo(modoAtual()==='escuro' ? 'claro' : 'escuro'); try{ pintarTopoM(); }catch(e){} };
 window.setPaleta=function(p){
   try{ localStorage.setItem('mc_pal', p||''); }catch(e){}
   aplicarModo('claro');
@@ -5849,7 +5922,7 @@ function render(){
   var np=pendencias().length;
   var cb=document.getElementById('cntChk');
   if(cb){ cb.textContent=np; cb.style.display=np>0?'':'none'; }
-  renderAvisos();
+  renderAvisos(); pintarTopoM();
   if(pagina==='painel') renderPainel();
   else if(pagina==='veiculos') renderVeiculos();
   else if(pagina==='mov') renderMov();
@@ -7310,6 +7383,31 @@ function pnFazerHtml(){
     return '<button class="hj-it" onclick="pnIrFazer('+i+')"><span class="hj-ic '+sv+'">'+pnSvg(PN_IC[sv])+'</span>'
       +'<span style="min-width:0"><b>'+esc(a.titulo)+'</b>'+(a.sub?'<small>'+esc(a.sub)+'</small>':'')+'</span><span class="seta">'+pnSvg(PN_IC.seta,16)+'</span></button>'; }).join('');
 }
+/* celular (formato do Comercial): conta no avatar, pendências na pílula do topo */
+window.abrirConta=function(){
+  var esc_=document.documentElement.getAttribute('data-theme')!=='light';
+  var papel=document.getElementById('urole'), fr=document.getElementById('freshness');
+  modal({ titulo:esc(sessaoNome||sessaoEmail||'Sua conta'), sub:esc(sessaoEmail||'')+(papel&&papel.textContent?' · '+esc(papel.textContent):'')+(fr&&fr.textContent?' · '+esc(fr.textContent):''),
+    body:'<div class="conta-l">'
+      +'<button class="conta-b" onclick="toggleTema();fecharModal();">'+(esc_?'☀ Modo claro':'☾ Modo escuro')+'</button>'
+      +'<button class="conta-b" onclick="location.href=\'https://monte-castelo-ind.github.io/\'">⌂ Lista de apps</button>'
+      +'<button class="conta-b sair" onclick="fecharModal();sair()">Sair do app</button></div>' });
+};
+window.mAvisos=function(){
+  var l=_avisos||[];
+  modal({ titulo:'Pendências', sub:l.length?l.length+' ponto'+(l.length>1?'s':'')+' de atenção':'Nada pendente agora',
+    body:l.length?l.slice(0,30).map(function(x,i){ var c=x.sev==='bad'?'var(--red)':(x.sev==='warn'?'var(--amber)':'var(--blue)');
+      return '<div class="warnitem" onclick="fecharModal();irAviso('+i+')"><div class="warndot" style="background:'+c+'"></div><div style="min-width:0"><div class="warntit">'+esc(x.titulo)+'</div><div class="warnsub">'+esc(x.sub)+'</div></div></div>'; }).join('')
+      :'<div class="empty">Tudo em dia.</div>' });
+};
+function pintarTopoM(){
+  var n=(_avisos||[]).length, b=document.getElementById('tm-warn-n');
+  if(b){ b.textContent=n||''; b.style.display=n?'':'none';
+    var g=(_avisos||[]).some(function(x){ return x.sev==='bad'; }); b.style.background=g?'var(--red)':'var(--amber)'; b.style.color=g?'#fff':'#1a1400'; }
+  var av=document.getElementById('tm-av'); if(av){ var nm=String(sessaoNome||sessaoEmail||'?').replace(/@.*/,'').trim(); av.textContent=(nm.charAt(0)||'?').toUpperCase(); }
+  var claro=document.documentElement.getAttribute('data-theme')==='light';
+  document.querySelectorAll('.lua-m').forEach(function(x){ x.textContent=claro?'☾':'☀'; });
+}
 window.abrirMais=function(){
   var g=document.getElementById('maisGrid'); if(!g) return;
   var bs=[].slice.call(document.querySelectorAll('#sidebar .navbtn[data-p]')).filter(function(b){ return b.style.display!=='none'; });
@@ -7329,7 +7427,7 @@ window.pnIrFazer=function(i){ var a=PN_FAZER[i]; if(a && a.pagina) nav(a.pagina)
 window.exportarPainel=function(){
   var D=_pnDados(), lista=D.lista;
   var total=0; lista.forEach(function(x){ total+=x.valor; });
-  var L=[['PAINEL DA FROTA','gerado em',hoje()].join(';'),''];
+  var L=[['PAINEL DA LOGÍSTICA','gerado em',hoje()].join(';'),''];
   function bloco(titulo, arr){
     L.push(titulo);
     L.push(['Item','Lançamentos','Gasto','% do total'].join(';'));
@@ -12250,7 +12348,7 @@ function iniciarSessao(user){
     ehAdmin=(d.role==='admin');
     sessaoNome=d.nome||sessaoEmail;
     if(d.ativo!==true){ negar('Sua conta ainda não foi liberada por um administrador.'); return; }
-    if(!ehAdmin && d.frota!==true){ negar('O app de Frota é restrito a quem tem a permissão (flag frota).'); return; }
+    if(!ehAdmin && d.frota!==true){ negar('O app de Logística é restrito a quem tem a permissão (flag frota).'); return; }
     podeCadastrar=(ehAdmin || d.frotaMov===true);
     /* gerente: quem já cadastra também cuida das caixas e das configurações */
     podeCaixas=(ehAdmin || d.frotaCaixas===true || d.frotaMov===true);
@@ -12390,6 +12488,7 @@ try{ document.getElementById('ptitle').textContent=TITLES[pagina][0]; }catch(e){
 /* Ao abrir o link, o app começa sempre no Painel (não volta para a última tela).
    Quem não tem acesso ao Painel cai em Veículos — o render() já faz esse desvio. */
 </script>
+<button class="fab frota-mov" id="fab" onclick="abrirLancEscolha()" aria-label="Lançar">+</button>
 <!-- "Mais" (celular): as outras telas numa janela que sobe de baixo -->
 <div class="mais-fundo" id="maisFundo" onclick="fecharMais()"></div>
 <div class="mais-sheet" id="maisSheet" role="dialog" aria-label="Mais telas">
