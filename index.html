@@ -1229,6 +1229,74 @@ main{overflow-x:clip}
   .khint{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .kpis>.card:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+/* ===== FROTA AGORA (dez/2026) ===== */
+.fa-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fa-chips{display:flex;gap:7px;flex-wrap:wrap}
+.fa-chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:20px;padding:7px 13px;font:600 13px 'Archivo',sans-serif;cursor:pointer}
+.fa-chip span{color:var(--muted);font-weight:700;margin-left:3px}
+.fa-chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.fa-chip.on span{color:var(--bg);opacity:.7}
+.fa-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.fa-rq{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px}
+.fa-rq-ic{width:62px;height:42px;display:flex;align-items:center;justify-content:center;color:var(--area,var(--primary));flex:0 0 62px}
+.fa-rq-ic svg{width:100%;height:100%}
+.fa-r-rod .fa-rq-ic .fa-dot{width:16px;height:16px;flex:0 0 16px;box-shadow:0 0 0 6px rgba(28,196,126,.18)}
+.fa-r-pat .fa-rq-ic{color:var(--muted)}
+.fa-rq b{display:block;font-size:26px;line-height:1;font-weight:800}
+.fa-rq div span{font-size:12.5px;color:var(--muted)}
+.fa-sec{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 2px 10px}
+.fa-sec span{background:var(--card-2);border-radius:10px;padding:1px 8px;letter-spacing:0}
+.fa-grade + .fa-sec{margin-top:22px}
+.fa-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fa-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px 16px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.fa-card.velho{opacity:.6}
+.fa-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.fa-veic{width:92px;height:58px;display:block;color:var(--muted)}
+.fa-veic svg{width:100%;height:100%;display:block}
+.fa-v-corpo{fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fa-v-vidro{fill:currentColor;fill-opacity:.45;stroke:none}
+.fa-v-linha{stroke:currentColor;stroke-opacity:.35;stroke-width:1.6;stroke-linecap:round;fill:none}
+.fa-v-roda{fill:var(--card);stroke:currentColor;stroke-width:2.4}
+.fa-v-cubo{fill:currentColor}
+.fa-card.st-rod .fa-veic{color:var(--green)} .fa-card.st-lig .fa-veic{color:var(--amber)}
+.fa-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--card-2);white-space:nowrap}
+.fa-card.st-rod .fa-st{color:var(--green);background:rgba(28,196,126,.12)}
+.fa-card.st-lig .fa-st{color:var(--amber);background:rgba(245,176,19,.13)}
+.fa-card.st-desl .fa-st{color:var(--muted)}
+.fa-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;display:inline-block}
+.fa-card.st-rod .fa-st .fa-dot{animation:faPulso 1.6s ease-in-out infinite}
+@keyframes faPulso{0%,100%{box-shadow:0 0 0 0 rgba(28,196,126,.5)}50%{box-shadow:0 0 0 5px rgba(28,196,126,0)}}
+.fa-l1{display:flex;align-items:center;gap:6px;min-width:0}
+.fa-mot{font-size:16px;font-weight:700;line-height:1.25;min-width:0}
+.fa-mot.fa-sem{color:var(--muted);font-weight:600;font-style:italic}
+.fa-cad{color:var(--amber);display:inline-flex;flex:0 0 auto}
+.fa-ed{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);border-radius:9px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 30px}
+.fa-ed:hover{color:var(--text);background:var(--card-2)}
+.fa-l2{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.fa-placa{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--text);background:var(--card-2);border:1px solid var(--border);border-radius:6px;padding:2px 7px}
+.fa-onde{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-top:4px}
+.fa-onde svg{color:var(--muted);flex:0 0 auto}
+.fa-onde a{margin-left:auto;font-size:12px;font-weight:600;color:var(--primary);text-decoration:none}
+.fa-onde a:hover{text-decoration:underline}
+.fa-rota{font-size:12.5px;color:var(--muted);line-height:1.45}
+.fa-rota b{color:var(--text)}
+.fa-hora{font-size:11.5px;color:var(--muted);margin-top:auto;padding-top:6px;border-top:1px dashed var(--border)}
+.fa-velho{color:var(--amber);font-weight:600}
+.fa-nota{font-size:12px;color:var(--muted);margin:16px 2px;line-height:1.45}
+@media(max-width:1100px){ .fa-resumo{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:900px){
+  .fa-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .fa-chips::-webkit-scrollbar{display:none}
+  .fa-chip{flex:0 0 auto}
+  .fa-resumo{gap:8px;margin-bottom:16px}
+  .fa-rq{padding:10px 12px;gap:10px;border-radius:16px}
+  .fa-rq-ic{width:44px;height:30px;flex-basis:44px}
+  .fa-rq b{font-size:21px}
+  .fa-grade{grid-template-columns:minmax(0,1fr)}
+  .fa-veic{width:72px;height:45px}
+  .fa-topo{margin-bottom:2px}
+}
 </style>
 <!-- base visual comum dos apps (cores, fonte, aviso ⚠): raiz do hub -->
 <link rel="stylesheet" href="https://monte-castelo-ind.github.io/mc-base.css?v=1">
@@ -1287,6 +1355,7 @@ main{overflow-x:clip}
     </div>
     <div class="side-sec lbl">Menu</div>
     <button class="navbtn tab-cel on gestao-only" data-p="painel" onclick="nav('painel')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span><span class="lbl">Painel</span><span class="lab-m">Painel</span></button>
+    <button class="navbtn gestao-only" data-p="frotaagora" onclick="nav('frotaagora')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span><span class="lbl">Frota agora</span></button>
     <button class="navbtn tab-cel" data-p="veiculos" onclick="nav('veiculos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></span><span class="lbl">Veículos</span><span class="lab-m">Veículos</span></button>
     <button class="navbtn tab-cel" data-p="mov" onclick="nav('mov')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="lbl">Lançamentos</span><span class="lab-m">Lançam.</span></button>
     <button class="navbtn tab-cel" data-p="chk" onclick="nav('chk')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg></span><span class="lbl">Checklist</span><span class="lab-m">Checklist</span><span class="cnt" id="cntChk" style="display:none">0</span></button>
@@ -1341,6 +1410,13 @@ main{overflow-x:clip}
         <button class="luabtn" id="fLua" onclick="toggleTema()" title="Modo claro" aria-label="Modo claro">☀</button>
         <div id="freshness" style="font-size:11px;color:var(--muted)"></div>
       </div>
+    </div>
+
+    <!-- FROTA AGORA: onde está cada veículo e quem está dirigindo -->
+    <div class="page" id="page-frotaagora">
+      <div class="fa-bar"><div class="fa-chips" id="faChips"></div></div>
+      <div id="faResumo" class="fa-resumo"></div>
+      <div class="fa-lista" id="faLista"></div>
     </div>
 
     <!-- PAINEL -->
@@ -1837,7 +1913,7 @@ var pagina='painel', sessaoEmail='', sessaoUid='', sessaoNome='', ehAdmin=false,
 var podeCadastrar=false, podeCaixas=false, podeConfig=false, podeCobli=false;
 /* Painel e Custos são telas de gestão: quem só lança manutenção não precisa
    ver o gasto da frota inteira. */
-var PAGINAS_GESTAO=['painel','custos','rotas','roteirizar','rotashist','escala'];
+var PAGINAS_GESTAO=['painel','frotaagora','custos','rotas','roteirizar','rotashist','escala'];
 /* Janela dos números da aba Veículos e do detalhe do veículo. Estava 90 em
    seis lugares diferentes; agora sai de um só. */
 var JANELA_DIAS=30;
@@ -1860,6 +1936,7 @@ var visaoVeic='cards';
 try{ var _vv=localStorage.getItem('mc_frota_visao'); if(_vv==='lista'||_vv==='cards') visaoVeic=_vv; }catch(e){}
 const TITLES={
   painel:['Painel','Onde o dinheiro da frota está indo'],
+  frotaagora:['Frota agora','Onde está cada veículo e quem está dirigindo'],
   veiculos:['Veículos','Frota, odômetro e próximas manutenções'],
   mov:['Lançamentos','Odômetro, abastecimento, óleo, manutenção e pneu'],
   chk:['Checklist','Inspeção semanal por tipo de veículo'],
@@ -5924,6 +6001,7 @@ function render(){
   if(cb){ cb.textContent=np; cb.style.display=np>0?'':'none'; }
   renderAvisos(); pintarTopoM();
   if(pagina==='painel') renderPainel();
+  else if(pagina==='frotaagora') renderFrotaAgora();
   else if(pagina==='veiculos') renderVeiculos();
   else if(pagina==='mov') renderMov();
   else if(pagina==='chk') renderChk();
@@ -6512,7 +6590,7 @@ function rhCartao(r){
     : r.proxima ? 'Próxima: <b>'+esc(r.proxima.nome)+'</b>'+(r.proxima.bairro?' · '+esc(r.proxima.bairro):'')
     : r.ultima ? 'Última entrega: <b>'+esc(r.ultima.nome)+'</b> às '+esc(rhHora(r.ultima.chegada)) : 'Sem entregas registradas ainda';
   var volta = semEncerrar ? 'Rota <b>não encerrada</b> no app do Cobli' : r.fimReal ? (r.filial?'Rotas encerradas':'Rota encerrada') : (r.status==='PLANNED'?'Ainda não saiu':'Em andamento');
-  var sub=(r.ehFilial&&r.data?rhDia(r.data)+' · ':'')+[r.motorista,r.placa].filter(Boolean).join(' · ')+(r.filial?' · '+r.qtdRotas+' rota'+(r.qtdRotas>1?'s':''):'');
+  var sub=(r.ehFilial&&r.data?rhDia(r.data)+' · ':'')+[faMotTxt(r.placa,r.motorista),r.placa].filter(Boolean).join(' · ')+(r.filial?' · '+r.qtdRotas+' rota'+(r.qtdRotas>1?'s':''):'');
   var h='<div class="card rh-card'+(r.filial||r.ehFilial?' rh-filial':'')+'"><div class="rh-top"><span class="rh-ico">'+(r.filial?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>')+'</span><div class="rh-tit"><b>'+esc(r.nome)+'</b><span>'+esc(sub||'—')+'</span></div>'
     +'<span class="rh-badge rh-'+st[1]+'">'+esc(st[0])+'</span></div>'
     +'<div class="rh-lin"><span>Entregas <b>('+pct+'%)</b></span><span class="rh-num"><b>'+(r.feitas||0)+' / '+(r.total||0)+'</b> clientes</span></div>'
@@ -7040,6 +7118,131 @@ function renderRotasAnalise(){
   }
   box.innerHTML=h;
 }
+
+/* ===== FROTA AGORA (dez/2026) =====
+   Quadro com cada veículo do Cobli (ícone de caminhão ou carro): placa, motorista, situação (rodando, parado com
+   motor ligado, desligado) e onde está (no pátio ou a X km da sede, rota e próximo cliente), pela última posição
+   que o robô gravou (frotaRotasHoje/_posicoes; não é ao vivo). Sem mapa embutido: cada cartão tem o link do Google Maps. O nome do motorista vem do Cobli, mas a gestão pode trocar e TRAVAR (🔒) por veículo:
+   fica em frotaConfig/motoristas.placas[PLACA] = {nome, fixo, em, por, cobli}; travado, o Cobli não muda o
+   nome em lugar nenhum do app. Destravar volta a usar o nome do Cobli. */
+var faPos=null, FA_MOT={}, FA={ f:'todos', L:[] };
+function faPl(p){ return String(p||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+function faMot(placa, nomeCobli){
+  var o=FA_MOT[faPl(placa)];
+  if(o && o.fixo===true && o.nome) return { nome:o.nome, fixo:true, o:o };
+  return { nome:String(nomeCobli||'').trim(), fixo:false, o:o||null };
+}
+function faMotTxt(placa, nomeCobli){ var m=faMot(placa, nomeCobli); return m.nome ? m.nome+(m.fixo?' 🔒':'') : ''; }
+function faCarro(c){ return /carro|passeio|moto|utilit|pick|sedan|hatch|suv|strada|saveiro|fiorino|gol\b|onix|hb20|uno\b/i.test(((c&&c.tipo)||'')+' '+((c&&c.modelo)||'')); }
+var FA_IC={ lapis:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', cad:'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z', pin:'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' };
+/* caminhão e carro vistos de lado (desenho próprio) */
+var FA_CAMINHAO='<svg viewBox="0 0 64 40" aria-hidden="true"><path class="fa-v-corpo" d="M3 6.5c0-1.4 1.1-2.5 2.5-2.5h31c1.4 0 2.5 1.1 2.5 2.5V30H3z"/><path class="fa-v-corpo" d="M39 12h12.2c.9 0 1.7.4 2.2 1.1l6.4 8.3c.4.5.6 1.1.6 1.7V28c0 1.1-.9 2-2 2H39z"/><path class="fa-v-vidro" d="M43 15h7.4l4.8 6.5H43z"/><path class="fa-v-linha" d="M8 10h26M8 15h26"/><circle class="fa-v-roda" cx="13" cy="31" r="5"/><circle class="fa-v-roda" cx="50" cy="31" r="5"/><circle class="fa-v-cubo" cx="13" cy="31" r="1.6"/><circle class="fa-v-cubo" cx="50" cy="31" r="1.6"/></svg>';
+var FA_CARRO='<svg viewBox="0 0 64 40" aria-hidden="true"><path class="fa-v-corpo" d="M4 27v-5.2c0-1.3.8-2.4 2-2.8l7.5-2.4 7.2-6.8c1-.9 2.2-1.4 3.5-1.4h15.4c1.4 0 2.7.6 3.6 1.6l6 6.8 6.4 1.6c1.5.4 2.4 1.7 2.4 3.2V27c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z"/><path class="fa-v-vidro" d="M17.5 17 23 11.8c.5-.4 1.1-.7 1.7-.7H31V17zM34 11.1h5.2c.7 0 1.3.3 1.8.8l4.6 5.1H34z"/><circle class="fa-v-roda" cx="17" cy="29.5" r="5"/><circle class="fa-v-roda" cx="48" cy="29.5" r="5"/><circle class="fa-v-cubo" cx="17" cy="29.5" r="1.6"/><circle class="fa-v-cubo" cx="48" cy="29.5" r="1.6"/></svg>';
+function faSvg(d,w){ return '<svg width="'+(w||18)+'" height="'+(w||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+function faQuando(ms){
+  if(!ms) return 'sem horário';
+  var d=new Date(ms), h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  var iso=rhIso(d); return iso===dataLocalHoje() ? h : RH_DIAS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' '+h;
+}
+function faMontar(){
+  var vs=(faPos&&faPos.veiculos)||{}, cad={}, hojeR={}, sede=rzBase(), hj=dataLocalHoje();
+  (veiculos||[]).forEach(function(v){ if(v.placa) cad[faPl(v.placa)]=v; });
+  /* rota de hoje de cada placa (se tiver mais de uma, vale a que ainda tem entrega pendente) */
+  Object.keys(rotasHoje||{}).forEach(function(k){ var r=rotasHoje[k]; if(!r || !r.placa || r.data!==hj) return;
+    var pk=faPl(r.placa), j=hojeR[pk]; if(!j || ((j.pendentes||0)===0 && (r.pendentes||0)>0)) hojeR[pk]=Object.assign({ id:k }, r); });
+  return Object.keys(vs).filter(function(pl){ var v=vs[pl]; return v && v.lat!=null && v.lng!=null; }).map(function(pl){
+    var v=vs[pl], k=faPl(pl), c=cad[k]||null, r=hojeR[k]||null;
+    var m=faMot(pl, v.motorista || (r&&r.motorista));
+    var st=v.ign ? (v.vel>3?'rod':'lig') : 'desl';
+    var velho=!v.em || (Date.now()-v.em>45*60000);
+    var km=sede ? rzHav(sede,{ lat:v.lat, lng:v.lng }) : null, patio=km!=null && km<=0.35;
+    return { pl:pl, k:k, v:v, c:c, r:r, m:m, st:st, velho:velho, patio:patio, km:km, carro:faCarro(c), tipo:(c&&c.tipo)||'Sem cadastro' };
+  });
+}
+var FA_ST={ rod:['Rodando','var(--green)'], lig:['Parado, motor ligado','var(--amber)'], desl:['Desligado','var(--muted)'] };
+function faFiltra(L){
+  var f=FA.f;
+  return L.filter(function(x){
+    if(f==='todos') return true; if(f==='rod') return x.st==='rod'; if(f==='patio') return x.patio; if(f==='rua') return !x.patio;
+    if(f==='carros') return x.carro; if(f==='caminhoes') return !x.carro; return true; });
+}
+window.faFiltro=function(f){ FA.f=f; renderFrotaAgora(); };
+function faItemHtml(x){
+  var st=FA_ST[x.st], v=x.v, r=x.r, nome=x.m.nome, c=x.c;
+  var onde=x.patio ? 'No pátio da sede' : (x.km!=null ? 'A '+(x.km<10?x.km.toFixed(1).replace('.',','):Math.round(x.km))+' km da sede' : 'Na rua');
+  var rota=r ? '<div class="fa-rota"><b>'+esc(r.nome||'')+'</b> · '+(r.feitas||0)+'/'+(r.total||0)+' entregas'
+      +((r.pendentes||0)>0 && r.proxima && r.proxima.nome ? '<br>Próxima: '+esc(r.proxima.nome)+(r.proxima.bairro?' · '+esc(r.proxima.bairro):'') : '')+'</div>' : '';
+  return '<div class="fa-card st-'+x.st+(x.velho?' velho':'')+'">'
+    +'<div class="fa-topo"><span class="fa-veic'+(x.carro?' carro':'')+'">'+(x.carro?FA_CARRO:FA_CAMINHAO)+'</span>'
+    +'<span class="fa-st"><i class="fa-dot" style="background:'+st[1]+'"></i>'+(x.st==='rod'?v.vel+' km/h':esc(x.st==='lig'?'Motor ligado':'Desligado'))+'</span></div>'
+    +'<div class="fa-l1"><b class="fa-mot'+(nome?'':' fa-sem')+'">'+esc(nome||'Motorista não identificado')+'</b>'
+    +(x.m.fixo?'<span class="fa-cad" title="Nome travado à mão: o Cobli não muda">'+faSvg(FA_IC.cad,14)+'</span>':'')
+    +(podeGestaoFrota()?'<button class="fa-ed" title="Trocar o nome do motorista" onclick="faEditar(event,\''+x.k+'\')">'+faSvg(FA_IC.lapis,15)+'</button>':'')+'</div>'
+    +'<div class="fa-l2"><span class="fa-placa">'+esc(x.pl)+'</span><span>'+esc(c&&(c.apelido||c.modelo)?(c.apelido||c.modelo):x.tipo)+'</span></div>'
+    +'<div class="fa-onde">'+faSvg(FA_IC.pin,14)+'<span>'+esc(onde)+'</span>'
+    +'<a href="https://www.google.com/maps?q='+v.lat+','+v.lng+'" target="_blank" rel="noopener" title="Abrir a posição no Google Maps">ver</a></div>'
+    +rota
+    +'<div class="fa-hora">Posição de '+esc(faQuando(v.em))+(x.velho?' <span class="fa-velho">(antiga)</span>':'')+'</div></div>';
+}
+function renderFrotaAgora(){
+  var L=faMontar(); FA.L=L;
+  var at=faPos&&faPos.atualizadoEm?Date.parse(faPos.atualizadoEm):0;
+  document.getElementById('psub').textContent=L.length ? (L.length+' veículo'+(L.length>1?'s':'')+' no Cobli · posições de '+faQuando(at)+' (o robô atualiza a cada 15 min, de segunda a sexta, das 5h às 22h)') : 'Aguardando o robô do Cobli gravar as posições';
+  var n=function(f){ var o=FA.f; FA.f=f; var c=faFiltra(L).length; FA.f=o; return c; };
+  var ch=[['todos','Todos'],['rua','Na rua'],['patio','No pátio'],['rod','Rodando'],['caminhoes','Caminhões'],['carros','Carros']];
+  document.getElementById('faChips').innerHTML=ch.filter(function(c){ return c[0]==='todos' || n(c[0])>0 || FA.f===c[0]; })
+    .map(function(c){ return '<button class="fa-chip'+(FA.f===c[0]?' on':'')+'" onclick="faFiltro(\''+c[0]+'\')">'+c[1]+' <span>'+n(c[0])+'</span></button>'; }).join('');
+  var F=faFiltra(L), ord={ rod:0, lig:1, desl:2 };
+  F.sort(function(a,b){ return (a.patio-b.patio) || (ord[a.st]-ord[b.st]) || String(a.m.nome||'zz').localeCompare(String(b.m.nome||'zz'),'pt-BR'); });
+  var rua=F.filter(function(x){ return !x.patio; }), pat=F.filter(function(x){ return x.patio; });
+  var semPos=(veiculos||[]).filter(function(v){ return v.ativo!==false && v.placa && !L.some(function(x){ return x.k===faPl(v.placa); }); });
+  var h='';
+  if(!L.length) h='<div class="empty">Ainda não há posições do Cobli. Elas aparecem quando o robô rodar.</div>';
+  if(rua.length) h+='<div class="fa-sec">Na rua <span>'+rua.length+'</span></div><div class="fa-grade">'+rua.map(faItemHtml).join('')+'</div>';
+  if(pat.length) h+='<div class="fa-sec">No pátio <span>'+pat.length+'</span></div><div class="fa-grade">'+pat.map(faItemHtml).join('')+'</div>';
+  if(L.length && !F.length) h+='<div class="empty">Nenhum veículo neste filtro.</div>';
+  if(semPos.length && FA.f==='todos') h+='<div class="fa-nota">Sem posição do Cobli: '+semPos.map(function(v){ return esc(v.placa); }).join(', ')+' (sem rastreador ou placa diferente no Cobli).</div>';
+  document.getElementById('faLista').innerHTML=h;
+  var nc=L.filter(function(x){ return !x.carro; }).length, nr=L.length-nc;
+  document.getElementById('faResumo').innerHTML=L.length ? [
+    ['fa-r-cam', FA_CAMINHAO, nc, nc===1?'caminhão':'caminhões'], ['fa-r-car', FA_CARRO, nr, nr===1?'carro':'carros'],
+    ['fa-r-rod', '<i class="fa-dot" style="background:var(--green)"></i>', L.filter(function(x){ return x.st==='rod'; }).length, 'rodando agora'],
+    ['fa-r-pat', faSvg(FA_IC.pin,22), L.filter(function(x){ return x.patio; }).length, 'no pátio'] ]
+    .map(function(q){ return '<div class="fa-rq '+q[0]+'"><span class="fa-rq-ic">'+q[1]+'</span><div><b>'+q[2]+'</b><span>'+q[3]+'</span></div></div>'; }).join('') : '';
+}
+/* trocar o nome do motorista: salvar trava (🔒) o nome; destravar volta ao nome do Cobli */
+window.faEditar=function(ev, k){
+  if(ev){ ev.stopPropagation(); ev.preventDefault(); }
+  if(!podeGestaoFrota()){ alert('Só a gestão da frota pode trocar o nome do motorista.'); return; }
+  var x=FA.L.filter(function(y){ return y.k===k; })[0]; if(!x) return;
+  var cobli=String(x.v.motorista||(x.r&&x.r.motorista)||'').trim(), atual=x.m.fixo?x.m.nome:cobli;
+  var nomes={}; (escCfg().equipe||[]).forEach(function(p){ if(p&&p.nome) nomes[p.nome]=1; });
+  FA.L.forEach(function(y){ if(y.v.motorista) nomes[y.v.motorista]=1; if(y.m.fixo) nomes[y.m.nome]=1; });
+  Object.keys(rotasHoje||{}).forEach(function(r){ var m=rotasHoje[r]&&rotasHoje[r].motorista; if(m) nomes[m]=1; });
+  var o=x.m.o;
+  modal({ titulo:'Motorista do '+esc(x.pl), sub:x.m.fixo?'🔒 Nome travado à mão'+(o&&o.em?' em '+esc(dataBR(String(o.em).slice(0,10))):'')+(o&&o.por?' por '+esc(String(o.por).split('@')[0]):'')+'. O Cobli não muda.':'O nome vem do Cobli. Trocar aqui trava o nome (🔒): o Cobli deixa de mudar.',
+    body:'<div class="fld"><label>Nome do motorista</label><input type="text" id="fa-nome" list="fa-nomes" value="'+esc(atual)+'" placeholder="Nome de quem está com o veículo" autocomplete="off">'
+      +'<datalist id="fa-nomes">'+Object.keys(nomes).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }).map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist></div>'
+      +'<div class="fhint" style="margin-top:8px">No Cobli: <b>'+esc(cobli||'não identificado')+'</b>. O nome travado vale nesta tela e nos cartões e no mapa das Rotas de hoje.</div>',
+    extra:x.m.fixo?'<button class="btn btn-sm btn-ghost" id="fa-dest" style="margin-right:auto">Destravar (usar o do Cobli)</button>':'',
+    ok:'🔒 Salvar e travar', onOk:function(){
+      var nm=String(document.getElementById('fa-nome').value||'').trim().replace(/\s+/g,' ');
+      if(!nm){ alert('Escreva o nome, ou use "Destravar" para voltar ao nome do Cobli.'); return false; }
+      var p={}; p[k]={ nome:nm, fixo:true, em:new Date().toISOString(), por:sessaoEmail||'', cobli:cobli };
+      setDoc(doc(dbC,'frotaConfig','motoristas'), { placas:p }, { merge:true })
+        .then(function(){ fecharModal(); })
+        .catch(function(e){ alert('Não foi possível salvar o nome: '+(e.code==='permission-denied'?'sem permissão.':(e.code||e.message))); });
+      return false;
+    } });
+  var bd=document.getElementById('fa-dest');
+  if(bd) bd.onclick=function(){
+    var p={}; p[k]={ fixo:false, em:new Date().toISOString(), por:sessaoEmail||'' };
+    setDoc(doc(dbC,'frotaConfig','motoristas'), { placas:p }, { merge:true })
+      .then(function(){ fecharModal(); })
+      .catch(function(e){ alert('Não foi possível destravar: '+(e.code==='permission-denied'?'sem permissão.':(e.code||e.message))); });
+  };
+};
+
 /* ===== MAPA DA FROTA AGORA (Painel) =====
    Posição de cada caminhão (robô grava frotaRotasHoje/_posicoes a cada rodada,
    lida do Cobli) + as paradas que ainda faltam em cada rota, ligadas na ordem.
@@ -7096,7 +7299,7 @@ function rhMapaAtualizar(lista, forcar){
     if(v){
       D.pts.push([v.lat,v.lng]);
       R.velho=v.em && (Date.now()-v.em>30*60000);
-      R.popup='<div class="rt-pop"><b>'+esc(r.nome||'Rota')+'</b><br>'+esc([r.motorista||v.motorista, r.placa].filter(Boolean).join(' · '))
+      R.popup='<div class="rt-pop"><b>'+esc(r.nome||'Rota')+'</b><br>'+esc([faMotTxt(r.placa, r.motorista||v.motorista), r.placa].filter(Boolean).join(' · '))
         +'<br>'+(v.ign?(v.vel>3?'Rodando a <b>'+v.vel+' km/h</b>':'Parado, motor ligado'):'Motor desligado')
         +'<br>Posição de '+esc(rhHora(v.em))+(R.velho?' <span style="color:#c62828">(desatualizada)</span>':'')
         +'<br>Entregas '+(r.feitas||0)+' / '+(r.total||0)+(falta.length?' · faltam '+falta.length:'')
@@ -7106,7 +7309,7 @@ function rhMapaAtualizar(lista, forcar){
   });
   if(rhMapaOpc.outros && !rhMapaOpc.rota) Object.keys(vs).forEach(function(pl){
     if(usadas[pl]) return; var v=vs[pl]; D.pts.push([v.lat,v.lng]);
-    D.outros.push({ pl:pl, v:v, popup:'<div class="rt-pop"><b>'+esc(pl)+'</b>'+(v.motorista?'<br>'+esc(v.motorista):'')+'<br>Sem rota hoje<br>'
+    D.outros.push({ pl:pl, v:v, popup:'<div class="rt-pop"><b>'+esc(pl)+'</b>'+(faMotTxt(pl,v.motorista)?'<br>'+esc(faMotTxt(pl,v.motorista)):'')+'<br>Sem rota hoje<br>'
       +(v.ign?(v.vel>3?'Rodando a '+v.vel+' km/h':'Parado, motor ligado'):'Motor desligado')+'<br>Posição de '+esc(rhHora(v.em))+'</div>' });
   });
   /* caminhões no mesmo lugar (ex.: todos no pátio): abre em leque para os nomes não se sobreporem */
@@ -12403,7 +12606,7 @@ function liberar(d){
       else if(x.id==='_posicoes'){ if(x.data().data===dataLocalHoje()) rhPos=x.data(); }
       else if(x.id.charAt(0)!=='_') rotasHoje[x.id]=x.data();
     });
-    if(pagina==='painel') renderRotasHoje();
+    if(pagina==='painel') renderRotasHoje(); else if(pagina==='frotaagora') renderFrotaAgora();
   });
   ouvir('frotaTelemetria', collection(dbC,'frotaTelemetria'), function(s){
     telemetria={}; telemetriaMeta=null;
@@ -12439,6 +12642,15 @@ function liberar(d){
       cxMigracao=null;
     }
     render();
+  });
+  /* Frota agora: última posição conhecida de cada veículo (mesmo de outro dia) e os nomes de motorista travados à mão */
+  ouvir('frotaPosicoes', doc(dbC,'frotaRotasHoje','_posicoes'), function(s){
+    faPos=s.exists()?s.data():null;
+    if(pagina==='frotaagora') renderFrotaAgora();
+  });
+  ouvir('frotaMotoristas', doc(dbC,'frotaConfig','motoristas'), function(s){
+    FA_MOT=(s.exists() && s.data().placas) || {};
+    if(pagina==='frotaagora') renderFrotaAgora(); else if(pagina==='painel') renderRotasHoje();
   });
   ouvir('frotaConfig', doc(dbC,'frotaConfig','app'), function(s){
     if(s.exists()){
