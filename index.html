@@ -953,6 +953,8 @@ html[data-pal="brasa"] .placa{letter-spacing:.06em}
 .esc-grid td{vertical-align:top;padding:8px 8px;white-space:normal}
 .esc-grid th{white-space:nowrap}
 .esc-grid-p{width:100%;table-layout:fixed}
+.vc-excluir,.btn-perigo-txt{color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 45%,transparent)!important}
+.btn.btn-perigo{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 .esc-grid-p th{white-space:normal}
 .esc-grid-p .esc-vaga{min-width:0}
 .esc-grid-p .esc-lin{flex-wrap:nowrap}
@@ -8408,7 +8410,8 @@ window.abrirVeiculo=function(id){
         '<input type="checkbox" id="vc-ativo"'+((v.ativo!==false)?' checked':'')+' style="width:17px;height:17px;accent-color:var(--primary)">'+
         '<span>Veículo ativo</span></label>')+
       '<div class="fld" style="margin-top:12px"><label>Observação</label><textarea id="vc-obs">'+esc(v?v.obs:'')+'</textarea></div>',
-    extra: novo?'':'<button class="btn btn-sm btn-ghost" onclick="fecharModal();abrirLanc(\'km\',\''+esc(id)+'\')">Lançar km</button>',
+    extra: novo?'':'<button class="btn btn-sm btn-ghost vc-excluir" style="margin-right:auto" onclick="excluirVeiculo(\''+esc(id)+'\')">Excluir veículo</button>'
+      +'<button class="btn btn-sm btn-ghost" onclick="fecharModal();abrirLanc(\'km\',\''+esc(id)+'\')">Lançar km</button>',
     ok:'Salvar',
     onOk:function(){
       var placa=norm(document.getElementById('vc-placa').value).replace(/\s/g,'');
@@ -8538,6 +8541,47 @@ window.verVeiculo=function(id){
         (podeCadastrar?'<button class="btn btn-sm btn-ghost" onclick="fecharModal();abrirVeiculo(\''+esc(id)+'\')">✎ Editar dados</button>':'')
       : ''
   });
+};
+
+/* excluir veículo (dez/2026): sem histórico apaga direto (ex.: cadastro em dobro); com lançamentos, documentos
+   ou checklists, recomenda desativar (some das listas e guarda o histórico) e deixa excluir mesmo assim. Os
+   lançamentos não são apagados: ficam no histórico como "(removido)". */
+window.excluirVeiculo=function(id){
+  if(!podeCadastrar){ alert('Só quem cadastra veículo pode excluir.'); return; }
+  var v=veic(id); if(!v) return;
+  var nome=esc(v.placa||v.apelido||'veículo');
+  var n={ mov:movsDe(id).length, doc:docs.filter(function(d){ return d.veiculoId===id; }).length,
+    chk:(checklists||[]).filter(function(c){ return c.veiculoId===id; }).length,
+    est:(estoqueMov||[]).filter(function(m){ return m.veiculoId===id; }).length,
+    bom:(bombaMov||[]).filter(function(m){ return m.veiculoId===id; }).length };
+  var lst=[]; if(n.mov) lst.push(n.mov+' lançamento'+(n.mov>1?'s':'')); if(n.doc) lst.push(n.doc+' documento'+(n.doc>1?'s':''));
+  if(n.chk) lst.push(n.chk+' checklist'+(n.chk>1?'s':'')); if(n.est) lst.push(n.est+' saída'+(n.est>1?'s':'')+' de pneu/óleo');
+  if(n.bom) lst.push(n.bom+' abastecimento'+(n.bom>1?'s':'')+' na bomba');
+  var gemeo=veiculos.filter(function(x){ return x.firestoreId!==id && norm(x.placa)===norm(v.placa); }).length;
+  function apagar(){
+    deleteDoc(doc(dbC,'frotaVeiculos',id))
+      .then(function(){ fecharModal(); })
+      .catch(function(e){ console.error('excluirVeiculo:',e); alert('Não foi possível excluir: '+(e.code==='permission-denied'?'sem permissão.':(e.code||e.message))); });
+  }
+  if(!lst.length){
+    modal({ titulo:'Excluir '+nome+'?', sub:gemeo?'Há outro cadastro com a mesma placa: este, sem histórico, pode sair.':'Este veículo não tem lançamentos, documentos nem checklists.',
+      body:'<div class="fhint">O cadastro sai da lista de Veículos e não dá para desfazer.</div>',
+      ok:'Excluir', onOk:function(){ apagar(); return false; } });
+    var b=document.getElementById('modal-ok'); if(b) b.classList.add('btn-perigo');
+    return;
+  }
+  modal({ titulo:'Excluir '+nome+'?', sub:'Este veículo tem histórico: '+lst.join(', ')+'.',
+    body:'<div class="fhint" style="line-height:1.55"><b>Recomendado: desativar.</b> O veículo some das listas e dos lançamentos novos, e o histórico continua nos custos.<br><br>'
+      +'<b>Excluir</b> apaga só o cadastro. Os lançamentos e documentos ficam guardados, mas aparecem como "(removido)" e saem das contas por veículo. Não dá para desfazer.</div>',
+    extra:'<button class="btn btn-sm btn-ghost btn-perigo-txt" id="vc-exc-mesmo" style="margin-right:auto">Excluir mesmo assim</button>',
+    ok:v.ativo===false?'':'Desativar', onOk:function(){
+      setDoc(doc(dbC,'frotaVeiculos',id), { ativo:false, atualizadoEm:agora(), atualizadoPor:sessaoEmail }, { merge:true })
+        .then(function(){ fecharModal(); })
+        .catch(function(e){ console.error('desativarVeiculo:',e); alert('Não foi possível desativar: '+(e.code||e.message)); });
+      return false; } });
+  document.getElementById('vc-exc-mesmo').onclick=function(){
+    if(confirm('Excluir o cadastro de '+(v.placa||'')+'? Não dá para desfazer.')) apagar();
+  };
 };
 
 window.abrirDoc=function(id){
