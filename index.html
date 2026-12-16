@@ -999,6 +999,9 @@ input.esc-hora{width:108px;padding:5px 7px}
 .esc-lin.esc-vazia select{border-color:var(--amber);color:var(--muted);font-weight:400}
 .esc-lin.esc-dup select{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .esc-papel{font-size:10px;font-weight:700;color:var(--muted);width:12px}
+.esc-lin-v{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.esc-papel-v{width:14px;display:inline-flex;color:var(--area,var(--primary))}
+.esc-lin.esc-vazia-v select{color:var(--muted);font-weight:400}
 .esc-pes td{white-space:nowrap;font-size:12px}
 .esc-clic{cursor:pointer}
 .esc-clic:hover{background:var(--card-2)}
@@ -10863,7 +10866,7 @@ var ESC={ aba:'escala', semana:'', cfg:null, ponto:[], pontoInfo:null, carregado
   semCarregada:'', grade:{}, fixos:{}, quadroSem:null, salvoEm:'', salvoPor:'', sujo:false, cfgSujo:false,
   base:null, baseChave:'', carregandoBase:false, erroBase:'', H:{}, desconhecidos:[], histP:{},
   calc:false, ult:null, salvando:'', ok:'', pontoLido:null,
-  vagas:{}, fixosP:{}, travados:{}, extras:[], ajSem:{} };   /* modo dia: vagas['dia|ROTA']={a:motorista,b:parceiro}; fixosP['dia|ROTA|a']=id, ['dia|folga|id']=1 */
+  vagas:{}, fixosP:{}, travados:{}, extras:[], ajSem:{} };   /* modo dia: vagas['dia|ROTA']={a:motorista,b:parceiro,c:placa do veículo}; fixosP['dia|ROTA|a']=id, ['dia|folga|id']=1 */
 
 function escCfgPadrao(){
   return { equipe:[], duplas:[], quadro:JSON.parse(JSON.stringify(ESC_QUADRO_PADRAO)),
@@ -11083,7 +11086,7 @@ function escCarregarSemana(){
     var d=snap.exists() ? snap.data() : null;
     ESC.grade=(d && d.grade) || {}; ESC.fixos=(d && d.fixos) || {};
     ESC.vagas={}; ESC.fixosP={};
-    ((d && d.vagas)||[]).forEach(function(v){ if(v && v.d && v.r) ESC.vagas[escVK(v.d,v.r)]={ a:v.a||'', b:v.b||'' }; });
+    ((d && d.vagas)||[]).forEach(function(v){ if(v && v.d && v.r) ESC.vagas[escVK(v.d,v.r)]={ a:v.a||'', b:v.b||'', c:v.c||'' }; });
     ((d && d.fixosP)||[]).forEach(function(f){ if(f && f.k) ESC.fixosP[f.k]=f.v; });
     ESC.travados={}; ((d && d.travados)||[]).forEach(function(x){ ESC.travados[x]=1; });
     ESC.extras=((d && d.extras)||[]).slice();
@@ -11150,7 +11153,7 @@ window.escSalvarSemana=function(){
   Object.keys(ESC.fixos).forEach(function(k){ if(grade[k.split('|')[0]]) fixos[k]=ESC.fixos[k]; });
   dias.forEach(function(x){ escRotasDia(x).forEach(function(r){ var h=escH(r,x); if(escTemHora(h)) hor.push({ d:x, r:r, e:escHM(h.ent), s:escHM(h.sai), f:h.fonte||'ajuste' }); }); });
   var vagas=[], fixosP=[], nomesP={};
-  dias.forEach(function(x){ escRotasDia(x).forEach(function(r){ var v=escVaga(x,r); if(v.a || v.b) vagas.push({ d:x, r:r, a:v.a||'', b:v.b||'' }); }); });
+  dias.forEach(function(x){ escRotasDia(x).forEach(function(r){ var v=escVaga(x,r); if(v.a || v.b || v.c) vagas.push({ d:x, r:r, a:v.a||'', b:v.b||'', c:v.c||'' }); }); });
   Object.keys(ESC.fixosP).forEach(function(k){ fixosP.push({ k:k, v:ESC.fixosP[k] }); });
   vagas.forEach(function(v){ [v.a,v.b].forEach(function(id){ var p=escPessoa(id); if(p) nomesP[id]=p.nome; }); });
   var dados={ semana:ESC.semana, modo:escModo(), quadro:escQuadro6(ESC.quadroSem), grade:grade, duplas:nomes, fixos:fixos,
@@ -11743,7 +11746,7 @@ function escGravarPonto(novas){
 function escLinhasDia(d){
   if(escModo()==='dia') return escRotasDia(d).map(function(r){
     var v=escVaga(d,r), a=escPessoa(v.a), b=escPessoa(v.b);
-    return { rota:r, a:a, b:b, nome:(a||b)?(a?escCurto(a):'?')+' + '+(b?escCurto(b):'?'):'', h:escH(r,d) };
+    return { rota:r, a:a, b:b, nome:(a||b)?(a?escCurto(a):'?')+' + '+(b?escCurto(b):'?'):'', h:escH(r,d), veic:v.c||'' };
   });
   var dup=escDuplasAtivas();
   return escRotasDia(d).map(function(r){
@@ -11754,10 +11757,10 @@ function escLinhasDia(d){
 window.escImprimir=function(){
   var dias=escDiasSem(), t='';
   dias.forEach(function(d){
-    t+='<tr class="dia"><td colspan="5">'+ESC_DN[d]+' '+rhhDM(rhhSoma(ESC.semana,d-1))+'</td></tr>';
+    t+='<tr class="dia"><td colspan="6">'+ESC_DN[d]+' '+rhhDM(rhhSoma(ESC.semana,d-1))+'</td></tr>';
     escLinhasDia(d).forEach(function(l){
       var a=l.a, b=l.b;
-      t+='<tr><td><b>'+esc(l.rota)+'</b></td><td>'+(a?esc(a.nome):'<i>sem dupla</i>')+'</td><td>'+(b?esc(b.nome):'')+'</td><td>'+(escTemHora(l.h)?escHM(l.h.ent):'')+'</td><td>'+(escTemHora(l.h)?escHM(l.h.sai):'')+'</td></tr>';
+      t+='<tr><td><b>'+esc(l.rota)+'</b></td><td>'+(a?esc(a.nome):'<i>sem dupla</i>')+'</td><td>'+(b?esc(b.nome):'')+'</td><td>'+(l.veic?esc(escVeicNome(l.veic)):'')+'</td><td>'+(escTemHora(l.h)?escHM(l.h.ent):'')+'</td><td>'+(escTemHora(l.h)?escHM(l.h.sai):'')+'</td></tr>';
     });
   });
   var html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Escala '+rhhDM(ESC.semana)+'</title><style>'
@@ -11766,7 +11769,7 @@ window.escImprimir=function(){
     +'tr.dia td{background:#ff6a13;color:#fff;font-weight:700}@media print{body{margin:8mm}}</style></head><body>'
     +'<h1>Escala da semana — '+rhhDM(ESC.semana)+' a '+rhhDM(rhhSoma(ESC.semana,(dias.length?dias[dias.length-1]:5)-1))+'</h1>'
     +'<p>Entrada e saída = média da jornada (relógio ponto ou Cobli). Descanso mínimo de '+escDur(escInter())+' entre jornadas.</p>'
-    +'<table><thead><tr><th>Rota</th><th>Motorista</th><th>Ajudante / 2º motorista</th><th>Entrada</th><th>Saída</th></tr></thead><tbody>'+t+'</tbody></table>'
+    +'<table><thead><tr><th>Rota</th><th>Motorista</th><th>Ajudante / 2º motorista</th><th>Veículo</th><th>Entrada</th><th>Saída</th></tr></thead><tbody>'+t+'</tbody></table>'
     +'<script>window.onload=function(){window.print();}<\/script></body></html>';
   var w=window.open('','_blank');
   if(!w){ alert('O navegador bloqueou a janela de impressão. Libere pop-ups para este site.'); return; }
@@ -11777,7 +11780,7 @@ window.escCopiar=function(){
   dias.forEach(function(d){
     t+='\n*'+ESC_DN[d]+' '+rhhDM(rhhSoma(ESC.semana,d-1))+'*\n';
     escLinhasDia(d).forEach(function(l){
-      t+=l.rota+': '+(l.nome||'sem dupla')+(escTemHora(l.h)?' (entra '+escHM(l.h.ent)+')':'')+'\n';
+      t+=l.rota+': '+(l.nome||'sem dupla')+(l.veic?' · '+l.veic:'')+(escTemHora(l.h)?' (entra '+escHM(l.h.ent)+')':'')+'\n';
     });
   });
   function caixa(){ modal({ titulo:'Copiar para o WhatsApp', body:'<textarea style="min-height:320px" onfocus="this.select()">'+esc(t)+'</textarea>' }); }
@@ -11952,6 +11955,31 @@ window.escCelP=function(d, k, s, v){
   if(v) ESC.fixosP[key+'|'+s]=v; else delete ESC.fixosP[key+'|'+s];
   ESC.sujo=true; renderEscala();
 };
+/* veículo (caminhão, HR, carro) de cada rota em cada dia: guarda a placa */
+window.escCelV=function(d, k, v){
+  if(!podeConfig) return;
+  var r=escRotasDia(d)[k]; if(!r) return;
+  var key=escVK(d,r), vg=ESC.vagas[key]=Object.assign({}, ESC.vagas[key]||{});
+  vg.c=v||''; ESC.sujo=true; renderEscala();
+};
+function escVeicNome(placa){
+  if(!placa) return '';
+  var v=veiculos.filter(function(x){ return x.placa===placa; })[0];
+  var ap=v ? (v.apelido||v.modelo||'') : '';
+  return placa+(ap?' · '+ap:'');
+}
+function escOpVeic(sel, usadosDia){
+  var o='<option value="">sem veículo</option>', tem=false;
+  ativos().filter(function(v){ return v.placa; }).slice()
+    .sort(function(x,y){ var cx=faCarro(x)?1:0, cy=faCarro(y)?1:0; return (cx-cy) || String(x.placa).localeCompare(String(y.placa),'pt-BR'); })
+    .forEach(function(v){
+      if(v.placa===sel) tem=true;
+      var ap=v.apelido||v.modelo||'', marca=(usadosDia[v.placa] && v.placa!==sel) ? ' · já em outra rota' : '';
+      o+='<option value="'+esc(v.placa)+'"'+(v.placa===sel?' selected':'')+'>'+esc(v.placa+(ap?' · '+ap:''))+marca+'</option>';
+    });
+  if(sel && !tem) o+='<option value="'+esc(sel)+'" selected>'+esc(sel)+' (fora do cadastro)</option>';
+  return o;
+}
 window.escSoltarP=function(d, k, s){
   var r=escRotasDia(d)[k]; if(!r || !podeConfig) return;
   delete ESC.fixosP[escVK(d,r)+'|'+s]; ESC.sujo=true; renderEscala();
@@ -11997,7 +12025,8 @@ function escSugerirP(){
     catch(e){ console.error('escala sugerir:', e); ESC.calc=false; renderEscala(); alert('Erro ao calcular: '+(e.message||e)); return; }
     ESC.calc=false;
     if(res.erro){ renderEscala(); alert((res.diaFalta?ESC_DN[res.diaFalta]+': ':'')+res.erro+'\nConfira a equipe (aba Equipe e duplas) ou as rotas desta semana.'); return; }
-    dias.forEach(function(d){ rotas[d].forEach(function(r){ ESC.vagas[escVK(d,r)]=res.vagas[d+'|'+escChave(r)]; }); });
+    /* o Sugerir escolhe as pessoas; o veículo de cada rota fica como estava */
+    dias.forEach(function(d){ rotas[d].forEach(function(r){ var key=escVK(d,r), c=(ESC.vagas[key]||{}).c||''; ESC.vagas[key]=Object.assign({}, res.vagas[d+'|'+escChave(r)], { c:c }); }); });
     ESC.ult={ ok:res.ok, quando:new Date() }; ESC.sujo=true; renderEscala();
   }, 40);
 }
@@ -12076,13 +12105,15 @@ function escOpVaga(lista, sel, soMot, usadosDia){
   if(sel && !tem){ var p=escPessoa(sel); o+='<option value="'+esc(sel)+'" selected>'+esc(p?escCurto(p):'(removido)')+'</option>'; }
   return o;
 }
+var ESC_IC_VEIC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>';
 function escHtmlGradeP(dias){
   var pode=podeConfig, pes=escPessoasMatriz(), I=escInter();
   var maxR=0; dias.forEach(function(d){ maxR=Math.max(maxR, escRotasDia(d).length); });
-  var usados={}, folgas={};
+  var usados={}, folgas={}, usadosV={};
   dias.forEach(function(d){
-    usados[d]={};
-    escRotasDia(d).forEach(function(r){ var v=escVaga(d,r); [v.a,v.b].forEach(function(x){ if(x) usados[d][x]=(usados[d][x]||0)+1; }); });
+    usados[d]={}; usadosV[d]={};
+    escRotasDia(d).forEach(function(r){ var v=escVaga(d,r); [v.a,v.b].forEach(function(x){ if(x) usados[d][x]=(usados[d][x]||0)+1; });
+      if(v.c) usadosV[d][v.c]=(usadosV[d][v.c]||0)+1; });
   });
   var h='<div class="tw" style="margin-top:12px"><div class="tscroll" style="max-height:none"><table class="esc-grid"><thead><tr>'
     +dias.map(function(d){
@@ -12110,6 +12141,11 @@ function escHtmlGradeP(dias){
         else if(fx) h+=pode?'<button class="esc-pin" title="Escolhido à mão: o Sugerir mantém. Clique para soltar." onclick="escSoltarP('+d+','+k+',\''+s+'\')">📌</button>':'<span>📌</span>';
         h+='</div>';
       });
+      var pc=v.c||'', dupV=pc && usadosV[d][pc]>1;
+      h+='<div class="esc-lin esc-lin-v'+(dupV?' esc-dobra':'')+(pc?'':' esc-vazia-v')+'"><span class="esc-papel esc-papel-v" title="Veículo">'+ESC_IC_VEIC+'</span>';
+      if(pode) h+='<select onchange="escCelV('+d+','+k+',this.value)" title="Veículo desta rota (caminhão, HR, carro)'+(dupV?': o mesmo veículo está em outra rota neste dia':'')+'">'+escOpVeic(pc, usadosV[d])+'</select>';
+      else h+='<span class="esc-ro">'+(pc?esc(escVeicNome(pc)):'sem veículo')+'</span>';
+      h+='</div>';
       h+='</td>';
     });
     h+='</tr>';
