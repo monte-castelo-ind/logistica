@@ -953,6 +953,26 @@ html[data-pal="brasa"] .placa{letter-spacing:.06em}
 .esc-grid td{vertical-align:top;padding:8px 8px;white-space:normal}
 .esc-grid th{white-space:nowrap}
 .esc-grid-p{width:100%;table-layout:fixed}
+.vd-dias{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+.vd-resumo{margin-top:0}
+.vd-alerta b{color:var(--amber)}
+.vd-card .fa-veic{color:var(--area,var(--primary))}
+.vd-card.vd-hr .fa-veic{color:var(--blue)}
+.vd-card.vd-carro .fa-veic{color:var(--muted)}
+.vd-card .fa-st{color:var(--text)}
+.vd-card.vd-dup{border-color:var(--amber)}
+.vd-dupla{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;margin-top:4px}
+.vd-dupla i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);display:inline-block;width:16px}
+.vd-dupla em{color:var(--amber);font-weight:500}
+.vd-aviso{font-size:12px;color:var(--amber);font-weight:600;margin-top:4px}
+.vd-semv{display:flex;flex-wrap:wrap;gap:7px}
+.vd-semv span{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 10%,transparent)}
+.vd-livres{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vd-livre{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 12px;opacity:.75}
+.vd-livre .fa-veic{width:58px;height:36px;color:var(--muted);flex:0 0 58px}
+.vd-livre div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vd-livre div span{font-size:12px;color:var(--muted)}
+.vd-livre .fa-placa{align-self:flex-start}
 .vc-excluir,.btn-perigo-txt{color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 45%,transparent)!important}
 .btn.btn-perigo{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
 .esc-grid-p th{white-space:normal}
@@ -11412,6 +11432,7 @@ function escHtmlEscala(){
     +'<button class="btn btn-sm btn-ghost" onclick="escSemana(1)" title="Semana seguinte">›</button>'
     +(pode?'<button class="btn btn-sm" onclick="escSugerir()"'+(ESC.calc?' disabled':'')+'>'+(ESC.calc?'Calculando…':(escModo()==='dia' && Object.keys(ESC.travados||{}).length?'⇄ Sugerir o resto':'⇄ Sugerir escala'))+'</button>'
       +'<button class="btn btn-sm'+(ESC.sujo?'':' btn-ghost')+'" onclick="escSalvarSemana()">Salvar semana</button>':'')
+    +(escModo()==='dia'?'<button class="btn btn-sm'+(ESC.verVeic?'':' btn-ghost')+'" onclick="escVerVeic()">'+(ESC.verVeic?'← Voltar à grade':'Veículos do dia')+'</button>':'')
     +'<button class="btn btn-sm btn-ghost" onclick="escImprimir()">Imprimir</button>'
     +'<button class="btn btn-sm btn-ghost" onclick="escCopiar()">Copiar p/ WhatsApp</button>'
     +'<span class="rh-sub">'+escStatus('semana')+'</span></div>';
@@ -11434,6 +11455,7 @@ function escHtmlEscala(){
     if(!escPessoasMatriz().length) return h+'<div class="card" style="margin-top:12px"><b>Ninguém na Matriz.</b><div class="rh-sub" style="margin-top:6px">Cadastre a equipe (motoristas e ajudantes) e marque quem está na Filial ou afastado.</div>'
       +'<button class="btn btn-sm" style="margin-top:10px" onclick="escAba(\'equipe\')">Ir para Equipe e duplas</button></div>';
     var cfP=escConferirP(dias);
+    if(ESC.verVeic) return h+escHtmlVeicDia(dias);
     return h+escHtmlExtraForm()+escHtmlGradeP(dias)+escHtmlConfP(cfP)+escHtmlPessoasP(dias, cfP);
   }
   if(!dup.length){
@@ -12192,6 +12214,50 @@ function escOpVaga(lista, sel, soMot, usadosDia){
   return o;
 }
 var ESC_IC_VEIC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>';
+/* ---------- Veículos do dia (dez/2026): os caminhões, HR e carros escalados num dia, em desenhos como na Frota agora ---------- */
+window.escVerVeic=function(){ ESC.verVeic=!ESC.verVeic; renderEscala(); };
+window.escDiaVeic=function(d){ ESC.diaVeic=d; renderEscala(); };
+function escHtmlVeicDia(dias){
+  if(!dias.length) return '<div class="rh-sub" style="margin-top:12px">A semana não tem rotas.</div>';
+  var hojeD=(function(){ var x=new Date(); return x.getDay(); })();
+  var d=dias.indexOf(ESC.diaVeic)>=0 ? ESC.diaVeic : (ESC.semana===rhhSemanaDe(dataLocalHoje()) && dias.indexOf(hojeD)>=0 ? hojeD : dias[0]);
+  ESC.diaVeic=d;
+  var cad={}; veiculos.forEach(function(v){ if(v.placa) cad[v.placa]=v; });
+  var usados={}, cards=[], semV=[];
+  escRotasDia(d).forEach(function(r){
+    var vg=escVaga(d,r), a=escPessoa(vg.a), b=escPessoa(vg.b), hr=escH(r,d);
+    if(!vg.c){ semV.push(r); return; }
+    usados[vg.c]=(usados[vg.c]||0)+1;
+    cards.push({ r:r, pl:vg.c, v:cad[vg.c]||null, a:a, b:b, hr:hr });
+  });
+  function ic(v){ return faCarro(v) ? FA_CARRO : (faHR(v) ? FA_HR : FA_CAMINHAO); }
+  function nomeV(v, pl){ return v ? (v.apelido||[v.marca,v.modelo].filter(Boolean).join(' ')||v.tipo||'') : 'fora do cadastro'; }
+  var h='<div class="vd-dias">'+dias.map(function(x){ var n=escRotasDia(x).filter(function(r){ return escVaga(x,r).c; }).length;
+      return '<button class="fa-chip'+(x===d?' on':'')+'" onclick="escDiaVeic('+x+')">'+ESC_DN[x]+' '+rhhDM(rhhSoma(ESC.semana,x-1))+' <span>'+n+'</span></button>'; }).join('')+'</div>';
+  var nc=cards.filter(function(c){ return !faCarro(c.v) && !faHR(c.v); }).length, nh=cards.filter(function(c){ return faHR(c.v); }).length, nr=cards.length-nc-nh;
+  h+='<div class="fa-resumo vd-resumo">'
+    +'<div class="fa-rq"><span class="fa-rq-ic">'+FA_CAMINHAO+'</span><div><b>'+nc+'</b><span>'+(nc===1?'caminhão':'caminhões')+'</span></div></div>'
+    +'<div class="fa-rq"><span class="fa-rq-ic">'+FA_HR+'</span><div><b>'+nh+'</b><span>HR</span></div></div>'
+    +'<div class="fa-rq"><span class="fa-rq-ic">'+FA_CARRO+'</span><div><b>'+nr+'</b><span>'+(nr===1?'carro':'carros')+'</span></div></div>'
+    +'<div class="fa-rq'+(semV.length?' vd-alerta':'')+'"><span class="fa-rq-ic">'+ESC_IC_VEIC+'</span><div><b>'+semV.length+'</b><span>'+(semV.length===1?'rota sem veículo':'rotas sem veículo')+'</span></div></div></div>';
+  h+='<div class="fa-sec">Na rua '+ESC_DN[d].toLowerCase()+' <span>'+cards.length+'</span></div>';
+  if(!cards.length) h+='<div class="rh-sub" style="margin-bottom:14px">Nenhum veículo escolhido neste dia. Escolha na grade (linha com o caminhão em cada rota).</div>';
+  else h+='<div class="fa-grade">'+cards.map(function(c){
+    var dup=usados[c.pl]>1, tipo=faCarro(c.v)?'carro':(faHR(c.v)?'hr':'cam');
+    return '<div class="fa-card vd-card vd-'+tipo+(dup?' vd-dup':'')+'">'
+      +'<div class="fa-topo"><span class="fa-veic">'+ic(c.v)+'</span><span class="fa-st">'+(escTemHora(c.hr)?escHM(c.hr.ent)+' às '+escHM(c.hr.sai):'sem horário')+'</span></div>'
+      +'<div class="fa-l1"><b class="fa-mot">'+esc(c.r)+'</b></div>'
+      +'<div class="fa-l2"><span class="fa-placa">'+esc(c.pl)+'</span><span>'+esc(nomeV(c.v,c.pl))+'</span></div>'
+      +'<div class="vd-dupla"><span><i>M</i>'+(c.a?esc(escCurto(c.a)):'<em>sem motorista</em>')+'</span><span><i>P</i>'+(c.b?esc(escCurto(c.b)):'<em>sem parceiro</em>')+'</span></div>'
+      +(dup?'<div class="vd-aviso">Mesmo veículo em outra rota neste dia</div>':'')
+      +'</div>'; }).join('')+'</div>';
+  if(semV.length) h+='<div class="fa-sec" style="margin-top:22px">Rotas sem veículo <span>'+semV.length+'</span></div><div class="vd-semv">'+semV.map(function(r){ return '<span>'+esc(r)+'</span>'; }).join('')+'</div>';
+  var livres=ativos().filter(function(v){ return v.placa && !usados[v.placa] && !faCarro(v) && !/moto/i.test(v.tipo||''); })
+    .sort(function(x,y){ return (faHR(x)?1:0)-(faHR(y)?1:0) || String(x.placa).localeCompare(String(y.placa)); });
+  if(livres.length) h+='<div class="fa-sec" style="margin-top:22px">Caminhões e HR sem rota neste dia <span>'+livres.length+'</span></div><div class="vd-livres">'
+    +livres.map(function(v){ return '<div class="vd-livre"><span class="fa-veic">'+ic(v)+'</span><div><b class="fa-placa">'+esc(v.placa)+'</b><span>'+esc(nomeV(v))+'</span></div></div>'; }).join('')+'</div>';
+  return h;
+}
 function escHtmlGradeP(dias){
   var pode=podeConfig, pes=escPessoasMatriz(), I=escInter();
   var maxR=0; dias.forEach(function(d){ maxR=Math.max(maxR, escRotasDia(d).length); });
