@@ -953,6 +953,23 @@ html[data-pal="brasa"] .placa{letter-spacing:.06em}
 .esc-grid td{vertical-align:top;padding:8px 8px;white-space:normal}
 .esc-grid th{white-space:nowrap}
 .esc-grid-p{width:100%;table-layout:fixed}
+.vf-tipos-w{position:relative}
+.vf-tipos-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:190px;height:100%;min-height:38px;padding:8px 13px;border-radius:10px;
+  border:1px solid var(--border);background:var(--campo,var(--card));color:var(--text);font:500 13.5px 'Archivo',sans-serif;cursor:pointer;white-space:nowrap}
+.vf-tipos-btn.mexido{border-color:var(--primary)}
+.vf-tipos-btn svg{color:var(--muted);flex:0 0 auto}
+.vf-tipos-pop{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:240px;max-height:360px;overflow:auto;padding:8px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.vf-tipos-w.on .vf-tipos-pop{display:block}
+.vf-tipo-op{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text);margin:0;text-transform:none;letter-spacing:0}
+.vf-tipo-op:hover{background:var(--card-2)}
+.tools .vf-tipo-op input,.vf-tipo-op input{width:17px!important;min-width:0!important;max-width:17px;height:17px;padding:0!important;accent-color:var(--primary);margin:0;flex:0 0 17px!important}
+.tools .vf-tipos-btn{flex:0 0 auto}
+.vf-tipo-op span{flex:1}
+.vf-tipo-op em{font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
+.vf-tipos-acoes{display:flex;gap:6px;border-top:1px solid var(--border);margin-top:6px;padding-top:8px}
+.vf-tipos-acoes button{flex:1;background:none;border:1px solid var(--border);border-radius:8px;padding:6px 4px;color:var(--text);font:600 12px 'Archivo',sans-serif;cursor:pointer}
+.vf-tipos-acoes button:hover{background:var(--card-2)}
 .vd-dias{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
 .vd-resumo{margin-top:0}
 .vd-alerta b{color:var(--amber)}
@@ -1521,7 +1538,10 @@ main{overflow-x:clip}
       <div class="grid kpis" id="vk"></div>
       <div class="tools" style="margin-top:16px">
         <input type="text" id="vf-busca" placeholder="Buscar placa, modelo, motorista..." oninput="render()" />
-        <select id="vf-tipo" onchange="render()"><option value="">Todos os tipos</option></select>
+        <div class="vf-tipos-w" id="vf-tipos-w">
+          <button type="button" class="vf-tipos-btn" id="vf-tipos-btn" onclick="vfTiposAbrir(event)">Tipos</button>
+          <div class="vf-tipos-pop" id="vf-tipos-pop" onclick="event.stopPropagation()"></div>
+        </div>
         <select id="vf-sit" onchange="render()">
           <option value="ativos" selected>Só ativos</option>
           <option value="inativos">Só inativos</option>
@@ -7185,11 +7205,13 @@ function faQuando(ms){
 }
 function faMontar(){
   var vs=(faPos&&faPos.veiculos)||{}, cad={}, hojeR={}, sede=rzBase(), hj=dataLocalHoje();
-  (veiculos||[]).forEach(function(v){ if(v.placa) cad[faPl(v.placa)]=v; });
+  (veiculos||[]).forEach(function(v){ var k=faPl(v.placa); if(k && (!cad[k] || cad[k].ativo===false)) cad[k]=v; });
   /* rota de hoje de cada placa (se tiver mais de uma, vale a que ainda tem entrega pendente) */
   Object.keys(rotasHoje||{}).forEach(function(k){ var r=rotasHoje[k]; if(!r || !r.placa || r.data!==hj) return;
     var pk=faPl(r.placa), j=hojeR[pk]; if(!j || ((j.pendentes||0)===0 && (r.pendentes||0)>0)) hojeR[pk]=Object.assign({ id:k }, r); });
-  return Object.keys(vs).filter(function(pl){ var v=vs[pl]; return v && v.lat!=null && v.lng!=null; }).map(function(pl){
+  /* só os veículos cadastrados (e ativos) na aba Veículos; placa do Cobli sem cadastro fica de fora (dez/2026) */
+  FA.semCad=Object.keys(vs).filter(function(pl){ return !cad[faPl(pl)]; });
+  return Object.keys(vs).filter(function(pl){ var v=vs[pl], c=cad[faPl(pl)]; return v && v.lat!=null && v.lng!=null && c && c.ativo!==false; }).map(function(pl){
     var v=vs[pl], k=faPl(pl), c=cad[k]||null, r=hojeR[k]||null;
     var m=faMot(pl, v.motorista || (r&&r.motorista));
     var st=v.ign ? (v.vel>3?'rod':'lig') : 'desl';
@@ -7241,6 +7263,7 @@ function renderFrotaAgora(){
   if(pat.length) h+='<div class="fa-sec">No pátio <span>'+pat.length+'</span></div><div class="fa-grade">'+pat.map(faItemHtml).join('')+'</div>';
   if(L.length && !F.length) h+='<div class="empty">Nenhum veículo neste filtro.</div>';
   if(semPos.length && FA.f==='todos') h+='<div class="fa-nota">Sem posição do Cobli: '+semPos.map(function(v){ return esc(v.placa); }).join(', ')+' (sem rastreador ou placa diferente no Cobli).</div>';
+  if((FA.semCad||[]).length && FA.f==='todos') h+='<div class="fa-nota">Fora desta tela, por não estarem cadastradas em Veículos: '+FA.semCad.map(esc).join(', ')+'.</div>';
   document.getElementById('faLista').innerHTML=h;
   var nc=L.filter(function(x){ return !x.carro; }).length, nr=L.length-nc;
   document.getElementById('faResumo').innerHTML=L.length ? [
@@ -7686,9 +7709,41 @@ window.exportarPainel=function(){
   baixar('frota-painel-'+hoje()+'.csv', L);
 };
 
+/* filtro de tipo com vários tipos (dez/2026): abre sempre com CAMINHÃO, CARRO, HR e MOTO marcados (os que existirem).
+   VF_TIPOS = null enquanto ninguém mexeu (vale o padrão); a escolha fica só até recarregar a página. */
+var VF_TIPOS=null, VF_PADRAO=['CAMINHAO','CARRO','HR','MOTO'];
+function vfK(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase() || '(SEM TIPO)'; }
+function vfTiposTodos(){
+  var o={}; veiculos.forEach(function(v){ var k=vfK(v.tipo); if(!o[k]) o[k]=v.tipo?String(v.tipo).trim():'(sem tipo)'; });
+  return Object.keys(o).sort(function(a,b){ return (a==='(SEM TIPO)')-(b==='(SEM TIPO)') || a.localeCompare(b,'pt-BR'); }).map(function(k){ return [k,o[k]]; });
+}
+function vfTiposSel(){
+  if(VF_TIPOS) return VF_TIPOS;
+  var sel={}; vfTiposTodos().forEach(function(t){ if(VF_PADRAO.indexOf(t[0])>=0) sel[t[0]]=1; });
+  return sel;
+}
+window.vfTiposAbrir=function(ev){ if(ev) ev.stopPropagation(); document.getElementById('vf-tipos-w').classList.toggle('on'); };
+window.vfTipoMarca=function(k, on){ var sel=Object.assign({}, vfTiposSel()); if(on) sel[k]=1; else delete sel[k]; VF_TIPOS=sel; render(); };
+window.vfTiposTudo=function(qual){
+  if(qual==='todos'){ var sel={}; vfTiposTodos().forEach(function(t){ sel[t[0]]=1; }); VF_TIPOS=sel; }
+  else if(qual==='nenhum') VF_TIPOS={};
+  else VF_TIPOS=null;
+  render();
+};
+document.addEventListener('click', function(){ var w=document.getElementById('vf-tipos-w'); if(w) w.classList.remove('on'); });
+function vfTiposPintar(){
+  var todos=vfTiposTodos(), sel=vfTiposSel(), n=todos.filter(function(t){ return sel[t[0]]; }).length;
+  var btn=document.getElementById('vf-tipos-btn'), pop=document.getElementById('vf-tipos-pop'); if(!btn || !pop) return;
+  var nomes=todos.filter(function(t){ return sel[t[0]]; }).map(function(t){ return t[1]; });
+  btn.innerHTML='<span>'+(n===todos.length?'Todos os tipos':(!n?'Nenhum tipo':(n<=2?esc(nomes.join(', ')):'Tipos: '+n+' de '+todos.length)))+'</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  btn.classList.toggle('mexido', !!VF_TIPOS);
+  pop.innerHTML=todos.map(function(t){ var c=veiculos.filter(function(v){ return vfK(v.tipo)===t[0]; }).length;
+      return '<label class="vf-tipo-op"><input type="checkbox"'+(sel[t[0]]?' checked':'')+' onchange="vfTipoMarca(\''+esc(t[0])+'\',this.checked)"><span>'+esc(t[1])+'</span><em>'+c+'</em></label>'; }).join('')
+    +'<div class="vf-tipos-acoes"><button type="button" onclick="vfTiposTudo(\'todos\')">Todos</button><button type="button" onclick="vfTiposTudo(\'nenhum\')">Nenhum</button><button type="button" onclick="vfTiposTudo(\'padrao\')">Padrão</button></div>';
+}
+
 function renderVeiculos(){
-  var tipos={}; veiculos.forEach(function(v){ if(v.tipo) tipos[v.tipo]=1; });
-  pintarSel('vf-tipo', Object.keys(tipos).sort().map(function(t){ return [t,t]; }), 'Todos os tipos');
+  vfTiposPintar();
   var at=ativos();
   var kmTot=0, gastoTot=0, litros=0;
   var desde=desdeJanela();
@@ -7709,13 +7764,13 @@ function renderVeiculos(){
   ].join('');
 
   var q=norm(document.getElementById('vf-busca').value);
-  var ft=document.getElementById('vf-tipo').value;
+  var ft=vfTiposSel();
   var fs=document.getElementById('vf-sit').value;
   var lista=veiculos.filter(function(v){
     var ehAtivo=(v.ativo!==false);
     if(fs==='ativos' && !ehAtivo) return false;
     if(fs==='inativos' && ehAtivo) return false;
-    if(ft && v.tipo!==ft) return false;
+    if(!ft[vfK(v.tipo)]) return false;
     if(q && norm(v.placa).indexOf(q)<0 && norm(v.modelo).indexOf(q)<0 && norm(v.apelido).indexOf(q)<0 && norm(v.motorista).indexOf(q)<0) return false;
     return true;
   }).sort(function(a,b){ return String(a.placa||'').localeCompare(String(b.placa||''),'pt-BR'); });
