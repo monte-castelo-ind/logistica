@@ -952,6 +952,16 @@ html[data-pal="brasa"] .placa{letter-spacing:.06em}
 .esc-dias{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .esc-grid td{vertical-align:top;padding:8px 8px;white-space:normal}
 .esc-grid th{white-space:nowrap}
+.esc-grid-p{width:100%;table-layout:fixed}
+.esc-grid-p th{white-space:normal}
+.esc-grid-p .esc-vaga{min-width:0}
+.esc-grid-p .esc-lin{flex-wrap:nowrap}
+.esc-grid-p .esc-lin select{min-width:0;flex:1 1 0;width:0;text-overflow:ellipsis}
+.esc-grid-p .esc-rota span:first-child{min-width:0;overflow-wrap:anywhere}
+.page .tw.esc-tw{overflow:visible}
+.page .esc-tw .tscroll{overflow-x:auto!important;overflow-y:visible!important}
+.esc-aviso-q{margin:4px 0 10px;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--amber) 12%,transparent);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent)}
 .esc-nome{white-space:nowrap!important;font-weight:700}
 .esc-nome small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
 .esc-cel{min-width:150px}
@@ -7139,7 +7149,11 @@ function faMotTxt(placa, nomeCobli){ var m=faMot(placa, nomeCobli); return m.nom
 function faCarro(c){ return /carro|passeio|moto|utilit|pick|sedan|hatch|suv|strada|saveiro|fiorino|gol\b|onix|hb20|uno\b/i.test(((c&&c.tipo)||'')+' '+((c&&c.modelo)||'')); }
 var FA_IC={ lapis:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', cad:'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z', pin:'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' };
 /* caminhão e carro vistos de lado (desenho próprio) */
-var FA_CAMINHAO='<svg viewBox="0 0 64 40" aria-hidden="true"><path class="fa-v-corpo" d="M3 6.5c0-1.4 1.1-2.5 2.5-2.5h31c1.4 0 2.5 1.1 2.5 2.5V30H3z"/><path class="fa-v-corpo" d="M39 12h12.2c.9 0 1.7.4 2.2 1.1l6.4 8.3c.4.5.6 1.1.6 1.7V28c0 1.1-.9 2-2 2H39z"/><path class="fa-v-vidro" d="M43 15h7.4l4.8 6.5H43z"/><path class="fa-v-linha" d="M8 10h26M8 15h26"/><circle class="fa-v-roda" cx="13" cy="31" r="5"/><circle class="fa-v-roda" cx="50" cy="31" r="5"/><circle class="fa-v-cubo" cx="13" cy="31" r="1.6"/><circle class="fa-v-cubo" cx="50" cy="31" r="1.6"/></svg>';
+var FA_CAMINHAO='<svg viewBox="0 0 72 40" aria-hidden="true"><path class="fa-v-corpo" d="M2 5.5C2 4.1 3.1 3 4.5 3h40C45.9 3 47 4.1 47 5.5V28H2z"/><path class="fa-v-corpo" d="M48.5 7h13.6c1.3 0 2.4.8 2.9 2l3.1 7.4c.3.7.4 1.4.4 2.1V28c0 .6-.4 1-1 1H48.5z"/><path class="fa-v-vidro" d="M58.5 10h3.4l3 7.2h-6.4zM51.5 10h4.6v7.2h-4.6z"/><path class="fa-v-linha" d="M7 9h35M7 14h35M7 19h35M2 29.5h66"/><circle class="fa-v-roda" cx="29" cy="31.5" r="4.6"/><circle class="fa-v-roda" cx="40" cy="31.5" r="4.6"/><circle class="fa-v-roda" cx="60" cy="31.5" r="4.6"/><circle class="fa-v-cubo" cx="29" cy="31.5" r="1.4"/><circle class="fa-v-cubo" cx="40" cy="31.5" r="1.4"/><circle class="fa-v-cubo" cx="60" cy="31.5" r="1.4"/></svg>';
+/* HR (caminhãozinho leve: Hyundai HR, Kia Bongo e parecidos) */
+var FA_HR='<svg viewBox="0 0 72 40" aria-hidden="true"><path class="fa-v-corpo" d="M12 15.5c0-1.1.9-2 2-2h24c1.1 0 2 .9 2 2V28.5H12z"/><path class="fa-v-corpo" d="M41.5 15h10.2c1.2 0 2.3.6 2.9 1.6l3.7 6c.4.7.7 1.5.7 2.3v3c0 .6-.4 1.1-1 1.1H41.5z"/><path class="fa-v-vidro" d="M44.5 17.5h7.2l3.6 5.8H44.5z"/><path class="fa-v-linha" d="M12 29.6h46.5"/><circle class="fa-v-roda" cx="21" cy="31" r="3.8"/><circle class="fa-v-roda" cx="51" cy="31" r="3.8"/><circle class="fa-v-cubo" cx="21" cy="31" r="1.2"/><circle class="fa-v-cubo" cx="51" cy="31" r="1.2"/></svg>';
+function faHR(c){ return /\bhr\b|hyundai|bongo|\bkia\b/i.test(((c&&c.tipo)||'')+' '+((c&&c.modelo)||'')+' '+((c&&c.apelido)||'')); }
+function faIcone(x){ return x.carro ? FA_CARRO : (faHR(x.c) ? FA_HR : FA_CAMINHAO); }
 var FA_CARRO='<svg viewBox="0 0 64 40" aria-hidden="true"><path class="fa-v-corpo" d="M4 27v-5.2c0-1.3.8-2.4 2-2.8l7.5-2.4 7.2-6.8c1-.9 2.2-1.4 3.5-1.4h15.4c1.4 0 2.7.6 3.6 1.6l6 6.8 6.4 1.6c1.5.4 2.4 1.7 2.4 3.2V27c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z"/><path class="fa-v-vidro" d="M17.5 17 23 11.8c.5-.4 1.1-.7 1.7-.7H31V17zM34 11.1h5.2c.7 0 1.3.3 1.8.8l4.6 5.1H34z"/><circle class="fa-v-roda" cx="17" cy="29.5" r="5"/><circle class="fa-v-roda" cx="48" cy="29.5" r="5"/><circle class="fa-v-cubo" cx="17" cy="29.5" r="1.6"/><circle class="fa-v-cubo" cx="48" cy="29.5" r="1.6"/></svg>';
 function faSvg(d,w){ return '<svg width="'+(w||18)+'" height="'+(w||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
 function faQuando(ms){
@@ -7176,7 +7190,7 @@ function faItemHtml(x){
   var rota=r ? '<div class="fa-rota"><b>'+esc(r.nome||'')+'</b> · '+(r.feitas||0)+'/'+(r.total||0)+' entregas'
       +((r.pendentes||0)>0 && r.proxima && r.proxima.nome ? '<br>Próxima: '+esc(r.proxima.nome)+(r.proxima.bairro?' · '+esc(r.proxima.bairro):'') : '')+'</div>' : '';
   return '<div class="fa-card st-'+x.st+(x.velho?' velho':'')+'">'
-    +'<div class="fa-topo"><span class="fa-veic'+(x.carro?' carro':'')+'">'+(x.carro?FA_CARRO:FA_CAMINHAO)+'</span>'
+    +'<div class="fa-topo"><span class="fa-veic'+(x.carro?' carro':'')+'">'+faIcone(x)+'</span>'
     +'<span class="fa-st"><i class="fa-dot" style="background:'+st[1]+'"></i>'+(x.st==='rod'?v.vel+' km/h':esc(x.st==='lig'?'Motor ligado':'Desligado'))+'</span></div>'
     +'<div class="fa-l1"><b class="fa-mot'+(nome?'':' fa-sem')+'">'+esc(nome||'Motorista não identificado')+'</b>'
     +(x.m.fixo?'<span class="fa-cad" title="Nome travado à mão: o Cobli não muda">'+faSvg(FA_IC.cad,14)+'</span>':'')
@@ -11091,7 +11105,12 @@ function escCarregarSemana(){
     ESC.travados={}; ((d && d.travados)||[]).forEach(function(x){ ESC.travados[x]=1; });
     ESC.extras=((d && d.extras)||[]).slice();
     ESC.ajSem={}; ((d && d.ajSem)||[]).forEach(function(a){ if(a && a.r && a.d) ESC.ajSem[escHK(a.r,a.d)]={ ent:a.ent||'', sai:a.sai||'' }; });
-    ESC.quadroSem=escQuadro6((d && d.quadro) ? d.quadro : escCfg().quadro);
+    /* Semana mexida à mão em "Rotas desta semana" (quadroEditado) guarda as rotas dela. Senão acompanha o quadro
+       padrão (mais as rotas extras). Semana salva antes desta regra: fica como estava, com aviso se diferir. */
+    ESC.quadroEditado=!!(d && d.quadroEditado===true); ESC.quadroAntigo=false;
+    if(d && d.quadro && d.quadroEditado===true) ESC.quadroSem=escQuadro6(d.quadro);
+    else if(d && d.quadro && d.quadroEditado===undefined){ ESC.quadroSem=escQuadro6(d.quadro); ESC.quadroAntigo=!escQuadroIgual(ESC.quadroSem, escQuadroPadraoSem()); }
+    else ESC.quadroSem=escQuadroPadraoSem();
     ESC.salvoEm=(d && d.salvoEm) || ''; ESC.salvoPor=(d && d.salvoPor) || '';
     ESC.sujo=false; ESC.ult=null; ESC.semCarregada=s;
     escCalc();
@@ -11157,7 +11176,7 @@ window.escSalvarSemana=function(){
   Object.keys(ESC.fixosP).forEach(function(k){ fixosP.push({ k:k, v:ESC.fixosP[k] }); });
   vagas.forEach(function(v){ [v.a,v.b].forEach(function(id){ var p=escPessoa(id); if(p) nomesP[id]=p.nome; }); });
   var dados={ semana:ESC.semana, modo:escModo(), quadro:escQuadro6(ESC.quadroSem), grade:grade, duplas:nomes, fixos:fixos,
-    vagas:vagas, fixosP:fixosP, pessoas:nomesP, horarios:hor, salvoEm:agora(), salvoPor:sessaoEmail,
+    vagas:vagas, fixosP:fixosP, pessoas:nomesP, horarios:hor, salvoEm:agora(), salvoPor:sessaoEmail, quadroEditado:!!ESC.quadroEditado,
     travados:Object.keys(ESC.travados||{}).map(Number),
     extras:(ESC.extras||[]).map(function(x){ return { d:+x.d, r:x.r }; }),
     ajSem:(ESC.extras||[]).map(function(x){ var a=ESC.ajSem[escHK(x.r,x.d)]||{}; return { d:+x.d, r:x.r, ent:a.ent||'', sai:a.sai||'' }; }) };
@@ -11172,6 +11191,20 @@ window.escSalvarSemana=function(){
 };
 
 /* ---------- semana ---------- */
+function escQuadroPadraoSem(base){
+  var q=escQuadro6(base || escCfg().quadro);
+  (ESC.extras||[]).forEach(function(x){ var l=q[String(x.d)]; if(l && !l.some(function(r){ return escChave(r)===escChave(x.r); })) l.push(x.r); });
+  return q;
+}
+function escQuadroIgual(a, b){
+  for(var d=1; d<=6; d++){ var x=(a[String(d)]||[]).map(escChave).join('|'), y=(b[String(d)]||[]).map(escChave).join('|'); if(x!==y) return false; }
+  return true;
+}
+window.escUsarPadrao=function(){
+  if(!podeConfig) return;
+  ESC.quadroSem=escQuadroPadraoSem(); ESC.quadroEditado=false; ESC.quadroAntigo=false;
+  escLimparInvalidas(); ESC.sujo=true; escCalc(); renderEscala();
+};
 function escDiasSem(){ var q=ESC.quadroSem||{}, o=[]; for(var d=1; d<=6; d++) if((q[String(d)]||[]).length) o.push(d); return o; }
 function escRotasDia(d){ return ((ESC.quadroSem||{})[String(d)]||[]); }
 function escCelula(dId, d){ return ((ESC.grade[dId]||{})[d]) || ((ESC.grade[dId]||{})[String(d)]) || null; }
@@ -11212,7 +11245,8 @@ window.escEditarSemana=function(){
     onOk:function(){
       var nq={};
       for(var d=1; d<=6; d++) nq[String(d)]=escLinhasRotas(document.getElementById('esc-qs-'+d).value);
-      ESC.quadroSem=nq; escLimparInvalidas(); ESC.sujo=true; escCalc(); fecharModal(); renderEscala();
+      ESC.quadroSem=nq; ESC.quadroEditado=!escQuadroIgual(nq, escQuadroPadraoSem()); ESC.quadroAntigo=false;
+      escLimparInvalidas(); ESC.sujo=true; escCalc(); fecharModal(); renderEscala();
     } });
   document.getElementById('esc-qs-padrao').onclick=function(){
     var p=escCfg().quadro; for(var d=1; d<=6; d++) document.getElementById('esc-qs-'+d).value=(p[String(d)]||[]).join('\n');
@@ -11348,6 +11382,10 @@ function escHtmlEscala(){
       var n=escRotasDia(d).length; if(!n && d===6) return '';
       return '<span class="pill" style="border-color:var(--border);color:'+(n?'var(--text)':'var(--muted)')+'">'+ESC_DC[d]+' '+(n?n+' rota'+(n>1?'s':''):'sem rota')+'</span>';
     }).join('')+(pode?' <button class="btn btn-sm btn-ghost" onclick="escEditarSemana()">Rotas desta semana</button>':'')+'</div>';
+  if(ESC.quadroAntigo && ESC.semana>=rhhSemanaDe(dataLocalHoje())) h+='<div class="esc-aviso-q">As rotas desta semana são as do quadro antigo (a semana foi salva antes de você mudar o quadro padrão).'
+    +(pode?' <button class="btn btn-sm" onclick="escUsarPadrao()">Usar o quadro padrão</button>':'')+'</div>';
+  else if(ESC.quadroEditado) h+='<div class="rh-sub" style="margin:2px 0 8px">Esta semana tem rotas ajustadas à mão em "Rotas desta semana" (não acompanha o quadro padrão).'
+    +(pode?' <button class="btn btn-sm btn-ghost" onclick="escUsarPadrao()">Voltar ao quadro padrão</button>':'')+'</div>';
   if(escModo()==='dia'){
     if(!escPessoasMatriz().length) return h+'<div class="card" style="margin-top:12px"><b>Ninguém na Matriz.</b><div class="rh-sub" style="margin-top:6px">Cadastre a equipe (motoristas e ajudantes) e marque quem está na Filial ou afastado.</div>'
       +'<button class="btn btn-sm" style="margin-top:10px" onclick="escAba(\'equipe\')">Ir para Equipe e duplas</button></div>';
@@ -11638,8 +11676,12 @@ window.escSalvarAjustes=function(){
 };
 window.escSalvarQuadro=function(){
   var nq={}; for(var d=1; d<=6; d++) nq[String(d)]=escLinhasRotas(document.getElementById('esc-qp-'+d).value);
-  if(!ESC.salvoEm && !ESC.sujo) ESC.quadroSem=escQuadro6(nq);   /* semana ainda não salva acompanha o quadro novo */
   escGravarCfg({ quadro:nq }, 'quadro');
+  /* a semana aberta acompanha o quadro novo, se não foi mexida à mão em "Rotas desta semana" */
+  if(ESC.semCarregada && !ESC.quadroEditado){
+    var nova=escQuadroPadraoSem(nq); ESC.quadroAntigo=false;
+    if(!escQuadroIgual(nova, ESC.quadroSem)){ ESC.quadroSem=nova; escLimparInvalidas(); if(ESC.salvoEm) ESC.sujo=true; escCalc(); }
+  }
 };
 window.escSalvarMapa=function(){
   var mp=(escCfg().mapa||[]).slice(), n=0;
@@ -12115,7 +12157,7 @@ function escHtmlGradeP(dias){
     escRotasDia(d).forEach(function(r){ var v=escVaga(d,r); [v.a,v.b].forEach(function(x){ if(x) usados[d][x]=(usados[d][x]||0)+1; });
       if(v.c) usadosV[d][v.c]=(usadosV[d][v.c]||0)+1; });
   });
-  var h='<div class="tw" style="margin-top:12px"><div class="tscroll" style="max-height:none"><table class="esc-grid"><thead><tr>'
+  var h='<div class="tw esc-tw" style="margin-top:12px"><div class="tscroll" style="max-height:none"><table class="esc-grid esc-grid-p" style="min-width:'+(dias.length*205)+'px"><thead><tr>'
     +dias.map(function(d){
       var tv=!!ESC.travados[d];
       return '<th class="'+(tv?'esc-th-trav':'')+'">'+ESC_DN[d]+' '+rhhDM(rhhSoma(ESC.semana,d-1))
