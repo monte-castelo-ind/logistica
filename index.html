@@ -296,7 +296,40 @@ tr.es-baixo td{background:rgba(245,176,19,.06)}
 .cx-chip button:hover{color:var(--red)}
 .cx-part{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px}
 #cx-print{display:none}
+#cx-vales{display:none}
+.cx-rota-l{margin-left:6px;font-size:12px;color:var(--primary);font-weight:600;text-decoration:none}
 @media print{
+  body.pr-vales #cx-print{ display:none !important }
+  body.pr-vales #cx-vales, body.pr-vales #cx-vales *{ visibility:visible !important; }
+  body.pr-vales #cx-vales{ display:block !important; position:absolute; left:0; top:0; width:100%; color:#000; background:#fff; font-family:'Archivo',Arial,sans-serif }
+  #cx-vales .vale{ box-sizing:border-box; break-inside:avoid; page-break-inside:avoid; break-after:page; page-break-after:always; border:1.5px solid #000; border-radius:6px; padding:9px 11px 10px }
+  #cx-vales .vale:last-child{ break-after:auto; page-break-after:auto }
+  #cx-vales .v-top{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:6px }
+  #cx-vales .v-lg{ justify-self:start }
+  #cx-vales .v-logo{ display:block; height:54px; width:auto }
+  #cx-vales .v-tit{ font-size:20px; font-weight:700; line-height:1.15; text-align:center }
+  #cx-vales .v-num{ justify-self:end }
+  #cx-vales .v-num{ text-align:right; font-size:9.5px; line-height:1.25 }
+  #cx-vales .v-num span{ display:block }
+  #cx-vales .v-num b{ display:block; font-size:21px; line-height:1.05 }
+  #cx-vales .v-info{ font-size:10.5px; line-height:1.4; margin-bottom:6px }
+  #cx-vales .v-info span{ display:inline-block; min-width:96px; font-size:8.5px; text-transform:uppercase; letter-spacing:.5px; color:#444 }
+  #cx-vales .v-info b{ font-size:12px }
+  #cx-vales .v-obs{ border:1px solid #000; padding:3px 6px; margin-top:3px; background:#eee }
+  #cx-vales table{ width:100%; border-collapse:collapse; font-size:10.5px }
+  #cx-vales th{ text-align:left; border-bottom:1.5px solid #000; padding:3px 4px; font-size:8.5px; text-transform:uppercase; letter-spacing:.4px; background:none; position:static }
+  #cx-vales td{ border-bottom:.5px solid #bbb; padding:3px 4px; white-space:normal }
+  #cx-vales .v-cod{ width:34px }
+  #cx-vales .v-mar{ width:96px; font-size:9px; color:#333; white-space:nowrap }
+  #cx-vales .v-q{ text-align:right; width:40px; font-weight:700 }
+  #cx-vales .v-un{ width:30px; font-size:9px }
+  #cx-vales .v-ok{ width:38px; border-left:.5px solid #bbb }
+  #cx-vales tfoot td{ border-top:1.5px solid #000; border-bottom:none; font-weight:700; font-size:10px }
+  #cx-vales .v-nv td{ background:#e6e6e6 }
+  #cx-vales .v-nvt{ font-size:8.5px; font-weight:700 }
+  #cx-vales .v-ass{ display:grid; grid-template-columns:1fr 1.5fr .8fr; gap:14px; margin-top:20px; font-size:8.5px; color:#333 }
+  #cx-vales .v-ass div{ border-top:1px solid #000; padding-top:2px }
+
   @page{ size:A4 portrait; margin:11mm 9mm; }
   body *{ visibility:hidden !important; }
   #cx-print, #cx-print *{ visibility:visible !important; }
@@ -1660,7 +1693,8 @@ main{overflow-x:clip}
       <div class="tools">
         <button class="btn btn-sm" onclick="cxEscolher()">+ Adicionar PDF</button>
         <input type="text" id="cx-busca" placeholder="Buscar produto ou código" oninput="render()" style="min-width:200px">
-        <button class="btn btn-sm btn-ghost" onclick="imprimirCaixas()">⎙ Imprimir</button>
+        <button class="btn btn-sm btn-ghost" onclick="imprimirCaixas()">⎙ Imprimir carregamento</button>
+        <button class="btn btn-sm btn-ghost" id="cx-vales-btn" onclick="imprimirVales()">⎙ Imprimir vales</button>
         <button class="btn btn-sm btn-ghost" onclick="exportarCaixas()">⤓ CSV</button>
         <button class="btn btn-sm btn-ghost" id="cx-salvar" onclick="salvarConversao()">💾 Salvar</button>
         <button class="btn btn-sm btn-ghost" id="cx-produlog" onclick="enviarProdulog()">📦 Enviar ao Produlog</button>
@@ -1673,7 +1707,7 @@ main{overflow-x:clip}
       <div id="cx-chips"></div>
       <div class="cxdrop" id="cx-drop" tabindex="0" role="button" aria-label="Enviar PDF do carregamento">
         <b>Solte aqui o PDF do carregamento</b>
-        <span>carregamento ou pedido avulso · pode soltar vários, as quantidades somam</span>
+        <span>relatório de pedidos do carregamento, carregamento ou pedido avulso · pode soltar vários, as quantidades somam</span>
       </div>
       <input type="file" id="cx-arq" accept="application/pdf" multiple style="display:none">
       <div id="cx-saida" style="margin-top:14px"></div>
@@ -1946,6 +1980,7 @@ main{overflow-x:clip}
 
 <div id="modal-host"></div>
 <div id="cx-print" aria-hidden="true"></div>
+<div id="cx-vales" aria-hidden="true"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -9349,6 +9384,73 @@ function cxLinhas(tc){
   return out;
 }
 
+/* mesmas linhas, mas guardando a posição X de cada pedaço (relatório de pedidos do carregamento) */
+function cxLinhasPos(tc){
+  var mapa={}, i, it, y;
+  for(i=0;i<tc.items.length;i++){
+    it=tc.items[i];
+    if(!it.str || !it.str.trim()) continue;
+    y=Math.round(it.transform[5]);
+    if(!mapa[y]) mapa[y]=[];
+    mapa[y].push({x:it.transform[4], w:it.width||0, t:it.str.trim()});
+  }
+  return Object.keys(mapa).map(Number).sort(function(a,b){ return b-a; })
+    .map(function(y){ return mapa[y].sort(function(a,b){ return a.x-b.x; }); });
+}
+
+/* ===== Relatório de pedidos do carregamento (ELIGO, dez/2026) =====
+   "Relatório de pedidos do carregamento número 18795": um bloco por pedido
+   (Pedido n. · nº · cód. cliente · cliente · sequência / Endereço / complemento /
+   Observações) e a tabela Código · Produto · marca · Quantidade · UNM. As
+   colunas saem da posição X: entre o produto e a marca há um vão grande. */
+function cxInterpretarPedidos(rows, arquivo){
+  var d={ id:(++cxSeq), arquivo:arquivo||'', tipo:'relpedidos',
+          numero:'', rota:'', cliente:'', data:'', entrega:'', itens:[], pedidos:[] };
+  var P=null, modo='', i, r, txt, m;
+  function junta(lst){ return lst.map(function(p){ return p.t; }).join(' ').replace(/\s+/g,' ').trim(); }
+  for(i=0;i<rows.length;i++){
+    r=rows[i]; txt=junta(r);
+    if(!txt) continue;
+    m=txt.match(/carregamento\s+n[úu]mero\s+(\d+)/i);
+    if(m){ d.numero=m[1]; continue; }
+    if(/^Pedido\s+n\.?/i.test(txt)){
+      var resto=r.filter(function(p){ return !/^Pedido$|^n\.?$|^Pedido\s+n\.?$/i.test(p.t); });
+      P={ numero:'', codCli:'', cliente:'', seq:'', endereco:'', compl:'', obs:'', itens:[] };
+      if(resto.length && /^\d+$/.test(resto[0].t)) P.numero=resto.shift().t;
+      if(resto.length && /^\d+$/.test(resto[0].t)) P.codCli=resto.shift().t;
+      if(resto.length>1 && /^\d+$/.test(resto[resto.length-1].t)) P.seq=resto.pop().t;
+      P.cliente=junta(resto);
+      d.pedidos.push(P); modo='end'; continue;
+    }
+    if(!P) continue;
+    if(r.some(function(p){ return /^Endere[çc]o:?$/i.test(p.t); })){
+      P.endereco=junta(r.filter(function(p){ return !/^Endere[çc]o:?$/i.test(p.t); })); modo='compl'; continue;
+    }
+    if(/^Observa[çc][õo]es:?/i.test(txt)){ P.obs=txt.replace(/^Observa[çc][õo]es:?\s*/i,''); modo='obs'; continue; }
+    if(/^C[óo]digo\b/i.test(txt) && /Produto/i.test(txt)){ modo='itens'; continue; }
+    /* linha de produto: código · produto [· marca] · quantidade · unidade */
+    var n=r.length, ult=r[n-1], pen=r[n-2];
+    if(n>=4 && /^\d{1,4}$/.test(r[0].t) && /^[A-Z]{1,4}$/.test(ult.t) && /^\d+(?:[.,]\d+)?$/.test(pen.t)){
+      var meio=r.slice(1,n-2), grupos=[[]], k;
+      for(k=0;k<meio.length;k++){
+        if(k && meio[k].x-(meio[k-1].x+meio[k-1].w)>25) grupos.push([]);
+        grupos[grupos.length-1].push(meio[k]);
+      }
+      var marca=grupos.length>1 ? junta(grupos.pop()) : '';
+      var nome=grupos.map(junta).join(' ').trim();
+      var q=cxNumero(pen.t);
+      if(!nome || !isFinite(q) || q<=0) continue;
+      var it={ cod:cxKey(r[0].t), codPdf:r[0].t, nome:nome, marca:marca, qtd:Math.round(q), un:ult.t.toUpperCase(), ped:P.numero };
+      P.itens.push({ codPdf:it.codPdf, nome:nome, marca:marca, qtd:it.qtd, un:it.un });
+      d.itens.push(it); modo='itens'; continue;
+    }
+    if(modo==='compl') P.compl=(P.compl?P.compl+' · ':'')+txt;
+    else if(modo==='obs') P.obs=(P.obs?P.obs+' ':'')+txt;
+  }
+  d.cliente='';
+  return d;
+}
+
 /* carregamento: "119 PÃO FRANCES PREMIUM 75GR 126.000 PCT" */
 var CX_RE=/^(\d{1,4})\s+(.+?)\s+(\d+[.,]?\d*)\s+(PCT|UN)$/i;
 /* pedido avulso: "188 PÃO DE QUEIJO ... 5,0000 PCT R$ 43,00 R$ 215,00"
@@ -9431,22 +9533,25 @@ function cxLerArquivos(lista){
       fr.onerror=function(){ cxLendo--; cxAviso('Não foi possível abrir '+file.name+'.'); render(); };
       fr.onload=function(){
         lib.getDocument({data:new Uint8Array(fr.result)}).promise.then(function(pdf){
-          var todas=[], seq=Promise.resolve(), n;
+          var todas=[], pos=[], seq=Promise.resolve(), n;
           for(n=1;n<=pdf.numPages;n++){
             (function(k){
               seq=seq.then(function(){
                 return pdf.getPage(k).then(function(pg){
-                  return pg.getTextContent().then(function(tc){ todas=todas.concat(cxLinhas(tc)); });
+                  return pg.getTextContent().then(function(tc){ todas=todas.concat(cxLinhas(tc)); pos=pos.concat(cxLinhasPos(tc)); });
                 });
               });
             })(n);
           }
           return seq.then(function(){
-            var d=cxInterpretar(todas, file.name);
+            var d=/Relat[óo]rio de pedidos do carregamento/i.test(todas.slice(0,4).join(' '))
+              ? cxInterpretarPedidos(pos, file.name) : cxInterpretar(todas, file.name);
             cxLendo--;
             if(!d.itens.length){ cxAviso('Nenhum produto reconhecido em '+file.name+'.'); render(); return; }
-            var rep=d.numero && cxDocs.some(function(x){ return x.tipo===d.tipo && x.numero===d.numero; });
-            if(rep && !confirm(cxTipoNome(d)+' '+d.numero+' já está na lista.\n\nAdicionar mesmo assim? As quantidades vão somar duas vezes.')){ render(); return; }
+            /* relatório de pedidos e carregamento do mesmo número são a mesma carga: somar dobraria */
+            var mesmoCarreg=function(x){ return x.tipo===d.tipo || (x.tipo!=='pedido' && d.tipo!=='pedido'); };
+            var rep=d.numero && cxDocs.some(function(x){ return mesmoCarreg(x) && x.numero===d.numero; });
+            if(rep && !confirm('Carregamento '+d.numero+' já está na lista'+(d.tipo==='relpedidos'?' (como carregamento ou relatório de pedidos)':'')+'.\n\nAdicionar mesmo assim? As quantidades vão somar duas vezes.')){ render(); return; }
             cxDocs.push(d);
             cxRegistrarNovos(d);
             cxZerarMontagem();
@@ -9483,21 +9588,28 @@ function cxRegistrarNovos(d){
 }
 
 /* soma os carregamentos carregados, produto a produto */
+/* Junta só o que tem código E descrição iguais (dez/2026, pedido do João). Mesmo código com
+   descrição diferente vira outra linha, marcada "-2", "-3" (cxKey ignora o sufixo: o cadastro
+   de pacotes por caixa e o Produlog seguem pelo código). */
+function cxNomeK(n){ return String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,''); }
 function cxAgregar(){
-  var mapa={}, ordem=[], i, k, it, a;
+  var mapa={}, ordem=[], porCod={}, i, k, it, a, ch;
   for(i=0;i<cxDocs.length;i++){
     for(k=0;k<cxDocs[i].itens.length;k++){
       it=cxDocs[i].itens[k];
-      a=mapa[it.cod];
+      ch=it.cod+'|'+cxNomeK(it.nome);
+      a=mapa[ch];
       if(!a){
-        a=mapa[it.cod]={cod:it.cod, codPdf:it.codPdf, nome:it.nome, un:it.un, qtd:0, partes:[]};
-        ordem.push(it.cod);
+        var nCod=(porCod[it.cod]=(porCod[it.cod]||0)+1);
+        a=mapa[ch]={cod:it.cod, codPdf:nCod>1?String(it.codPdf)+'-'+nCod:it.codPdf, nome:it.nome, un:it.un, qtd:0, partes:[], dif:nCod>1};
+        if(nCod===2){ ordem.forEach(function(o){ if(mapa[o].cod===it.cod) mapa[o].dif=true; }); }
+        ordem.push(ch);
       }
       a.qtd+=it.qtd;
       a.partes.push(it.qtd);
     }
   }
-  ordem.sort(function(x,y){ return parseInt(x,10)-parseInt(y,10); });
+  ordem.sort(function(x,y){ return (parseInt(x,10)-parseInt(y,10)) || (String(mapa[x].codPdf).length-String(mapa[y].codPdf).length); });
   return ordem.map(function(c){ return mapa[c]; });
 }
 
@@ -9542,7 +9654,7 @@ function cxCalcular(){
   for(i=0;i<itens.length;i++){
     it=itens[i];
     reg=cxRatios[it.cod] || {pct:null};
-    L={cod:it.codPdf, nome:(reg.nome||it.nome||'—'), qtd:it.qtd, qtdPedida:it.qtd,
+    L={cod:it.codPdf, nome:(it.dif ? it.nome : (reg.nome||it.nome||'—')), qtd:it.qtd, qtdPedida:it.qtd,
        un:it.un, partes:it.partes, pct:reg.pct, cx:0, sobra:0};
     var nv=cxNV(it.codPdf);
     if(nv){
@@ -9589,6 +9701,7 @@ function cxCalcular(){
 function cxKgTxt(v){ return (v>=100?Math.round(v):Math.round(v*10)/10).toLocaleString('pt-BR'); }
 
 function cxTipoNome(d){ return d.tipo==='pedido' ? 'Pedido' : 'Carregamento'; }
+function cxQtdPed(d){ var n=(d.pedidos||[]).length; return n+' pedido'+(n===1?'':'s'); }
 
 function cxResumoOrigens(){
   return cxDocs.map(function(d){
@@ -9598,6 +9711,12 @@ function cxResumoOrigens(){
   }).join('   +   ');
 }
 
+/* o relatório de pedidos não traz a rota: dá para escrever (vai no nome do Produlog e nos vales) */
+window.cxRotaDoc=function(id){
+  var d=cxDocs.filter(function(x){ return x.id===Number(id); })[0]; if(!d) return;
+  var r=prompt('Rota deste carregamento '+(d.numero||'')+':', d.rota||''); if(r===null) return;
+  d.rota=String(r).trim().toUpperCase(); cxSujo=true; render();
+};
 window.cxEscolher=function(){ var i=document.getElementById('cx-arq'); if(i) i.click(); };
 
 window.cxRemoverDoc=function(id){
@@ -10087,6 +10206,7 @@ function cxNomeProdulog(data){
   for(i=0;i<cxDocs.length;i++){
     if(cxDocs[i].tipo==='pedido') continue;
     r=cxTitulo(String(cxDocs[i].rota||'').replace(/^\d{1,2}[A-Z]\s+/,''));
+    if(!r && cxDocs[i].tipo==='relpedidos' && cxDocs[i].numero) r='Carregamento '+cxDocs[i].numero;
     if(r && rotas.indexOf(r)<0) rotas.push(r);
   }
   return (rotas.length?rotas.join(' + '):'Pedidos avulsos')+' '+data;
@@ -10097,6 +10217,7 @@ function cxOrigemLogistica(convId){
     if(d.tipo==='pedido')
       pedidos.push({ numero:String(d.numero||''), cliente:String(d.cliente||''), entrega:String(d.entrega||'') });
     else if(d.numero && carregs.indexOf(String(d.numero))<0) carregs.push(String(d.numero));
+    if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){ pedidos.push({ numero:String(p.numero||''), cliente:String(p.cliente||''), entrega:'' }); });
   });
   return { convId:convId, carregamentos:carregs, pedidos:pedidos,
            enviadoPor:sessaoEmail, enviadoNome:sessaoNome||sessaoEmail, enviadoEm:plAgora() };
@@ -10441,9 +10562,11 @@ function renderCaixas(){
         d=cxDocs[i];
         var det = d.tipo==='pedido'
           ? (d.cliente||'sem cliente')+(d.entrega?' · entrega '+d.entrega:'')
+          : d.tipo==='relpedidos' ? cxQtdPed(d)+(d.rota?' · '+d.rota:'')
           : (d.rota||'sem rota');
         ch+='<div class="cx-chip"><div><b>'+esc(cxTipoNome(d)+' '+(d.numero||'—'))+'</b>'
-          + '<span> · '+esc(det)+' · '+d.itens.length+' itens</span></div>'
+          + '<span> · '+esc(det)+' · '+d.itens.length+' itens</span>'
+          + (d.tipo==='relpedidos'?' <a href="#" class="cx-rota-l" onclick="cxRotaDoc('+d.id+');return false">'+(d.rota?'trocar rota':'+ rota')+'</a>':'')+'</div>'
           + '<button onclick="cxRemoverDoc('+d.id+')" title="Tirar da conta" aria-label="Tirar da conta">&times;</button></div>';
       }
       if(cxLendo) ch+='<div class="cx-chip"><span>Lendo '+cxLendo+' arquivo(s)…</span></div>';
@@ -10655,13 +10778,14 @@ function cxRenderPrint(R){
   if(!R){ alvo.innerHTML=''; return; }
 
   var h='', i, L, d;
-  h+='<h1>Separação por caixas</h1>';
+  h+='<h1>Carregamento · separação por caixas</h1>';
   h+='<div class="ph">';
   for(i=0;i<cxDocs.length;i++){
     d=cxDocs[i];
     h+='<div><b>'+esc(cxTipoNome(d)+' '+(d.numero||'—'))+'</b>'
       + (d.rota?' &nbsp;·&nbsp; Rota '+esc(d.rota):'')
       + (d.cliente?' &nbsp;·&nbsp; '+esc(d.cliente):'')
+      + (d.tipo==='relpedidos'?' &nbsp;·&nbsp; '+esc(cxQtdPed(d)):'')
       + (d.entrega?' &nbsp;·&nbsp; entrega '+esc(d.entrega):(d.data?' &nbsp;·&nbsp; '+esc(d.data):''))
       + ' &nbsp;·&nbsp; '+d.itens.length+' itens</div>';
   }
@@ -10795,9 +10919,51 @@ function cxRenderPrint(R){
 
 window.imprimirCaixas=function(){
   if(!cxDocs.length){ alert('Envie um PDF de carregamento primeiro.'); return; }
+  document.body.classList.remove('pr-vales');
   window.scrollTo(0,0);
   setTimeout(function(){ window.print(); }, 60);
 };
+
+/* ===== Vales (dez/2026): um por pedido do relatório de pedidos do carregamento, na ordem
+   da sequência. Leva cliente, endereço, observações e os itens do pedido como vieram do ERP.
+   Produto marcado "não vai" no carregamento aparece com aviso no vale. */
+function cxValesHtml(){
+  var peds=[];
+  cxDocs.forEach(function(d){ if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){ peds.push({ p:p, d:d }); }); });
+  peds.sort(function(a,b){ return (parseInt(a.p.seq,10)||9999)-(parseInt(b.p.seq,10)||9999); });
+  var quando=dataBR(hoje());
+  /* logo da tela de entrada (versão para fundo claro), como imagem para sair na impressão */
+  var lg=getComputedStyle(document.documentElement).getPropertyValue('--logo-v-light')||'';
+  var mm=lg.match(/url\(\s*["']?([^"')]+)["']?\s*\)/), logo=mm?'<img class="v-logo" src="'+mm[1]+'" alt="Monte Castelo">':'<b>MONTE CASTELO</b>';
+  return peds.map(function(o){
+    var p=o.p, d=o.d, tot=0;
+    var linhas=(p.itens||[]).map(function(it){
+      tot+=it.qtd; var nv=cxNV(it.codPdf);
+      return '<tr'+(nv?' class="v-nv"':'')+'><td class="v-cod">'+esc(it.codPdf)+'</td><td>'+esc(it.nome)+(nv?'<div class="v-nvt">Atenção: produto com falta no carregamento ('+esc(nv.motivo||'')+')</div>':'')+'</td>'
+        +'<td class="v-mar">'+esc(it.marca||'')+'</td><td class="v-q">'+it.qtd+'</td><td class="v-un">'+esc(it.un)+'</td><td class="v-ok"></td></tr>';
+    }).join('');
+    return '<div class="vale">'
+      +'<div class="v-top"><div class="v-lg">'+logo+'</div><div class="v-tit">Vale de Entrega</div>'
+      +'<div class="v-num"><span>Pedido nº</span><b>'+esc(p.numero||'—')+'</b>'+(p.seq?'<span>Sequência '+esc(p.seq)+'</span>':'')+'</div></div>'
+      +'<div class="v-info"><div><span>Cliente</span><b>'+(p.codCli?esc(p.codCli)+' · ':'')+esc(p.cliente||'—')+'</b></div>'
+      +'<div><span>Endereço</span>'+esc(p.endereco||'—')+(p.compl?' · <b>'+esc(p.compl)+'</b>':'')+'</div>'
+      +'<div class="v-lin"><span>Carregamento</span>'+esc(d.numero||'—')+(d.rota?' · Rota '+esc(d.rota):'')+' · impresso em '+esc(quando)+'</div>'
+      +(p.obs?'<div class="v-obs"><span>Observações</span>'+esc(p.obs)+'</div>':'')+'</div>'
+      +'<table><thead><tr><th>Cód.</th><th>Produto</th><th>Marca</th><th class="v-q">Qtd</th><th>Un</th><th class="v-ok">Conf.</th></tr></thead><tbody>'+linhas+'</tbody>'
+      +'<tfoot><tr><td colspan="3">'+(p.itens||[]).length+' itens</td><td class="v-q">'+tot+'</td><td colspan="2"></td></tr></tfoot></table>'
+      +'<div class="v-ass"><div>Conferido por</div><div>Recebido por (nome e assinatura)</div><div>Data e hora</div></div>'
+      +'</div>';
+  }).join('');
+}
+window.imprimirVales=function(){
+  if(!cxDocs.some(function(d){ return d.tipo==='relpedidos'; })){
+    alert('Os vales saem do "Relatório de pedidos do carregamento" do ELIGO. Adicione esse PDF primeiro.'); return; }
+  document.getElementById('cx-vales').innerHTML=cxValesHtml();
+  document.body.classList.add('pr-vales');
+  window.scrollTo(0,0);
+  setTimeout(function(){ window.print(); }, 60);
+};
+window.addEventListener('afterprint', function(){ document.body.classList.remove('pr-vales'); });
 
 /* ---- cadastro, dentro de Configurações ---- */
 window.renderConfigCaixas=function(){
