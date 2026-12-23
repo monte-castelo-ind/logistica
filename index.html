@@ -10313,6 +10313,48 @@ function pintaBotaoProdulog(){
   b.style.opacity = podeLancar ? '' : '.45';
 }
 
+/* monta pedidos (só salgados, por cliente) e compilado para o Produlog. Só vale quando tudo veio do
+   relatório de pedidos ou de pedidos avulsos (o carregamento antigo não diz de que cliente é cada item). */
+var cxUltMisto=null;
+function cxMistoProdulog(linhas, mapa){
+  if(!cxDocs.some(function(d){ return d.tipo==='relpedidos'; })) return null;
+  if(cxDocs.some(function(d){ return d.tipo!=='relpedidos' && d.tipo!=='pedido'; })) return null;
+  var codP=function(c){ return mapa[cxKey(c)] || String(cxKey(c)); };
+  var totalVai={}; linhas.forEach(function(L){ var k=cxKey(L.cod); totalVai[k]=(totalVai[k]||0)+L.qtd; });
+  var pedidos={}, somaCli={}, ord=0;
+  function addPed(num, cli, codCli, endereco, seq, lista, compl){
+    var its=[], porCod={};
+    (lista||[]).forEach(function(it){
+      var k=cxKey(it.codPdf||it.cod); if(cxTipoDe(k)!=='salgado' || !totalVai[k]) return;
+      if(porCod[k]){ porCod[k].qtdSolicitada+=it.qtd; return; }
+      porCod[k]={ codigo:codP(k), nome:String(it.nome||''), qtdSolicitada:it.qtd, qtdBipada:0 }; its.push(porCod[k]);
+    });
+    if(!its.length) return;
+    its.forEach(function(x){ var k=cxKey(x.codigo); somaCli[k]=(somaCli[k]||0)+x.qtdSolicitada; });
+    var id='p'+(String(num||'').replace(/\D/g,'') || ('x'+(++ord)));
+    while(pedidos[id]) id+='b';
+    var sq=parseInt(seq,10);
+    var pts=String(endereco||'').split(' · ')[0].split(' - '), lugar=(compl?compl+' · ':'')+(pts.length>1?pts.slice(1).join(' - '):'');
+    pedidos[id]={ id:id, num:String(num||''), cliente:String(cli||''), fantasia:'', codCliente:String(codCli||''), cidade:lugar,
+      endereco:String(endereco||''), entrega:'', ord:isFinite(sq)?sq:(1000+(++ord)), status:'aberto', itens:its };
+  }
+  cxDocs.forEach(function(d){
+    if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){
+      addPed(p.numero, p.cliente, p.codCli, (p.endereco||'')+(p.compl?' · '+p.compl:''), p.seq, p.itens, p.compl); });
+    else if(d.tipo==='pedido') addPed(d.numero, d.cliente, '', '', '', d.itens);
+  });
+  if(!Object.keys(pedidos).length) return null;
+  var compilado=[], itens=[];
+  linhas.forEach(function(L){
+    var k=cxKey(L.cod), porCli=!!somaCli[k];
+    var q=porCli ? somaCli[k] : L.qtd;
+    var it={ codigo:codP(k), nome:String(L.nome||''), qtdSolicitada:q, qtdBipada:0 };
+    if(porCli) it.porCliente=true;
+    compilado.push(it);
+    itens.push({ codigo:it.codigo, nome:it.nome, qtdSolicitada:q, qtdBipada:0 });
+  });
+  return { pedidos:pedidos, compilado:compilado, itens:itens };
+}
 window.enviarProdulog=function(){
   if(!podeLancar){
     alert('Você pode converter e imprimir, mas não enviar ao Produlog.\n\n'
@@ -10376,6 +10418,16 @@ window.enviarProdulog=function(){
       });
       var dados={ nome:nome, status:'aberto', itens:itens,
                   atualizadoEm:plAgora(), origemLogistica:cxOrigemLogistica(convId) };
+      /* Misto (dez/2026): com o relatório de pedidos, os SALGADOS vão por cliente (pedidos) e o resto no
+         compilado; lá no Produlog o salgado aparece no compilado como "confere por cliente". */
+      var mx=cxMistoProdulog(linhas, mapa);
+      if(mx){
+        dados.modo='pedido'; dados.misto=true; dados.pedidos=mx.pedidos; dados.compilado=mx.compilado; dados.itens=mx.itens;
+        cxUltMisto={ clientes:Object.keys(mx.pedidos).length };
+      } else {
+        cxUltMisto=null;
+        if(!ehNovo){ dados.modo=''; dados.misto=false; dados.pedidos={}; dados.compilado=[]; }
+      }
       if(ehNovo){
         dados.data=data;
         dados.criadoPor='Logística · '+(sessaoNome||sessaoEmail);
@@ -10393,7 +10445,8 @@ window.enviarProdulog=function(){
   .then(function(){
     cxEnviando=false; render();
     alert((ehNovo?'Carregamento criado':'Carregamento atualizado')+' no Produlog:\n\n'
-        + nome+'\n'+linhas.length+(linhas.length===1?' produto · ':' produtos · ')+pacotes+' pacotes');
+        + nome+'\n'+linhas.length+(linhas.length===1?' produto · ':' produtos · ')+pacotes+' pacotes'
+        + (cxUltMisto?'\n\n🥐 Salgados por cliente: '+cxUltMisto.clientes+' cliente(s) para conferir.\n📦 Pães no compilado.':''));
   })
   .catch(function(e){
     cxEnviando=false; render();
