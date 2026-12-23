@@ -297,6 +297,9 @@ tr.es-baixo td{background:rgba(245,176,19,.06)}
 .cx-part{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px}
 #cx-print{display:none}
 #cx-vales{display:none}
+.cx-tipo{padding:5px 8px;font-size:12.5px;font-weight:600;min-width:0;width:100%}
+.cx-tipo.t-salgado{color:var(--primary)}
+.cx-tipo.t-outro{color:var(--muted)}
 .cx-rota-l{margin-left:6px;font-size:12px;color:var(--primary);font-weight:600;text-decoration:none}
 @media print{
   body.pr-vales #cx-print{ display:none !important }
@@ -1913,6 +1916,9 @@ main{overflow-x:clip}
             <option value="todos">Todos os produtos</option>
             <option value="falta">Sem conversão</option>
             <option value="ok">Já cadastrados</option>
+            <option value="salgado">Só salgados (vão no vale)</option>
+            <option value="pao">Só pães</option>
+            <option value="outro">Só outros</option>
           </select>
           <button class="btn btn-sm" onclick="salvarCaixas()">Salvar</button>
           <button class="btn btn-sm btn-ghost" onclick="importarProdulog()">⟳ Puxar produtos do Produlog</button>
@@ -9259,7 +9265,9 @@ function cxMigrarChaves(bruto){
     var pct=(reg.pct!=null && reg.pct!=='') ? Number(reg.pct) : null;
     var nome=String(reg.nome||'').trim();
     var kg=(reg.kg!=null && reg.kg!=='') ? Number(reg.kg) : null;
-    if(!cur){ saida[key]={pct:(pct>0?pct:null), nome:nome, kg:(kg>0?kg:null)}; return; }
+    if(!cur){ saida[key]={pct:(pct>0?pct:null), nome:nome, kg:(kg>0?kg:null)};
+      if(reg.tipo) saida[key].tipo=reg.tipo; if(reg.tipoMao) saida[key].tipoMao=true; return; }
+    if(!cur.tipo && reg.tipo){ cur.tipo=reg.tipo; if(reg.tipoMao) cur.tipoMao=true; }
     unidos++;
     if(cur.kg==null && kg>0) cur.kg=kg;
     if(cur.pct==null && pct>0) cur.pct=pct;
@@ -9268,6 +9276,22 @@ function cxMigrarChaves(bruto){
   });
   return {ratios:saida, unidos:unidos, conflitos:conflitos};
 }
+
+/* tipo do produto: o gravado (do Produlog ou escolhido à mão); sem ele, a mesma regra do Produlog para
+   produto fora dos cadastros: código abaixo de 200 é pão (Quadra), o resto é salgado */
+var CX_TIPOS={ salgado:'Salgado', pao:'Pão', outro:'Outro' };
+function cxTipoDe(cod){
+  var r=cxRatios[cxKey(cod)];
+  if(r && r.tipo) return r.tipo;
+  var n=parseInt(String(cod||'').trim(),10);
+  return (!isNaN(n) && n<200) ? 'pao' : 'salgado';
+}
+window.cxSetTipo=function(el){
+  var c=el.getAttribute('data-cod');
+  if(!cxRatios[c]) cxRatios[c]={pct:null, nome:''};
+  cxRatios[c].tipo=el.value; cxRatios[c].tipoMao=true;
+  cxSujo=true;
+};
 
 /* Regras conferidas com a separação manual do carregamento 18212 */
 var CX_SEMENTE={
@@ -9310,17 +9334,21 @@ window.importarProdulog=function(){
   if(st){ st.setAttribute('data-busy','1'); st.textContent='Lendo o Produlog…'; }
   var db2=dbProdulog();
   var FONTES=[
-    { col:'pl_produtosConfeitaria', nome:'Produtos da confeitaria', cod:'cod', nm:'nome', renomeia:true },
-    { col:'pl_quadraProdutosCustom', nome:'Produtos da Quadra', cod:'cod', nm:'nome', renomeia:true },
+    { col:'pl_produtosConfeitaria', nome:'Produtos da confeitaria', cod:'cod', nm:'nome', renomeia:true, tipo:'salgado' },
+    { col:'pl_quadraProdutosCustom', nome:'Produtos da Quadra', cod:'cod', nm:'nome', renomeia:true, tipo:'pao' },
     { col:'pl_estoqueCtrlProdutos', nome:'Estoque & Contêiner', cod:'codigo', nm:'nome', pct:'pctCaixa' },
     { col:'pl_eansProdutos', nome:'EAN (bipagem)', cod:'codigo', nm:'nome' },
-    { col:'pl_planejProdutos', nome:'Planejamento', cod:'cod', nm:'desc' }
+    { col:'pl_planejProdutos', nome:'Planejamento', cod:'cod', nm:'desc', setor:'setor' }
   ];
+  /* Tipo do produto (dez/2026): o Produlog não tem um campo "tipo"; ele separa pão e salgado pelo cadastro
+     onde o produto está (Confeitaria = salgado, Quadra = pão). O Planejamento tem "setor" (conf/quadra), que
+     vale só para quem não está em nenhum dos dois. Tipo escolhido à mão (tipoMao) não é trocado. */
+  var tipoCat={};
   Promise.all(FONTES.map(function(f){
     return getDocs(collection(db2,f.col)).then(function(r){ return { f:f, docs:r.docs }; })
       .catch(function(e){ console.warn('produlog/importar '+f.col+':', e); return { f:f, erro:(e.code||e.message) }; });
   })).then(function(res){
-    var novos=0, renomeados=0, preenchidos=0, porFonte=[], falhas=[];
+    var novos=0, renomeados=0, preenchidos=0, tipados=0, porFonte=[], falhas=[];
     res.forEach(function(r){
       if(r.erro){ falhas.push(r.f.nome+' ('+r.erro+')'); return; }
       var n=0, f=r.f;
@@ -9328,19 +9356,24 @@ window.importarProdulog=function(){
         var p=d.data()||{}, cod=cxKey(p[f.cod]!=null?p[f.cod]:d.id), nome=String(p[f.nm]||'').trim();
         if(!cod || !nome || p.ativo===false) return;
         var pct=f.pct ? (Number(p[f.pct])||0) : 0;
+        var tp=f.tipo || '';
+        if(!tp && f.setor && !tipoCat[cod]){ var se=String(p[f.setor]||'').toLowerCase(); tp=se==='conf'?'salgado':(se==='quadra'?'pao':''); }
+        if(f.tipo) tipoCat[cod]=f.tipo;
         if(!cxRatios[cod]){ cxRatios[cod]={ pct:pct>0?pct:null, nome:nome }; novos++; n++; if(pct>0) preenchidos++; }
         else{
           if(f.renomeia && cxRatios[cod].nome!==nome){ cxRatios[cod].nome=nome; renomeados++; }
           if(pct>0 && !(cxRatios[cod].pct>0)){ cxRatios[cod].pct=pct; preenchidos++; }
         }
+        if(tp && !cxRatios[cod].tipoMao && cxRatios[cod].tipo!==tp && (f.tipo || !cxRatios[cod].tipo || !tipoCat[cod])){ cxRatios[cod].tipo=tp; tipados++; }
       });
       if(n) porFonte.push('  • '+f.nome+': '+n);
     });
     if(st) st.removeAttribute('data-busy');
-    if(novos||renomeados||preenchidos) cxSujo=true;
+    if(novos||renomeados||preenchidos||tipados) cxSujo=true;
     renderConfigCaixas();
     alert('Produtos do Produlog: '+novos+' novo(s), '+renomeados+' com nome atualizado'
-      +(preenchidos?', '+preenchidos+' com pacotes por caixa vindos do Estoque & Contêiner':'')+'.'
+      +(preenchidos?', '+preenchidos+' com pacotes por caixa vindos do Estoque & Contêiner':'')
+      +(tipados?', '+tipados+' com o tipo (salgado/pão) atualizado':'')+'.'
       +(porFonte.length?'\n\nDe onde vieram os novos:\n'+porFonte.join('\n'):'')
       +(falhas.length?'\n\nNão deu para ler: '+falhas.join(', ')+'.':'')
       +'\n\nAs conversões que já estavam preenchidas foram mantidas. Clique em Salvar para gravar.');
@@ -10929,7 +10962,11 @@ window.imprimirCaixas=function(){
    Produto marcado "não vai" no carregamento aparece com aviso no vale. */
 function cxValesHtml(){
   var peds=[];
-  cxDocs.forEach(function(d){ if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){ peds.push({ p:p, d:d }); }); });
+  /* no vale só vai salgado (pedido do João, dez/2026); pedido só de pão fica sem vale */
+  cxDocs.forEach(function(d){ if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){
+    var sal=(p.itens||[]).filter(function(it){ return cxTipoDe(it.codPdf)==='salgado'; });
+    if(sal.length) peds.push({ p:Object.assign({}, p, { itens:sal }), d:d });
+  }); });
   peds.sort(function(a,b){ return (parseInt(a.p.seq,10)||9999)-(parseInt(b.p.seq,10)||9999); });
   var quando=dataBR(hoje());
   /* logo da tela de entrada (versão para fundo claro), como imagem para sair na impressão */
@@ -10958,7 +10995,9 @@ function cxValesHtml(){
 window.imprimirVales=function(){
   if(!cxDocs.some(function(d){ return d.tipo==='relpedidos'; })){
     alert('Os vales saem do "Relatório de pedidos do carregamento" do ELIGO. Adicione esse PDF primeiro.'); return; }
-  document.getElementById('cx-vales').innerHTML=cxValesHtml();
+  var hv=cxValesHtml();
+  if(!hv){ alert('Nenhum pedido tem salgado. Os vales só levam produtos do tipo Salgado (Configurações › Pacotes por caixa).'); return; }
+  document.getElementById('cx-vales').innerHTML=hv;
   document.body.classList.add('pr-vales');
   window.scrollTo(0,0);
   setTimeout(function(){ window.print(); }, 60);
@@ -10979,18 +11018,23 @@ window.renderConfigCaixas=function(){
     return;
   }
 
-  var h='<thead><tr><th style="width:70px">Cód</th><th>Produto</th><th style="text-align:right;width:150px">Pacotes por caixa</th><th style="text-align:right;width:150px">Kg por pacote</th></tr></thead><tbody>';
+  var h='<thead><tr><th style="width:70px">Cód</th><th>Produto</th><th style="width:120px">Tipo</th><th style="text-align:right;width:150px">Pacotes por caixa</th><th style="text-align:right;width:150px">Kg por pacote</th></tr></thead><tbody>';
   var i, c, r, achou=0, faltam=0, dis=podeCaixas?'':' disabled';
   for(i=0;i<cods.length;i++){
     c=cods[i]; r=cxRatios[c];
     if(!r.pct) faltam++;
     if(filtro==='falta' && r.pct) continue;
     if(filtro==='ok' && !r.pct) continue;
+    var tp=cxTipoDe(c);
+    if((filtro==='salgado' || filtro==='pao' || filtro==='outro') && tp!==filtro) continue;
     if(termo && (c+' '+(r.nome||'')).toLowerCase().indexOf(termo)<0) continue;
     achou++;
     h+='<tr'+(r.pct?'':' class="cx-falta"')+'>'
      + '<td class="mono" style="color:var(--muted)">'+esc(c)+'</td>'
      + '<td>'+esc(r.nome||'—')+'</td>'
+     + '<td><select class="cx-tipo t-'+tp+'" data-cod="'+esc(c)+'" onchange="cxSetTipo(this);this.className=\'cx-tipo t-\'+this.value"'+dis
+     +   ' title="'+(r.tipoMao?'Escolhido à mão':(r.tipo?'Do Produlog':'Sem tipo no Produlog: pelo código (abaixo de 200 = pão)'))+'">'
+     +   Object.keys(CX_TIPOS).map(function(k){ return '<option value="'+k+'"'+(k===tp?' selected':'')+'>'+CX_TIPOS[k]+(k===tp && !r.tipo?' *':'')+'</option>'; }).join('')+'</select></td>'
      + '<td style="text-align:right"><input type="number" min="1" step="1" class="cx-rat" value="'
      +   (r.pct||'')+'" data-cod="'+esc(c)+'" oninput="cxSetPct(this)"'+dis+'></td>'
      + '<td style="text-align:right"><input type="number" min="0" step="0.001" class="cx-rat cx-kg" value="'+(r.kg||'')+'" data-cod="'+esc(c)+'" oninput="cxSetKg(this)"'
