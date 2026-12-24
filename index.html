@@ -297,6 +297,26 @@ tr.es-baixo td{background:rgba(245,176,19,.06)}
 .cx-part{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px}
 #cx-print{display:none}
 #cx-vales{display:none}
+/* Retorno de caixas (24/12/2026) */
+.rc-giro{width:74px;padding:5px 7px;text-align:right;font:600 13px 'JetBrains Mono',monospace}
+.rc-in{width:76px;padding:7px 8px;text-align:center;font:700 14px 'JetBrains Mono',monospace}
+.rc-in:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 30%,transparent)}
+.rc-sel{max-width:340px;width:100%}
+.rc-feito td{opacity:.62}
+.rc-troca{font-size:11.5px;color:var(--primary);margin-left:4px}
+.rc-add-l{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow);max-height:320px;overflow:auto}
+.rc-add-l button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:8px 11px;color:var(--text);font:500 13px 'Archivo',sans-serif;cursor:pointer}
+.rc-add-l button:hover{background:var(--card-2)}
+.rc-add-l button span{color:var(--muted);font-size:12px;white-space:nowrap}
+@media(max-width:700px){
+  .rc-tab thead{display:none}
+  .rc-tab,.rc-tab tbody,.rc-tab tr,.rc-tab td{display:block;width:100%}
+  .rc-tab tr{border-bottom:1px solid var(--border);padding:8px 4px}
+  .rc-tab td{border:0;padding:3px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right!important;white-space:normal}
+  .rc-tab td::before{content:attr(data-l);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;text-align:left}
+  .rc-tab td[data-l="Cliente"]{display:block;text-align:left!important;font-size:14px}
+  .rc-tab td[data-l="Cliente"]::before{content:none}
+}
 .cx-tipo{padding:5px 8px;font-size:12.5px;font-weight:600;min-width:0;width:100%}
 .cx-tipo.t-salgado{color:var(--primary)}
 .cx-tipo.t-outro{color:var(--muted)}
@@ -331,6 +351,12 @@ tr.es-baixo td{background:rgba(245,176,19,.06)}
   #cx-vales .v-nv td{ background:#e6e6e6 }
   #cx-vales .v-nvt{ font-size:8.5px; font-weight:700 }
   #cx-vales .v-ass{ display:grid; grid-template-columns:1fr 1.5fr .8fr; gap:14px; margin-top:20px; font-size:8.5px; color:#333 }
+  #cx-vales .v-cx{ display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:10px; margin-top:10px; border:1.5px solid #000; border-radius:5px; padding:6px 9px; align-items:end }
+  #cx-vales .v-cx span{ display:block; font-size:8.5px; text-transform:uppercase; letter-spacing:.5px; color:#333 }
+  #cx-vales .v-cx b{ font-size:15px }
+  #cx-vales .v-cx .v-cxb{ border-bottom:1px solid #000; height:26px }
+  #cx-vales .v-raz{ font-size:9.5px; color:#333; margin-left:6px }
+  #cx-vales .v-pao{ border:1px dashed #000; padding:8px 10px; font-size:11px; margin-top:4px }
   #cx-vales .v-ass div{ border-top:1px solid #000; padding-top:2px }
 
   @page{ size:A4 portrait; margin:11mm 9mm; }
@@ -1453,6 +1479,7 @@ main{overflow-x:clip}
     <button class="navbtn gestao-only" data-p="custos" onclick="nav('custos')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><span class="lbl">Custos e consumo</span></button>
     <div class="side-sec lbl">Expedição</div>
     <button class="navbtn" data-p="caixas" onclick="nav('caixas')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span><span class="lbl">Caixas Conversor</span></button>
+    <button class="navbtn" data-p="retcx" onclick="nav('retcx')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l2-4h14l2 4M9 12h6"/><path d="M17 15l-2 2 2 2"/></svg></span><span class="lbl">Retorno de caixas</span><span class="cnt" id="cntRc" style="display:none"></span></button>
     <button class="navbtn cobli-only" data-p="cobli" onclick="nav('cobli')" style="display:none"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><span class="lbl">Cobli Conversor</span></button>
     <div class="side-sec lbl">Rotas</div>
     <button class="navbtn gestao-only" data-p="roteirizar" onclick="nav('roteirizar')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 16v-5a3 3 0 0 1 3-3h7M18 8v5a3 3 0 0 1-3 3H8"/></svg></span><span class="lbl">Roteirizar</span></button>
@@ -1671,6 +1698,10 @@ main{overflow-x:clip}
     <!-- ESTOQUE OFICINA -->
     <div class="page" id="page-bomba">
       <div id="bombaBox"></div>
+    </div>
+    <!-- RETORNO DE CAIXAS: saldo de caixas plásticas por cliente -->
+    <div class="page" id="page-retcx">
+      <div id="rcBox"></div>
     </div>
     <div class="page" id="page-estoque">
       <div class="tools">
@@ -2038,6 +2069,7 @@ const TITLES={
   chk:['Checklist','Inspeção semanal por tipo de veículo'],
   docs:['Documentos','IPVA, licenciamento, seguro, CNH'],
   caixas:['Caixas Conversor','O PDF do carregamento vira número de caixas'],
+  retcx:['Retorno de caixas','Caixas plásticas em cada cliente: giro, saldo e cobrança'],
   estoque:['Pneus e óleos','Estoque da oficina — o que tem em casa'],
   bomba:['Bomba de diesel','Tanque interno: entradas, abastecimentos e saldo'],
   custos:['Custos e consumo','R$/km, R$/litro e km/L por veículo'],
@@ -2480,6 +2512,7 @@ function diagnosticos(){
     else if(s.st==='vencendo') out.push({ sev:'warn', titulo:nome+': '+(d.tipo||'documento')+' vence em '+s.dias+' dia(s)',
       sub:dataBR(d.vencimento)+(d.valor?' · '+fmtR$(num(d.valor),2):''), pagina:'docs' });
   });
+  out=out.concat(rcPendencias());
   var ordem={bad:0,warn:1,info:2};
   return out.sort(function(a,b){ return (ordem[a.sev]-ordem[b.sev]); });
 }
@@ -2510,6 +2543,8 @@ function renderAvisos(){
 window.irAviso=function(i){
   var a=_avisos[i]; if(!a) return;
   document.getElementById('warnWrap').classList.remove('open');
+  if(a.rcConv){ rcAbrirLanc('vale', a.rcConv); return; }
+  if(a.rc){ RC.lanc=null; RC.filtro=a.rc; }
   nav(a.pagina);
 };
 window.toggleAvisos=function(e){ if(e) e.stopPropagation(); document.getElementById('warnWrap').classList.toggle('open'); };
@@ -6007,7 +6042,7 @@ window.rzMarcarSujoCampo=function(){ rzMarcarSujo(); };
    'lateral'). Em tela estreita volta o lateral. */
 var MTOPO_GRUPOS=[
   { nome:'Frota', ps:['painel','veiculos','mov','chk','docs','estoque','bomba','custos'] },
-  { nome:'Expedição', ps:['caixas','cobli'] },
+  { nome:'Expedição', ps:['caixas','retcx','cobli'] },
   { nome:'Rotas', ps:['rotas','roteirizar','rotashist','escala','territorios'] },
   { ps:['config'] }
 ];
@@ -6092,6 +6127,8 @@ function render(){
   if(pagina==='cobli' && !podeCobli){ nav('veiculos'); return; }
   // a tela salva do último acesso não pode furar a restrição
   if(PAGINAS_GESTAO.indexOf(pagina)>=0 && !podeGestaoFrota()){ nav('veiculos'); return; }
+  var nrc=RC.lido?rcLista().filter(function(c){ return rcSit(c).k==='cobrar'; }).length:0;
+  var crc=document.getElementById('cntRc'); if(crc){ crc.textContent=nrc; crc.style.display=nrc>0?'':'none'; }
   var np=pendencias().length;
   var cb=document.getElementById('cntChk');
   if(cb){ cb.textContent=np; cb.style.display=np>0?'':'none'; }
@@ -6103,6 +6140,7 @@ function render(){
   else if(pagina==='chk') renderChk();
   else if(pagina==='docs') renderDocs();
   else if(pagina==='caixas') renderCaixas();
+  else if(pagina==='retcx') renderRetCaixas();
   else if(pagina==='estoque') renderEstoque();
   else if(pagina==='bomba') renderBomba();
   else if(pagina==='custos') renderCustos();
@@ -11015,10 +11053,11 @@ window.imprimirCaixas=function(){
    Produto marcado "não vai" no carregamento aparece com aviso no vale. */
 function cxValesHtml(){
   var peds=[];
-  /* no vale só vai salgado (pedido do João, dez/2026); pedido só de pão fica sem vale */
+  /* no vale só vai salgado (pedido do João, dez/2026). Desde 24/12/2026 todo pedido tem vale, por
+     causa das caixas plásticas: pedido só de pão sai com o aviso e o quadro das caixas */
   cxDocs.forEach(function(d){ if(d.tipo==='relpedidos') (d.pedidos||[]).forEach(function(p){
     var sal=(p.itens||[]).filter(function(it){ return cxTipoDe(it.codPdf)==='salgado'; });
-    if(sal.length) peds.push({ p:Object.assign({}, p, { itens:sal }), d:d });
+    peds.push({ p:Object.assign({}, p, { itens:sal }), d:d, soPao:!sal.length });
   }); });
   peds.sort(function(a,b){ return (parseInt(a.p.seq,10)||9999)-(parseInt(b.p.seq,10)||9999); });
   var quando=dataBR(hoje());
@@ -11032,15 +11071,22 @@ function cxValesHtml(){
       return '<tr'+(nv?' class="v-nv"':'')+'><td class="v-cod">'+esc(it.codPdf)+'</td><td>'+esc(it.nome)+(nv?'<div class="v-nvt">Atenção: produto com falta no carregamento ('+esc(nv.motivo||'')+')</div>':'')+'</td>'
         +'<td class="v-mar">'+esc(it.marca||'')+'</td><td class="v-q">'+it.qtd+'</td><td class="v-un">'+esc(it.un)+'</td><td class="v-ok"></td></tr>';
     }).join('');
+    var cx=rcNoVale(p);
+    var quadroCx='<div class="v-cx"><div><span>Caixas plásticas no cliente</span><b>'+(cx&&cx.saldo!=null?cx.saldo+(cx.giro!=null?' <small style="font-size:10px;font-weight:500">(giro '+cx.giro+')</small>':''):'')+'</b></div>'
+      +'<div><span>Caixas deixadas</span><div class="v-cxb"></div></div><div><span>Caixas recolhidas</span><div class="v-cxb"></div></div></div>';
+    var corpo=o.soPao ? '<div class="v-pao">Pedido só de pães: a conferência dos itens é pelo compilado. Este vale serve para as caixas e a assinatura.</div>'
+      : '<table><thead><tr><th>Cód.</th><th>Produto</th><th>Marca</th><th class="v-q">Qtd</th><th>Un</th><th class="v-ok">Conf.</th></tr></thead><tbody>'+linhas+'</tbody>'
+      +'<tfoot><tr><td colspan="3">'+(p.itens||[]).length+' itens</td><td class="v-q">'+tot+'</td><td colspan="2"></td></tr></tfoot></table>';
     return '<div class="vale">'
       +'<div class="v-top"><div class="v-lg">'+logo+'</div><div class="v-tit">Vale de Entrega</div>'
       +'<div class="v-num"><span>Pedido nº</span><b>'+esc(p.numero||'—')+'</b>'+(p.seq?'<span>Sequência '+esc(p.seq)+'</span>':'')+'</div></div>'
-      +'<div class="v-info"><div><span>Cliente</span><b>'+(p.codCli?esc(p.codCli)+' · ':'')+esc(p.cliente||'—')+'</b></div>'
+      +'<div class="v-info"><div><span>Cliente</span>'+(cx && cx.nome && rzNormNome(cx.nome)!==rzNormNome(p.cliente)
+          ? '<b>'+esc(cx.nome)+'</b> <span class="v-raz">'+(p.codCli?esc(p.codCli)+' · ':'')+esc(p.cliente||'')+'</span>'
+          : '<b>'+(p.codCli?esc(p.codCli)+' · ':'')+esc(p.cliente||'—')+'</b>')+'</div>'
       +'<div><span>Endereço</span>'+esc(p.endereco||'—')+(p.compl?' · <b>'+esc(p.compl)+'</b>':'')+'</div>'
       +'<div class="v-lin"><span>Carregamento</span>'+esc(d.numero||'—')+(d.rota?' · Rota '+esc(d.rota):'')+' · impresso em '+esc(quando)+'</div>'
       +(p.obs?'<div class="v-obs"><span>Observações</span>'+esc(p.obs)+'</div>':'')+'</div>'
-      +'<table><thead><tr><th>Cód.</th><th>Produto</th><th>Marca</th><th class="v-q">Qtd</th><th>Un</th><th class="v-ok">Conf.</th></tr></thead><tbody>'+linhas+'</tbody>'
-      +'<tfoot><tr><td colspan="3">'+(p.itens||[]).length+' itens</td><td class="v-q">'+tot+'</td><td colspan="2"></td></tr></tfoot></table>'
+      +corpo+quadroCx
       +'<div class="v-ass"><div>Conferido por</div><div>Recebido por (nome e assinatura)</div><div>Data e hora</div></div>'
       +'</div>';
   }).join('');
@@ -11049,7 +11095,7 @@ window.imprimirVales=function(){
   if(!cxDocs.some(function(d){ return d.tipo==='relpedidos'; })){
     alert('Os vales saem do "Relatório de pedidos do carregamento" do ELIGO. Adicione esse PDF primeiro.'); return; }
   var hv=cxValesHtml();
-  if(!hv){ alert('Nenhum pedido tem salgado. Os vales só levam produtos do tipo Salgado (Configurações › Pacotes por caixa).'); return; }
+  if(!hv){ alert('Nenhum pedido encontrado no relatório de pedidos.'); return; }
   document.getElementById('cx-vales').innerHTML=hv;
   document.body.classList.add('pr-vales');
   window.scrollTo(0,0);
@@ -13030,6 +13076,594 @@ function negar(msg){
   document.getElementById('s-negado').style.display='flex';
 }
 /* erro de leitura aparece na tela (padrão dos apps), com o nome do que não carregou */
+
+/* ===== RETORNO DE CAIXAS (24/12/2026) =====
+   Controle das caixas plásticas que ficam nos clientes. Saldo de cada cliente =
+   contagem + caixas deixadas − caixas recolhidas − caixas cobradas.
+   - caixasClientes/{id do cliente no Comercial}: cópia mínima da carteira do Comercial
+     (nome, cidade, rota, vendedor), o giro (quantas caixas o cliente pode ficar) e o
+     saldo atual. O saldo só muda junto com um movimento (writeBatch), e a regra do
+     Firestore confere a conta.
+   - caixasMov: cada lançamento (entrega pelo vale, contagem, cobrança). Não se edita
+     nem se apaga: errou, faz uma contagem.
+   - frotaConfig/caixasRet: prazo para cobrar (dias acima do giro), valor da caixa e a
+     última cópia dos clientes do Comercial. */
+var RC={ cli:{}, lido:false, cfg:{ prazo:15, valor:0 }, filtro:'saldo', busca:'',
+         podeSync:false, syncando:false, syncMsg:'', lanc:null, recentes:[], recLido:false };
+window.RC=RC;
+LIM.rc=100;
+ord.rc={ col:'excesso', dir:-1 };
+function rcPodeLanc(){ return podeLancar || podeCaixas; }
+function rcPodeGer(){ return podeConfig; }
+function rcInt(v){ var n=parseInt(String(v==null?'':v).replace(/\D/g,''),10); return isFinite(n)?n:0; }
+function rcVazio(v){ return String(v==null?'':v).trim()===''; }
+function rcDias(desde){ if(!desde) return 0; return Math.max(0, Math.round((Date.parse(hoje())-Date.parse(String(desde).slice(0,10)))/86400000)); }
+function rcSaldo(c){ return parseInt(c&&c.saldo,10)||0; }
+function rcGiro(c){ var g=c&&c.giro; return (g===0||g>0)?g:null; }
+function rcExcesso(c){ var g=rcGiro(c), s=rcSaldo(c); return (g!=null && s>g)?s-g:0; }
+function rcSit(c){
+  var s=rcSaldo(c), g=rcGiro(c);
+  if(s<0) return { k:'neg', t:'Saldo negativo', cls:'p-info', o:1 };
+  if(g==null) return s>0 ? { k:'semgiro', t:'Sem giro', cls:'p-warn', o:3 } : { k:'zero', t:'—', cls:'', o:6 };
+  if(s<=g) return { k:'ok', t:'Dentro do giro', cls:'p-ok', o:5 };
+  var d=rcDias(c.acimaDesde);
+  if(d>=num(RC.cfg.prazo||15)) return { k:'cobrar', t:'Cobrar · '+d+' dia'+(d===1?'':'s'), cls:'p-bad', o:0 };
+  return { k:'acima', t:'Acima há '+d+' dia'+(d===1?'':'s'), cls:'p-warn', o:2 };
+}
+/* acima do giro desde quando: começa no dia em que passou e zera quando volta para dentro */
+function rcAcimaDesde(c, saldoNovo, giroNovo, data){
+  var g=(giroNovo===undefined)?rcGiro(c):giroNovo;
+  if(g==null || saldoNovo<=g) return '';
+  var antes=rcSaldo(c), gAnt=rcGiro(c);
+  if(c.acimaDesde && gAnt!=null && antes>gAnt) return c.acimaDesde;
+  return data||hoje();
+}
+/* Apelido (24/12/2026, pedido do João): o mercado aparece pelo nome que a equipe usa.
+   1º) loja do Pezzi: o nome que a diretoria deu na aba Pezzi do Comercial (vem pelo código
+       do cliente no ERP, copiado em frotaConfig/caixasRet.apelidosCod);
+   2º) o nome da carteira do Comercial (o vendedor dá esse nome; quando é igual à razão
+       social do ERP, não há apelido);
+   3º) a razão social. A razão social aparece menor embaixo quando há apelido. */
+function rcCodN(v){ var d=String(v==null?'':v).replace(/\D/g,'').replace(/^0+/,''); return d; }
+function rcApCod(cod){ var k=rcCodN(cod), m=(RC.cfg&&RC.cfg.apelidosCod)||{}; return k?(m[k]||''):''; }
+function rcNome(c){
+  if(!c) return '';
+  var ap=''; (c.codErp||[]).some(function(k){ ap=rcApCod(k); return !!ap; });
+  return ap || c.nome || c.erpNome || '';
+}
+function rcRazao(c){
+  if(!c) return '';
+  var r=c.erpNome||c.nome||'';
+  return (r && rzNormNome(r)!==rzNormNome(rcNome(c))) ? r : '';
+}
+function rcLista(){ return Object.keys(RC.cli).map(function(k){ return RC.cli[k]; }).filter(function(c){ return c.ativo!==false || rcSaldo(c)!==0; }); }
+
+/* ---------- leitura ---------- */
+function rcOuvir(){
+  ouvir('caixasClientes', collection(dbC,'caixasClientes'), function(s){
+    var m={}; s.docs.forEach(function(x){ m[x.id]=Object.assign({ id:x.id }, x.data()); });
+    RC.cli=m; RC.lido=true; render(); rcSyncAuto();
+  });
+  ouvir('caixasRetCfg', doc(dbC,'frotaConfig','caixasRet'), function(s){
+    var d=s.exists()?s.data():{};
+    RC.cfg={ prazo:num(d.prazo)||15, valor:num(d.valor)||0, syncEm:d.syncEm||'', syncPor:d.syncPor||'', apelidosCod:d.apelidosCod||{} };
+    RC._idx=null;
+    RC.cfgLido=true; render(); rcSyncAuto();
+  });
+  /* lançamentos dos últimos 12 dias: mostram o que já foi lançado de cada carregamento */
+  var desde=new Date(Date.now()-12*86400000).toISOString();
+  ouvir('caixasMovRec', query(collection(dbC,'caixasMov'), where('em','>=',desde), orderBy('em','desc'), limit(2000)), function(s){
+    RC.recentes=s.docs.map(function(x){ return Object.assign({ id:x.id }, x.data()); }); RC.recLido=true; render();
+  });
+}
+window.rcOuvir=rcOuvir;
+
+/* ---------- cópia dos clientes do Comercial ----------
+   Só quem lê a carteira inteira do Comercial (diretoria ou gerente comercial) copia.
+   Roda sozinha ao abrir a tela, se a última cópia tem mais de 12 horas. Nunca mexe no
+   giro nem no saldo: só nome, cidade, rota e vendedor. */
+var RC_BASE=['nome','erpNome','erpId','cidade','rota','vend','donoUid','situacao','ativo'];
+function rcSyncAuto(){
+  if(!RC.podeSync || !RC.lido || RC.syncando || RC._autoFeito) return;
+  if(!RC.cfgLido) return;
+  var t=Date.parse(RC.cfg.syncEm||'');
+  RC._autoFeito=true;
+  if(t && Date.now()-t < 12*3600*1000) return;
+  rcSync(false);
+}
+window.rcSync=function(manual){
+  if(!RC.podeSync){ alert('Só a diretoria ou o gerente comercial atualizam a lista de clientes (precisa ler a carteira inteira do Comercial).'); return; }
+  if(RC.syncando) return;
+  RC.syncando=true; RC.syncMsg='Copiando os clientes do Comercial…'; render();
+  getDocs(query(collection(dbC,'comClientes'), limit(6000))).then(function(r){
+    var ops=[], vistos={};
+    r.docs.forEach(function(x){
+      var c=x.data()||{};
+      if(c.situacao==='prospect' && !c.erpId) return;            /* prospect sem ERP ainda não recebe entrega */
+      vistos[x.id]=1;
+      var b={ nome:String(c.nome||'').trim(), erpNome:String(c.erpNome||'').trim(), erpId:String(c.erpId||''),
+              cidade:String(c.cidade||'').trim(), rota:String(c.rota||'').trim(), vend:String(c.donoNome||'').trim(),
+              donoUid:String(c.donoUid||''), situacao:String(c.situacao||''), ativo:c.situacao!=='inativo' };
+      var a=RC.cli[x.id], muda=!a;
+      if(a) RC_BASE.forEach(function(k){ if(String(a[k]==null?'':a[k])!==String(b[k])) muda=true; });
+      if(muda) ops.push([x.id, b]);
+    });
+    /* saiu do Comercial: fica na lista (pode ter caixa lá), marcado como inativo */
+    Object.keys(RC.cli).forEach(function(id){ var a=RC.cli[id]; if(!vistos[id] && a.ativo!==false){
+      var b={}; RC_BASE.forEach(function(k){ b[k]=a[k]==null?'':a[k]; }); b.ativo=false; b.situacao='fora do Comercial'; ops.push([id, b]); } });
+    var partes=[], i;
+    for(i=0;i<ops.length;i+=400) partes.push(ops.slice(i,i+400));
+    var feitos=0;
+    return partes.reduce(function(p, parte){
+      return p.then(function(){
+        var b=writeBatch(dbC);
+        parte.forEach(function(o){ b.set(doc(dbC,'caixasClientes',o[0]), o[1], { merge:true }); });
+        return b.commit().then(function(){ feitos+=parte.length; RC.syncMsg='Copiando os clientes do Comercial… '+feitos+' de '+ops.length; render(); });
+      });
+    }, Promise.resolve()).then(function(){
+      return setDoc(doc(dbC,'frotaConfig','caixasRet'), { syncEm:agora(), syncPor:sessaoEmail }, { merge:true })
+        .catch(function(e){ console.warn('caixasRet/syncEm:', e); });
+    }).then(function(){
+      return rcSyncPezzi();
+    }).then(function(){
+      RC.syncando=false;
+      RC.syncMsg=ops.length ? ops.length+' cliente'+(ops.length>1?'s':'')+' atualizado'+(ops.length>1?'s':'')+' a partir do Comercial.' : 'Lista de clientes já estava igual à do Comercial.';
+      render();
+      if(manual) alert(RC.syncMsg);
+    });
+  }).catch(function(e){
+    console.error('caixas/sync:', e);
+    RC.syncando=false;
+    RC.syncMsg=(e&&e.code==='permission-denied')
+      ? 'Não consegui copiar os clientes do Comercial: sem permissão (as regras novas do Firestore já foram publicadas?).'
+      : 'Não consegui copiar os clientes do Comercial: '+((e&&(e.code||e.message))||'erro');
+    render();
+    if(manual) alert(RC.syncMsg);
+  });
+};
+
+/* nomes das lojas do Pezzi: o Comercial guarda o apelido por loja (comPezzi/cfg.lojas)
+   e o código de cada loja no ERP (comercialLojaProd/_idx). Aqui vira um mapa
+   código → "Pezzi <apelido>", que a expedição consegue ler. Se quem copia não lê a
+   aba Pezzi, mantém o mapa que já estava. */
+function rcSyncPezzi(){
+  return Promise.all([ getDoc(doc(dbC,'comPezzi','cfg')), getDoc(doc(dbC,'comercialLojaProd','_idx')) ]).then(function(r){
+    var cfg=r[0].exists()?(r[0].data()||{}):{}, idx=r[1].exists()?(r[1].data()||{}):{};
+    var aps=cfg.lojas||{}, lojas=idx.lojas||{}, porCod={}, m={};
+    Object.keys(aps).forEach(function(k){
+      var ap=String((aps[k]||{}).apelido||'').trim(), x=lojas[k]||{}; if(!ap || !x.c) return;
+      var nome=/pezzi/i.test(ap)?ap:'Pezzi '+ap, c=rcCodN(x.c), l=rcCodN(x.l);
+      (porCod[c]=porCod[c]||[]).push(nome);
+      if(l){ m[c+l]=nome; m[c+'0'+l]=nome; }
+    });
+    /* código sem a loja só vale quando uma loja só usa aquele código */
+    Object.keys(porCod).forEach(function(c){ if(porCod[c].length===1) m[c]=porCod[c][0]; });
+    if(!Object.keys(m).length) return;
+    if(JSON.stringify(m)===JSON.stringify(RC.cfg.apelidosCod||{})) return;
+    return updateDoc(doc(dbC,'frotaConfig','caixasRet'), { apelidosCod:m });
+  }).catch(function(e){ console.warn('caixas/apelidos do Pezzi:', e); });
+}
+
+/* ---------- tela: saldo por cliente ---------- */
+var RC_FILTROS=[['saldo','Com caixas'],['acima','Acima do giro'],['cobrar','Para cobrar'],['semgiro','Sem giro definido'],['todos','Todos']];
+function rcFiltrar(l){
+  var f=RC.filtro, b=rzNormNome(RC.busca);
+  return l.filter(function(c){
+    var s=rcSit(c);
+    if(f==='saldo' && rcSaldo(c)===0) return false;
+    if(f==='acima' && !(s.k==='acima'||s.k==='cobrar')) return false;
+    if(f==='cobrar' && s.k!=='cobrar') return false;
+    if(f==='semgiro' && !(s.k==='semgiro')) return false;
+    if(b && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade,c.rota,c.vend].join(' ')).indexOf(b)<0) return false;
+    return true;
+  });
+}
+var RC_COLS=[
+  { k:'nome', l:'Cliente', v:function(c){ return rcNome(c); } },
+  { k:'vend', l:'Vendedor', v:function(c){ return c.vend||null; } },
+  { k:'giro', l:'Giro', r:1, v:function(c){ return rcGiro(c); } },
+  { k:'saldo', l:'Saldo', r:1, v:function(c){ return rcSaldo(c); } },
+  { k:'excesso', l:'Excesso', r:1, v:function(c){ var e=rcExcesso(c); return e>0?e*100000+rcDias(c.acimaDesde):(rcGiro(c)==null&&rcSaldo(c)>0?-1:null); } },
+  { k:'ult', l:'Último lançamento', v:function(c){ return c.ultData?Date.parse(c.ultData):null; } },
+  { k:'sit', l:'Situação', v:function(c){ return rcSit(c).o; } }
+];
+function renderRetCaixas(){
+  var box=document.getElementById('rcBox'); if(!box) return;
+  rcOuvir();
+  if(RC.lanc){ rcRenderLanc(box); return; }
+  var h='';
+  if(ERR_LEIT.caixasClientes) h+='<div class="err-leit">⚠ Não carregou a lista de caixas por cliente: '+(ERR_LEIT.caixasClientes==='permission-denied'?'sem permissão. As regras novas do Firestore (caixasClientes e caixasMov) precisam ser publicadas no console.':esc(ERR_LEIT.caixasClientes))+'</div>';
+  if(RC.syncMsg) h+='<div class="fhint" style="margin:-6px 0 12px">'+esc(RC.syncMsg)+'</div>';
+  var todos=rcLista(), em=0, exc=0, nAcima=0, nCob=0, cxCob=0, semGiro=0;
+  todos.forEach(function(c){ var s=rcSaldo(c), st=rcSit(c); if(s>0) em+=s; var e=rcExcesso(c); exc+=e; if(e>0) nAcima++;
+    if(st.k==='cobrar'){ nCob++; cxCob+=e; } if(st.k==='semgiro') semGiro++; });
+  h+='<div class="tools">'
+    +(rcPodeLanc()?'<button class="btn btn-sm" onclick="rcAbrirLanc(\'vale\')">+ Lançar retorno</button>'
+      +'<button class="btn btn-sm btn-ghost" onclick="rcAbrirLanc(\'contagem\')">Contagem nos clientes</button>':'')
+    +(rcPodeGer()?'<button class="btn btn-sm btn-ghost" onclick="rcConfig()">Prazo e valor da caixa</button>':'')
+    +(RC.podeSync?'<button class="btn btn-sm btn-ghost" onclick="rcSync(true)"'+(RC.syncando?' disabled':'')+'>↻ Clientes do Comercial</button>':'')
+    +'<button class="btn btn-sm btn-ghost" onclick="rcExcel()" style="margin-left:auto">⤓ Excel</button></div>';
+  h+='<div class="grid kpis" style="margin-bottom:14px">'
+    +'<div class="card"><div class="klabel">Caixas em clientes</div><div class="kval">'+fmtN(em,0)+'</div><div class="khint">soma dos saldos</div></div>'
+    +'<div class="card"><div class="klabel">Acima do giro</div><div class="kval" style="color:'+(exc?'var(--red)':'inherit')+'">'+fmtN(exc,0)+'</div><div class="khint">'+nAcima+' cliente'+(nAcima===1?'':'s')+'</div></div>'
+    +'<div class="card"><div class="klabel">Para cobrar</div><div class="kval" style="color:'+(nCob?'var(--amber)':'inherit')+'">'+nCob+'</div><div class="khint">acima do giro há '+num(RC.cfg.prazo||15)+'+ dias'+(RC.cfg.valor&&cxCob?' · '+fmtR$(cxCob*RC.cfg.valor,2):'')+'</div></div>'
+    +'<div class="card"><div class="klabel">Com caixa e sem giro</div><div class="kval">'+semGiro+'</div><div class="khint">'+(rcPodeGer()?'defina na coluna Giro':'a gerência define')+'</div></div>'
+    +'</div>';
+  h+='<div class="tools"><div class="fa-chips">'+RC_FILTROS.map(function(f){
+      return '<button class="fa-chip'+(RC.filtro===f[0]?' on':'')+'" onclick="rcFiltro(\''+f[0]+'\')">'+f[1]+'</button>'; }).join('')+'</div>'
+    +'<input type="text" id="rc-busca" placeholder="Buscar cliente, cidade, rota ou vendedor" value="'+esc(RC.busca)+'" oninput="rcBuscar(this.value)" style="min-width:240px;flex:1"></div>';
+  if(!RC.lido && !ERR_LEIT.caixasClientes){ box.innerHTML=h+'<div class="card empty">Carregando…</div>'; return; }
+  if(!todos.length){
+    box.innerHTML=h+'<div class="card empty">Nenhum cliente na lista ainda.'+(RC.podeSync?' Clique em <b>↻ Clientes do Comercial</b> para copiar a carteira.':' A diretoria copia a lista de clientes do Comercial ao abrir esta tela.')+'</div>';
+    return;
+  }
+  var l=rcFiltrar(todos); ordenarPor(l,'rc',RC_COLS);
+  var vis=l.slice(0,LIM.rc), ger=rcPodeGer();
+  h+='<div class="tw"><div class="tscroll"><table class="rc-tab">'+thead('rc',RC_COLS)+'<tbody>';
+  if(!vis.length) h+='<tr><td colspan="7" class="empty">Nenhum cliente neste filtro.</td></tr>';
+  vis.forEach(function(c){
+    var s=rcSit(c), e=rcExcesso(c), g=rcGiro(c);
+    h+='<tr class="clickrow" onclick="rcVerCliente(\''+esc(c.id)+'\')">'
+      +'<td data-l="Cliente"><b>'+esc(rcNome(c)||'—')+'</b>'+(c.ativo===false?' <span class="pill" style="color:var(--muted)">inativo</span>':'')
+        +'<div class="rh-sub">'+esc([rcRazao(c),c.cidade,c.rota?'rota '+c.rota:''].filter(Boolean).join(' · ')||'—')+'</div></td>'
+      +'<td data-l="Vendedor">'+esc(c.vend||'—')+'</td>'
+      +'<td data-l="Giro" class="r num" onclick="event.stopPropagation()">'+(ger
+          ? '<input type="number" min="0" step="1" class="rc-giro" value="'+(g==null?'':g)+'" placeholder="?" title="Definir o giro" onchange="rcSetGiro(\''+esc(c.id)+'\',this)">'
+          : (g==null?'<span style="color:var(--muted)">—</span>':g))+'</td>'
+      +'<td data-l="Saldo" class="r num"><b>'+rcSaldo(c)+'</b></td>'
+      +'<td data-l="Excesso" class="r num"'+(e?' style="color:'+(s.k==='cobrar'?'var(--red)':'var(--amber)')+';font-weight:700"':'')+'>'+(g==null?'—':e)+'</td>'
+      +'<td data-l="Último">'+(c.ultData?dataBR(c.ultData):'—')+'</td>'
+      +'<td data-l="Situação">'+(s.cls?'<span class="pill '+s.cls+'">'+esc(s.t)+'</span>':'<span style="color:var(--muted)">—</span>')+'</td></tr>';
+  });
+  h+='</tbody></table></div></div>'+maisBtn(l.length,'rc',100,'render()')
+    +'<div class="fhint" style="margin-top:8px">Saldo = contagem + caixas deixadas − recolhidas − cobradas. '
+    +'Cliente fica "Para cobrar" quando passa do giro e continua acima por '+num(RC.cfg.prazo||15)+' dias. Clique no cliente para ver o histórico.</div>';
+  box.innerHTML=h;
+}
+window.rcFiltro=function(f){ RC.filtro=f; LIM.rc=100; render(); };
+window.rcBuscar=function(v){ RC.busca=v; LIM.rc=100; clearTimeout(RC._tb); RC._tb=setTimeout(function(){ render(); var i=document.getElementById('rc-busca'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },250); };
+
+window.rcSetGiro=function(id, el){
+  var c=RC.cli[id]; if(!c || !rcPodeGer()) return;
+  var v=String(el.value).trim(), g=v===''?null:rcInt(v);
+  if(g===rcGiro(c)) return;
+  var d={ giro:g, giroEm:agora(), giroPor:sessaoEmail, acimaDesde:rcAcimaDesde(c, rcSaldo(c), g, hoje()) };
+  el.disabled=true;
+  updateDoc(doc(dbC,'caixasClientes',id), d).then(function(){ el.disabled=false; el.style.borderColor='var(--green)'; })
+    .catch(function(e){ el.disabled=false; el.value=rcGiro(c)==null?'':rcGiro(c); console.error('giro:',e);
+      alert('Não foi possível salvar o giro: '+(e.code==='permission-denied'?'sem permissão (precisa ser gerente da Logística, e as regras novas publicadas).':(e.code||e.message))); });
+};
+
+window.rcConfig=function(){
+  if(!rcPodeGer()) return;
+  modal({ titulo:'Prazo e valor da caixa', sub:'Vale para todos os clientes',
+    body:'<div class="fgrid"><div><label>Dias acima do giro para cobrar</label><input type="number" id="rc-prazo" min="1" step="1" value="'+num(RC.cfg.prazo||15)+'"></div>'
+      +'<div><label>Valor de cada caixa · R$</label><input type="number" id="rc-valor" min="0" step="0.01" value="'+(RC.cfg.valor||'')+'" placeholder="opcional"></div></div>'
+      +'<div class="fhint" style="margin-top:8px">O valor só serve para a estimativa da cobrança e para sugerir o total na hora de registrar.</div>',
+    ok:'Salvar', onOk:function(){
+      var p=rcInt(document.getElementById('rc-prazo').value)||15, v=num(document.getElementById('rc-valor').value);
+      setDoc(doc(dbC,'frotaConfig','caixasRet'), { prazo:p, valor:v, atualizadoEm:agora(), atualizadoPor:sessaoEmail }, { merge:true })
+        .then(function(){ fecharModal(); })
+        .catch(function(e){ console.error('caixasRet:',e); alert('Não foi possível salvar: '+(e.code||e.message)); });
+      return false;
+    } });
+};
+
+window.rcExcel=function(){
+  var l=rcFiltrar(rcLista()); ordenarPor(l,'rc',RC_COLS);
+  carregarXLSX().then(function(){
+    var aoa=[['Cliente','Razão social (ERP)','Cidade','Rota','Vendedor','Giro','Saldo','Excesso','Acima do giro desde','Último lançamento','Situação']];
+    l.forEach(function(c){ var g=rcGiro(c);
+      aoa.push([rcNome(c), c.erpNome||c.nome||'', c.cidade||'', c.rota||'', c.vend||'', g==null?'':g, rcSaldo(c), g==null?'':rcExcesso(c),
+        c.acimaDesde?dataBR(c.acimaDesde):'', c.ultData?dataBR(c.ultData):'', rcSit(c).t]); });
+    var ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:32},{wch:38},{wch:18},{wch:14},{wch:18},{wch:7},{wch:7},{wch:8},{wch:12},{wch:12},{wch:18}];
+    var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Caixas');
+    XLSX.writeFile(wb, 'caixas-por-cliente-'+hoje()+'.xlsx');
+  }).catch(function(e){ alert('Não foi possível gerar o Excel: '+((e&&e.message)||e)); });
+};
+
+/* ---------- histórico de um cliente ---------- */
+var RC_TIPOS={ entrega:'Entrega (vale)', contagem:'Contagem', cobranca:'Cobrança' };
+window.rcVerCliente=function(id){
+  var c=RC.cli[id]; if(!c) return;
+  var s=rcSit(c), g=rcGiro(c);
+  modal({ titulo:esc(rcNome(c)||'Cliente'), sub:esc([rcRazao(c), c.cidade, c.rota?'rota '+c.rota:'', c.vend?'vendedor '+c.vend:''].filter(Boolean).join(' · ')),
+    body:'<div class="grid kpis" style="margin-bottom:12px">'
+      +'<div class="card"><div class="klabel">Saldo</div><div class="kval">'+rcSaldo(c)+'</div></div>'
+      +'<div class="card"><div class="klabel">Giro</div><div class="kval">'+(g==null?'—':g)+'</div></div>'
+      +'<div class="card"><div class="klabel">Situação</div><div class="kval" style="font-size:15px">'+(s.cls?'<span class="pill '+s.cls+'">'+esc(s.t)+'</span>':'—')+'</div>'
+        +(c.acimaDesde?'<div class="khint">acima desde '+dataBR(c.acimaDesde)+'</div>':'')+'</div></div>'
+      +'<div id="rc-hist" class="rh-sub">Carregando o histórico…</div>',
+    extra:(rcPodeLanc()?'<button class="btn btn-sm btn-ghost" onclick="rcContagem(\''+esc(id)+'\')">Contagem</button>':'')
+      +(rcPodeGer() && rcSaldo(c)>0?'<button class="btn btn-sm btn-ghost" onclick="rcCobranca(\''+esc(id)+'\')">Registrar cobrança</button>':'') });
+  getDocs(query(collection(dbC,'caixasMov'), where('clienteId','==',id), limit(300))).then(function(r){
+    var l=r.docs.map(function(x){ return x.data(); }).sort(function(a,b){ return String(b.em||'').localeCompare(String(a.em||'')); });
+    var el=document.getElementById('rc-hist'); if(!el) return;
+    if(!l.length){ el.innerHTML='Nenhum lançamento ainda.'; return; }
+    el.innerHTML='<div class="tw"><table><thead><tr><th>Data</th><th>Lançamento</th><th class="r">Deixou</th><th class="r">Recolheu</th><th class="r">Saldo</th><th>Quem</th></tr></thead><tbody>'
+      +l.map(function(m){
+        var det=m.tipo==='entrega'?(m.carregamento?'Carreg. '+esc(m.carregamento):'')+(m.pedidos&&m.pedidos.length?' · ped. '+esc(m.pedidos.join(', ')):'')
+          :(m.tipo==='contagem'?'contado '+m.saldoDepois+' (era '+m.saldoAntes+')':(m.tipo==='cobranca'?m.qtd+' caixa'+(m.qtd>1?'s':'')+(m.valor?' · '+fmtR$(m.valor,2):''):''));
+        return '<tr><td>'+dataBR(m.data)+'</td><td style="white-space:normal"><b>'+esc(RC_TIPOS[m.tipo]||m.tipo)+'</b><div class="rh-sub">'+det+(m.obs?' · '+esc(m.obs):'')+'</div></td>'
+          +'<td class="r num">'+(m.tipo==='entrega'?m.deixou:'')+'</td><td class="r num">'+(m.tipo==='entrega'?m.recolheu:(m.tipo==='cobranca'?'−'+m.qtd:''))+'</td>'
+          +'<td class="r num"><b>'+m.saldoDepois+'</b></td><td>'+esc(m.porNome||m.por||'')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }).catch(function(e){ var el=document.getElementById('rc-hist'); if(el) el.innerHTML='<span class="rh-err">Não carregou o histórico: '+esc(e.code||e.message)+'</span>'; });
+};
+
+/* grava UM movimento e o novo saldo do cliente, juntos (writeBatch). A regra confere
+   que o saldo antes é o que está gravado e que a conta fecha. */
+function rcGravar(c, mov, extra){
+  var ref=doc(collection(dbC,'caixasMov'));
+  var antes=rcSaldo(c), depois=mov.tipo==='entrega' ? antes+mov.deixou-mov.recolheu
+            : (mov.tipo==='cobranca' ? antes-mov.qtd : mov.saldoDepois);
+  var m=Object.assign({ clienteId:c.id, clienteNome:rcNome(c), saldoAntes:antes, saldoDepois:depois,
+                        por:sessaoEmail, porNome:sessaoNome, em:agora() }, mov);
+  m.saldoDepois=depois;
+  var up=Object.assign({ saldo:depois, ultMov:ref.id, ultData:m.data, acimaDesde:rcAcimaDesde(c, depois, undefined, m.data),
+                         atualizadoEm:m.em, atualizadoPor:sessaoEmail }, extra||{});
+  var b=writeBatch(dbC);
+  b.set(ref, m);
+  b.update(doc(dbC,'caixasClientes',c.id), up);
+  return b.commit().then(function(){
+    /* já aplica na tela, sem esperar o onSnapshot (o próximo lançamento usa o saldo novo) */
+    Object.assign(c, up); return m;
+  });
+}
+function rcErro(e){
+  if(e && e.code==='permission-denied') return 'sem permissão, ou o saldo mudou enquanto você digitava (outra pessoa lançou). Recarregue a página e confira.';
+  return (e && (e.code||e.message)) || 'erro';
+}
+window.rcContagem=function(id){
+  var c=RC.cli[id]; if(!c || !rcPodeLanc()) return;
+  modal({ titulo:'Contagem · '+esc(rcNome(c)), sub:'Quantas caixas estão de fato no cliente. O saldo passa a ser este número.',
+    body:'<div class="fgrid"><div><label>Data</label><input type="date" id="rc-cd" value="'+hoje()+'"></div>'
+      +'<div><label>Caixas no cliente</label><input type="number" id="rc-cq" min="0" step="1"></div></div>'
+      +'<div class="fhint" style="margin-top:6px">Pelo sistema: '+rcSaldo(c)+'.</div>'
+      +'<div class="fld" style="margin-top:12px"><label>Observação</label><input type="text" id="rc-co" placeholder="opcional (ex.: contado pelo motorista)"></div>',
+    ok:'Registrar contagem', onOk:function(){
+      var v=document.getElementById('rc-cq').value; if(rcVazio(v)){ alert('Informe quantas caixas há no cliente.'); return false; }
+      var btn=document.getElementById('modal-ok'); btn.disabled=true; btn.textContent='Salvando…';
+      rcGravar(c, { tipo:'contagem', data:document.getElementById('rc-cd').value||hoje(), saldoDepois:rcInt(v), obs:(document.getElementById('rc-co').value||'').trim() })
+        .then(function(){ fecharModal(); render(); })
+        .catch(function(e){ console.error('contagem:',e); btn.disabled=false; btn.textContent='Registrar contagem'; alert('Não foi possível salvar: '+rcErro(e)); });
+      return false;
+    } });
+};
+window.rcCobranca=function(id){
+  var c=RC.cli[id]; if(!c || !rcPodeGer()) return;
+  var e=rcExcesso(c)||rcSaldo(c), vu=num(RC.cfg.valor);
+  modal({ titulo:'Registrar cobrança · '+esc(rcNome(c)), sub:'Caixas cobradas do cliente saem do saldo dele',
+    body:'<div class="fgrid"><div><label>Data</label><input type="date" id="rc-bd" value="'+hoje()+'"></div>'
+      +'<div><label>Caixas cobradas</label><input type="number" id="rc-bq" min="1" step="1" value="'+e+'" oninput="var v=document.getElementById(\'rc-bv\');if(v&&v.dataset.auto)v.value=(this.value*'+vu+').toFixed(2)"></div>'
+      +'<div><label>Valor · R$</label><input type="number" id="rc-bv" min="0" step="0.01" value="'+(vu?(e*vu).toFixed(2):'')+'"'+(vu?' data-auto="1"':'')+' oninput="this.dataset.auto=\'\'"></div></div>'
+      +'<div class="fld" style="margin-top:12px"><label>Observação</label><input type="text" id="rc-bo" placeholder="ex.: boleto, desconto na nota…"></div>',
+    ok:'Registrar cobrança', onOk:function(){
+      var q=rcInt(document.getElementById('rc-bq').value); if(!(q>0)){ alert('Informe quantas caixas foram cobradas.'); return false; }
+      if(q>rcSaldo(c) && !confirm('O cliente tem '+rcSaldo(c)+' no saldo e você está cobrando '+q+'. O saldo fica negativo. Continuar?')) return false;
+      var btn=document.getElementById('modal-ok'); btn.disabled=true; btn.textContent='Salvando…';
+      rcGravar(c, { tipo:'cobranca', data:document.getElementById('rc-bd').value||hoje(), qtd:q, valor:num(document.getElementById('rc-bv').value), obs:(document.getElementById('rc-bo').value||'').trim() })
+        .then(function(){ fecharModal(); render(); })
+        .catch(function(e){ console.error('cobranca:',e); btn.disabled=false; btn.textContent='Registrar cobrança'; alert('Não foi possível salvar: '+rcErro(e)); });
+      return false;
+    } });
+};
+
+/* ---------- lançar retorno (vales que voltaram) e contagem em lote ---------- */
+/* casa o cliente do pedido com a lista: 1º o código do ERP já ligado antes, depois o nome */
+function rcIdx(){
+  if(RC._idx && RC._idxN===Object.keys(RC.cli).length) return RC._idx;
+  var porCod={}, porNome={};
+  Object.keys(RC.cli).forEach(function(id){ var c=RC.cli[id];
+    (c.codErp||[]).forEach(function(k){ porCod[String(k)]=id; });
+    [c.nome, c.erpNome, rcNome(c)].forEach(function(n){ n=rzNormNome(n); if(n) (porNome[n]=porNome[n]||[]).indexOf(id)<0 && porNome[n].push(id); }); });
+  RC._idx={ cod:porCod, nome:porNome }; RC._idxN=Object.keys(RC.cli).length; return RC._idx;
+}
+function rcAchar(codCli, nome, cidade){
+  var I=rcIdx();
+  if(codCli && I.cod[codCli] && RC.cli[I.cod[codCli]]) return { id:I.cod[codCli], como:'cod' };
+  var l=(I.nome[rzNormNome(nome)]||[]).filter(function(id){ return RC.cli[id].ativo!==false; });
+  if(l.length>1 && cidade){ var cc=rzNormNome(cidade); var l2=l.filter(function(id){ return cc.indexOf(rzNormNome(RC.cli[id].cidade))>=0; }); if(l2.length===1) l=l2; }
+  if(l.length===1) return { id:l[0], como:'nome' };
+  return { id:'', como:'' };
+}
+function rcConvs(){
+  return (cxSalvas||[]).filter(function(c){ return (c.docs||[]).some(function(d){ return d.tipo==='relpedidos' && (d.pedidos||[]).length; }); });
+}
+function rcLinhasConv(conv){
+  var por={}, ordem=[];
+  (conv.docs||[]).forEach(function(d){ if(d.tipo!=='relpedidos') return; (d.pedidos||[]).forEach(function(p){
+    var k=p.codCli?'c'+p.codCli:'n'+rzNormNome(p.cliente)+'|'+rzNormNome(p.compl||'');
+    if(!por[k]){ por[k]={ k:k, codCli:String(p.codCli||''), nome:p.cliente||'', compl:p.compl||'', cidade:(p.endereco||''), seq:parseInt(p.seq,10)||9999,
+      pedidos:[], carregamento:String(d.numero||''), rota:d.rota||'' }; ordem.push(k); }
+    var o=por[k]; if(p.numero) o.pedidos.push(String(p.numero)); var sq=parseInt(p.seq,10); if(sq && sq<o.seq) o.seq=sq;
+  }); });
+  return ordem.map(function(k){ var o=por[k], a=rcAchar(o.codCli, o.nome, o.cidade); o.id=a.id; o.como=a.como; o.deixou=''; o.recolheu=''; return o; })
+    .sort(function(a,b){ return a.seq-b.seq; });
+}
+window.rcAbrirLanc=function(modo, convId){
+  if(!rcPodeLanc()){ alert('Você não tem permissão para lançar.'); return; }
+  if(pagina!=='retcx') nav('retcx');
+  RC.lanc={ modo:modo||'vale', convId:'', data:hoje(), linhas:[], busca:'', salvando:false };
+  var cs=rcConvs();
+  if(RC.lanc.modo==='vale'){ var alvo=convId||(cs[0]&&cs[0].firestoreId)||''; if(alvo) rcEscolherConv(alvo); }
+  render(); window.scrollTo(0,0);
+};
+window.rcFecharLanc=function(){
+  if(RC.lanc && RC.lanc.linhas.some(function(r){ return !r.ok && (!rcVazio(r.deixou)||!rcVazio(r.recolheu)||!rcVazio(r.contado)); })
+     && !confirm('Há números digitados e não salvos. Sair assim mesmo?')) return;
+  RC.lanc=null; render();
+};
+window.rcEscolherConv=function(id){
+  var L=RC.lanc; if(!L) return;
+  var c=(cxSalvas||[]).filter(function(x){ return x.firestoreId===id; })[0];
+  L.convId=id||''; L.linhas=c?rcLinhasConv(c):[]; L.convNome=c?(c.nome||''):'';
+  if(c && c.produlog && c.produlog.data) L.data=String(c.produlog.data).slice(0,10);
+  render();
+};
+/* o que já foi lançado deste carregamento (para não lançar duas vezes) */
+function rcJaLancado(convId, clienteId){
+  if(!convId || !clienteId) return null;
+  return RC.recentes.filter(function(m){ return m.convId===convId && m.clienteId===clienteId; })[0]||null;
+}
+window.rcLinVal=function(i, campo, el){ var r=RC.lanc&&RC.lanc.linhas[i]; if(!r) return; r[campo]=el.value; rcPintarDepois(i); };
+window.rcLinCli=function(i, id){ var r=RC.lanc&&RC.lanc.linhas[i]; if(!r) return; r.id=id; r.como=id?'mao':''; render(); };
+window.rcData=function(v){ if(RC.lanc) RC.lanc.data=v||hoje(); };
+function rcDepoisTxt(r){
+  var c=RC.cli[r.id]; if(!c) return '';
+  var d, a=rcSaldo(c);
+  if(RC.lanc.modo==='contagem'){ if(rcVazio(r.contado)) return ''; d=rcInt(r.contado); var dif=d-a;
+    return '<b>'+d+'</b> <span class="rh-sub">('+(dif>0?'+':'')+dif+')</span>'; }
+  if(rcVazio(r.deixou) && rcVazio(r.recolheu)) return '<span style="color:var(--muted)">—</span>';
+  d=a+rcInt(r.deixou)-rcInt(r.recolheu);
+  var g=rcGiro(c), cor=d<0?'var(--blue)':(g!=null && d>g?'var(--red)':'inherit');
+  return '<b style="color:'+cor+'">'+d+'</b>';
+}
+function rcPintarDepois(i){ var el=document.getElementById('rc-dep-'+i), r=RC.lanc.linhas[i]; if(el && r) el.innerHTML=rcDepoisTxt(r); rcPintarResumo(); }
+function rcPintarResumo(){
+  var el=document.getElementById('rc-lres'), L=RC.lanc; if(!el || !L) return;
+  var n=L.linhas.length, feitos=0, digit=0, semCli=0;
+  L.linhas.forEach(function(r){ if(r.ok || rcJaLancado(L.convId, r.id)) feitos++;
+    else if(L.modo==='contagem' ? !rcVazio(r.contado) : (!rcVazio(r.deixou)||!rcVazio(r.recolheu))){ digit++; if(!r.id) semCli++; } });
+  var falta=n-feitos-digit;
+  el.innerHTML=n ? (feitos?feitos+' já lançado'+(feitos>1?'s':'')+' · ':'')+digit+' para salvar'
+    +(falta>0 && L.modo==='vale'?' · <b style="color:var(--amber)">'+falta+' sem número</b>: fica pendente e aparece no ⚠ (sem caixa, digite 0 e 0)':'')
+    +(semCli?' · <b style="color:var(--red)">'+semCli+' sem cliente escolhido</b>':'') : '';
+}
+function rcOptsCli(sel, sugeridos){
+  var ids=Object.keys(RC.cli).filter(function(id){ return RC.cli[id].ativo!==false || id===sel; })
+    .sort(function(a,b){ return rcNome(RC.cli[a]).localeCompare(rcNome(RC.cli[b]),'pt-BR'); });
+  var o='<option value="">— escolher o cliente —</option>';
+  if(sugeridos && sugeridos.length) o+='<optgroup label="Parecidos">'+sugeridos.map(function(id){ var c=RC.cli[id];
+    return '<option value="'+esc(id)+'"'+(id===sel?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:''))+'</option>'; }).join('')+'</optgroup><optgroup label="Todos">';
+  o+=ids.map(function(id){ var c=RC.cli[id]; return '<option value="'+esc(id)+'"'+(id===sel && !(sugeridos&&sugeridos.indexOf(id)>=0)?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:''))+'</option>'; }).join('');
+  return o+(sugeridos && sugeridos.length?'</optgroup>':'');
+}
+function rcParecidos(nome){
+  var n=rzNormNome(nome).split(' ').filter(function(p){ return p.length>2; }); if(!n.length) return [];
+  var pts=[];
+  Object.keys(RC.cli).forEach(function(id){ var c=RC.cli[id]; if(c.ativo===false) return; var t=' '+rzNormNome(rcNome(c)+' '+(c.nome||'')+' '+(c.erpNome||''))+' ';
+    var s=0; n.forEach(function(p){ if(t.indexOf(' '+p+' ')>=0) s++; }); if(s>0) pts.push([id, s/n.length]); });
+  return pts.sort(function(a,b){ return b[1]-a[1]; }).filter(function(x){ return x[1]>=.5; }).slice(0,6).map(function(x){ return x[0]; });
+}
+function rcRenderLanc(box){
+  var L=RC.lanc, vale=L.modo==='vale', h='';
+  h+='<div class="tools"><button class="btn btn-sm btn-ghost" onclick="rcFecharLanc()">← Voltar ao saldo</button>'
+    +'<b style="font-size:15px">'+(vale?'Lançar retorno dos vales':'Contagem nos clientes')+'</b>'
+    +'<span class="rh-sub">'+(vale?'Digite o que veio escrito em cada vale assinado.':'O saldo de cada cliente passa a ser o número contado.')+'</span></div>';
+  h+='<div class="tools">';
+  if(vale){
+    var cs=rcConvs();
+    h+='<select onchange="rcEscolherConv(this.value)" style="min-width:280px"><option value="">— carregamento salvo —</option>'
+      +cs.map(function(c){ var feitos=RC.recentes.filter(function(m){ return m.convId===c.firestoreId; }).length;
+        return '<option value="'+esc(c.firestoreId)+'"'+(c.firestoreId===L.convId?' selected':'')+'>'+esc((c.nome||'sem nome')+' · '+dataBR(c.em)+(feitos?' · '+feitos+' lançado'+(feitos>1?'s':''):''))+'</option>'; }).join('')+'</select>';
+  }
+  h+='<label class="rh-sub">Data <input type="date" value="'+esc(L.data)+'" onchange="rcData(this.value)"></label>'
+    +'<div style="position:relative;flex:1;min-width:240px"><input type="text" id="rc-add" placeholder="+ Adicionar cliente'+(vale?' fora do carregamento':'')+' (digite o nome)" oninput="rcAddBusca(this.value)" value="'+esc(L.busca)+'" style="width:100%">'
+    +'<div id="rc-add-l" class="rc-add-l"></div></div></div>';
+  if(vale && !rcConvs().length) h+='<div class="card" style="margin-bottom:12px">Nenhum carregamento salvo com o <b>Relatório de pedidos</b>. No Caixas Conversor, adicione o PDF do relatório de pedidos e salve a conversão (ou envie ao Produlog): ela aparece aqui. Também dá para adicionar os clientes um a um pelo campo acima.</div>';
+  if(!L.linhas.length){ box.innerHTML=h+'<div class="card empty">'+(vale?'Escolha o carregamento ou adicione clientes.':'Adicione os clientes contados pelo campo acima.')+'</div>'; return; }
+  h+='<div class="tw"><div class="tscroll"><table class="rc-lanc"><thead><tr>'+(vale?'<th>Seq.</th>':'')+'<th>Cliente</th><th class="r">Saldo antes</th>'
+    +(vale?'<th class="r">Deixou</th><th class="r">Recolheu</th>':'<th class="r">Contado</th>')+'<th class="r">Saldo depois</th><th class="r">Giro</th></tr></thead><tbody>';
+  L.linhas.forEach(function(r, i){
+    var c=RC.cli[r.id], ja=vale?rcJaLancado(L.convId, r.id):null, trava=!!(ja||r.ok||L.salvando);
+    var cli=c ? '<b>'+esc(rcNome(c))+'</b>'
+      : '<select class="rc-sel" onchange="rcLinCli('+i+',this.value)">'+rcOptsCli('', rcParecidos(r.nome))+'</select>';
+    var apR=vale?rcApCod(r.codCli):'';
+    if(!c && apR) cli='<div style="margin-bottom:4px"><b>'+esc(apR)+'</b></div>'+cli;
+    var sub=vale ? esc([rzNormNome(r.nome)!==rzNormNome(c?rcNome(c):apR)?r.nome:'', r.compl, r.pedidos.length?'ped. '+r.pedidos.join(', '):''].filter(Boolean).join(' · ')) : esc(c?(c.cidade||''):'');
+    if(c && vale && !ja && !r.ok) sub+=' <a href="#" class="rc-troca" onclick="event.preventDefault();rcLinCli('+i+',\'\')">trocar</a>';
+    var st=ja?'<span class="pill p-ok">já lançado em '+dataBR(ja.data)+' ('+ja.deixou+' / '+ja.recolheu+')</span>':(r.ok?'<span class="pill p-ok">salvo</span>':(r.erro?'<span class="pill p-bad">'+esc(r.erro)+'</span>':''));
+    h+='<tr'+(ja||r.ok?' class="rc-feito"':'')+'>'+(vale?'<td class="num">'+(r.seq<9999?r.seq:'—')+'</td>':'')
+      +'<td style="white-space:normal">'+cli+'<div class="rh-sub">'+sub+'</div>'+(st?'<div style="margin-top:3px">'+st+'</div>':'')+'</td>'
+      +'<td class="r num">'+(c?rcSaldo(c):'—')+'</td>';
+    if(vale) h+='<td class="r"><input class="rc-in" type="number" min="0" step="1" inputmode="numeric" value="'+esc(r.deixou)+'" oninput="rcLinVal('+i+',\'deixou\',this)"'+(trava?' disabled':'')+'></td>'
+      +'<td class="r"><input class="rc-in" type="number" min="0" step="1" inputmode="numeric" value="'+esc(r.recolheu)+'" oninput="rcLinVal('+i+',\'recolheu\',this)"'+(trava?' disabled':'')+'></td>';
+    else h+='<td class="r"><input class="rc-in" type="number" min="0" step="1" inputmode="numeric" value="'+esc(r.contado||'')+'" oninput="rcLinVal('+i+',\'contado\',this)"'+(trava?' disabled':'')+'></td>';
+    h+='<td class="r num" id="rc-dep-'+i+'">'+(ja?'—':rcDepoisTxt(r))+'</td><td class="r num">'+(c&&rcGiro(c)!=null?rcGiro(c):'—')+'</td></tr>';
+  });
+  h+='</tbody></table></div></div>';
+  h+='<div class="tools" style="margin-top:12px"><span class="rh-sub" id="rc-lres"></span>'
+    +'<button class="btn" style="margin-left:auto" onclick="rcSalvarLanc()"'+(L.salvando?' disabled':'')+'>'+(L.salvando?'Salvando…':'Salvar lançamentos')+'</button></div>';
+  h+='<div class="fhint">Tab passa de um campo para o outro. Cada cliente é salvo separado: se um der erro, os outros ficam salvos e o que falhou continua na tela.</div>';
+  box.innerHTML=h; rcPintarResumo(); rcAddBusca(L.busca, true);
+}
+window.rcAddBusca=function(v, soPintar){
+  var L=RC.lanc; if(!L) return; L.busca=v;
+  var el=document.getElementById('rc-add-l'); if(!el) return;
+  var b=rzNormNome(v); if(b.length<2){ el.innerHTML=''; el.style.display='none'; return; }
+  var l=Object.keys(RC.cli).filter(function(id){ var c=RC.cli[id]; return c.ativo!==false && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade].join(' ')).indexOf(b)>=0; })
+    .sort(function(a,b2){ return rcNome(RC.cli[a]).localeCompare(rcNome(RC.cli[b2]),'pt-BR'); }).slice(0,12);
+  el.style.display='block';
+  el.innerHTML=l.length ? l.map(function(id){ var c=RC.cli[id]; return '<button onclick="rcAddCli(\''+esc(id)+'\')"><b>'+esc(rcNome(c))+'</b><span>'+esc([c.cidade,'saldo '+rcSaldo(c)].filter(Boolean).join(' · '))+'</span></button>'; }).join('')
+    : '<div class="rh-sub" style="padding:8px 10px">Nenhum cliente com esse nome.</div>';
+};
+window.rcAddCli=function(id){
+  var L=RC.lanc, c=RC.cli[id]; if(!L || !c) return;
+  if(L.linhas.some(function(r){ return r.id===id && !r.ok; })){ alert('Esse cliente já está na lista.'); return; }
+  L.linhas.push({ k:'m'+id, codCli:'', nome:rcNome(c), compl:'', cidade:c.cidade||'', seq:9999, pedidos:[], carregamento:'', id:id, como:'mao', deixou:'', recolheu:'', contado:'' });
+  L.busca=''; render();
+  setTimeout(function(){ var ins=document.querySelectorAll('.rc-in:not([disabled])'); var u=ins[ins.length-(L.modo==='vale'?2:1)]; if(u) u.focus(); }, 30);
+};
+window.rcSalvarLanc=function(){
+  var L=RC.lanc; if(!L || L.salvando) return;
+  var vale=L.modo==='vale';
+  var fila=L.linhas.filter(function(r){ if(r.ok || (vale && rcJaLancado(L.convId, r.id))) return false;
+    return vale ? (!rcVazio(r.deixou)||!rcVazio(r.recolheu)) : !rcVazio(r.contado); });
+  if(!fila.length){ alert('Nenhum número digitado para salvar.'); return; }
+  var sem=fila.filter(function(r){ return !RC.cli[r.id]; });
+  if(sem.length){ alert(sem.length+' linha'+(sem.length>1?'s':'')+' com número e sem o cliente escolhido. Escolha o cliente na lista (fica guardado para as próximas vezes).'); return; }
+  var dup={}, rep=null; fila.forEach(function(r){ if(dup[r.id]) rep=rcNome(RC.cli[r.id]); dup[r.id]=1; });
+  if(rep){ alert('O cliente '+rep+' aparece em duas linhas. Junte os números numa linha só (e apague a outra deixando em branco).'); return; }
+  L.salvando=true; render();
+  var ok=0, erros=0;
+  fila.reduce(function(p, r){
+    return p.then(function(){
+      var c=RC.cli[r.id], extra={};
+      if(vale && r.codCli && (c.codErp||[]).indexOf(r.codCli)<0) extra.codErp=(c.codErp||[]).concat([r.codCli]).slice(-10);
+      var mov=vale ? { tipo:'entrega', data:L.data, deixou:rcInt(r.deixou), recolheu:rcInt(r.recolheu), convId:L.convId||'',
+                       carregamento:r.carregamento||'', pedidos:(r.pedidos||[]).slice(0,30), obs:'' }
+                   : { tipo:'contagem', data:L.data, saldoDepois:rcInt(r.contado), obs:'' };
+      return rcGravar(c, mov, extra).then(function(m){ r.ok=true; r.erro=''; ok++; if(vale) RC.recentes.unshift(Object.assign({ id:'local' }, m)); })
+        .catch(function(e){ console.error('caixas/lançar '+rcNome(c)+':', e); r.erro='não salvou: '+rcErro(e); erros++; });
+    });
+  }, Promise.resolve()).then(function(){
+    L.salvando=false; RC._idx=null; render();
+    if(erros) alert(ok+' salvo'+(ok===1?'':'s')+' e '+erros+' com erro (marcados em vermelho na lista).');
+  });
+};
+
+/* ---------- pendências para o ⚠ ---------- */
+function rcPendencias(){
+  var out=[];
+  if(!RC.lido) return out;
+  var cob=0, acima=0, cx=0, semG=0;
+  rcLista().forEach(function(c){ var s=rcSit(c); if(s.k==='cobrar'){ cob++; cx+=rcExcesso(c); } else if(s.k==='acima') acima++; else if(s.k==='semgiro') semG++; });
+  if(cob) out.push({ sev:'bad', titulo:cob+' cliente'+(cob>1?'s':'')+' para cobrar caixas', sub:cx+' caixa'+(cx>1?'s':'')+' acima do giro há '+num(RC.cfg.prazo||15)+'+ dias.', pagina:'retcx', rc:'cobrar' });
+  if(acima) out.push({ sev:'warn', titulo:acima+' cliente'+(acima>1?'s':'')+' acima do giro de caixas', sub:'Ainda dentro do prazo para devolver.', pagina:'retcx', rc:'acima' });
+  /* vales sem retorno lançado: carregamentos salvos de 1 a 10 dias atrás */
+  if(RC.recLido){
+    var lim=new Date(Date.now()-10*86400000).toISOString().slice(0,10), h=hoje(), nCli=0, nCar=0, primeiro=null;
+    rcConvs().forEach(function(cv){
+      var dia=String((cv.produlog&&cv.produlog.data)||cv.em||'').slice(0,10);
+      if(!dia || dia<lim || dia>=h) return;
+      var falta=rcLinhasConv(cv).filter(function(r){ return !r.id || !rcJaLancado(cv.firestoreId, r.id); }).length;
+      if(falta){ nCli+=falta; nCar++; if(!primeiro) primeiro=cv.firestoreId; }
+    });
+    if(nCli) out.push({ sev:'warn', titulo:nCli+' vale'+(nCli>1?'s':'')+' sem retorno de caixas lançado', sub:nCar+' carregamento'+(nCar>1?'s':'')+' dos últimos 10 dias.', pagina:'retcx', rcConv:primeiro });
+  }
+  if(semG && rcPodeGer()) out.push({ sev:'info', titulo:semG+' cliente'+(semG>1?'s':'')+' com caixa e sem giro definido', sub:'Sem giro, não dá para saber se está acima.', pagina:'retcx', rc:'semgiro' });
+  return out;
+}
+/* saldo de caixas do cliente do pedido, para o vale */
+function rcNoVale(p){
+  var apCod=rcApCod(p.codCli);
+  if(!RC.lido) return apCod ? { nome:apCod, saldo:null, giro:null } : null;
+  var a=rcAchar(String(p.codCli||''), p.cliente||'', p.endereco||'');
+  if(!a.id) return apCod ? { nome:apCod, saldo:null, giro:null } : null;
+  var c=RC.cli[a.id]; return { nome:apCod||rcNome(c), saldo:rcSaldo(c), giro:rcGiro(c) };
+}
+
 var ERR_LEIT={};
 function pintarErrLeit(){
   var el=document.getElementById('errLeit');
@@ -13064,6 +13698,8 @@ function iniciarSessao(user){
     podeConfig=(ehAdmin || podeCadastrar || podeCaixas);
     podeLancar=(podeCadastrar || d.frotaLanc===true);
     podeCobli=(ehAdmin || d.frotaCobli===true);      /* Cobli Conversor: lê endereço completo dos clientes */
+    /* Retorno de caixas: copia os clientes do Comercial quem lê a carteira inteira de lá */
+    RC.podeSync=(ehAdmin || (d.comercial===true && (d.comercialAdmin===true || d.comercialGestor===true)));
     liberar(d);
   }, function(err){ console.error('usuarios:',err); negar('Não foi possível carregar suas permissões: '+(err.code||err.message)); });
 }
@@ -13149,6 +13785,8 @@ function liberar(d){
     }
     render();
   });
+  /* Retorno de caixas: gestão e expedição já carregam ao entrar, para o ⚠ e o saldo no vale */
+  if(podeGestaoFrota() || podeCaixas || podeLancar) rcOuvir();
   /* Frota agora: última posição conhecida de cada veículo (mesmo de outro dia) e os nomes de motorista travados à mão */
   ouvir('frotaPosicoes', doc(dbC,'frotaRotasHoje','_posicoes'), function(s){
     faPos=s.exists()?s.data():null;
