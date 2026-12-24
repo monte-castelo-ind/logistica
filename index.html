@@ -2069,7 +2069,7 @@ const TITLES={
   chk:['Checklist','Inspeção semanal por tipo de veículo'],
   docs:['Documentos','IPVA, licenciamento, seguro, CNH'],
   caixas:['Caixas Conversor','O PDF do carregamento vira número de caixas'],
-  retcx:['Retorno de caixas','Caixas plásticas em cada cliente: giro, saldo e cobrança'],
+  retcx:['Retorno de caixas','Caixas plásticas em cada loja: giro, saldo e cobrança'],
   estoque:['Pneus e óleos','Estoque da oficina — o que tem em casa'],
   bomba:['Bomba de diesel','Tanque interno: entradas, abastecimentos e saldo'],
   custos:['Custos e consumo','R$/km, R$/litro e km/L por veículo'],
@@ -13118,18 +13118,15 @@ function rcAcimaDesde(c, saldoNovo, giroNovo, data){
   if(c.acimaDesde && gAnt!=null && antes>gAnt) return c.acimaDesde;
   return data||hoje();
 }
-/* Apelido (24/12/2026, pedido do João): o mercado aparece pelo nome que a equipe usa.
-   1º) loja do Pezzi: o nome que a diretoria deu na aba Pezzi do Comercial (vem pelo código
-       do cliente no ERP, copiado em frotaConfig/caixasRet.apelidosCod);
-   2º) o nome da carteira do Comercial (o vendedor dá esse nome; quando é igual à razão
-       social do ERP, não há apelido);
-   3º) a razão social. A razão social aparece menor embaixo quando há apelido. */
+/* Apelido (24/12/2026, pedido do João): a loja aparece pelo nome que a equipe usa
+   (campo apelido, montado na cópia: ver rcSync). Sem apelido, numa rede com várias
+   lojas, vai a razão social + o bairro. A razão social aparece menor quando há apelido. */
 function rcCodN(v){ var d=String(v==null?'':v).replace(/\D/g,'').replace(/^0+/,''); return d; }
-function rcApCod(cod){ var k=rcCodN(cod), m=(RC.cfg&&RC.cfg.apelidosCod)||{}; return k?(m[k]||''):''; }
 function rcNome(c){
   if(!c) return '';
-  var ap=''; (c.codErp||[]).some(function(k){ ap=rcApCod(k); return !!ap; });
-  return ap || c.nome || c.erpNome || '';
+  if(c.apelido) return c.apelido;
+  var n=c.nome||c.erpNome||'';
+  return (c.rede>1 && c.bairro) ? n+' · '+c.bairro : n;
 }
 function rcRazao(c){
   if(!c) return '';
@@ -13146,7 +13143,7 @@ function rcOuvir(){
   });
   ouvir('caixasRetCfg', doc(dbC,'frotaConfig','caixasRet'), function(s){
     var d=s.exists()?s.data():{};
-    RC.cfg={ prazo:num(d.prazo)||15, valor:num(d.valor)||0, syncEm:d.syncEm||'', syncPor:d.syncPor||'', apelidosCod:d.apelidosCod||{} };
+    RC.cfg={ prazo:num(d.prazo)||15, valor:num(d.valor)||0, syncEm:d.syncEm||'', syncPor:d.syncPor||'', codLoja:d.codLoja||{} };
     RC._idx=null;
     RC.cfgLido=true; render(); rcSyncAuto();
   });
@@ -13158,91 +13155,110 @@ function rcOuvir(){
 }
 window.rcOuvir=rcOuvir;
 
-/* ---------- cópia dos clientes do Comercial ----------
-   Só quem lê a carteira inteira do Comercial (diretoria ou gerente comercial) copia.
-   Roda sozinha ao abrir a tela, se a última cópia tem mais de 12 horas. Nunca mexe no
-   giro nem no saldo: só nome, cidade, rota e vendedor. */
-var RC_BASE=['nome','erpNome','erpId','cidade','rota','vend','donoUid','situacao','ativo'];
+/* ---------- lista de clientes: UMA LINHA POR LOJA (24/12/2026) ----------
+   A base vem do ERP (logClientesMapa, uma entrada por loja: redes como o Pezzi têm uma
+   entrada para cada loja). Do Comercial vêm o vendedor e o apelido. O id de cada linha é
+   o id da loja na base (o mesmo erpId que o Comercial usa).
+   Apelido da loja, nesta ordem: nome que o admin deu na ficha do cliente (Logística ›
+   Clientes do ERP) · nome que a diretoria deu à loja na aba Pezzi · nome da carteira do
+   Comercial (quando a rede tem uma loja só) · senão a razão social, e numa rede com
+   várias lojas a razão social + o bairro.
+   Só quem lê a carteira do Comercial copia (diretoria ou gerente comercial). Roda sozinha
+   ao abrir a tela, se a última cópia tem mais de 12 horas. Nunca mexe no giro nem no saldo. */
+var RC_BASE=['nome','erpNome','apelido','erpId','clienteId','cidade','bairro','rua','rota','rede','vend','donoUid','situacao','ativo','fonte'];
 function rcSyncAuto(){
   if(!RC.podeSync || !RC.lido || RC.syncando || RC._autoFeito) return;
   if(!RC.cfgLido) return;
   var t=Date.parse(RC.cfg.syncEm||'');
   RC._autoFeito=true;
-  if(t && Date.now()-t < 12*3600*1000) return;
+  /* formato antigo (uma linha por cliente da carteira): refaz já */
+  var antigos=Object.keys(RC.cli).some(function(id){ return RC.cli[id].fonte!=='erp'; });
+  if(!antigos && t && Date.now()-t < 12*3600*1000) return;
   rcSync(false);
 }
+function rcLer(nome, p){ return p.then(function(r){ return r; }).catch(function(e){ console.warn('caixas/sync '+nome+':', e); return null; }); }
+function rcPartesRua(e){ var s=String(e||''), i=s.indexOf(' · '); return i>=0 ? [s.slice(0,i), s.slice(i+3)] : [s, '']; }
 window.rcSync=function(manual){
-  if(!RC.podeSync){ alert('Só a diretoria ou o gerente comercial atualizam a lista de clientes (precisa ler a carteira inteira do Comercial).'); return; }
+  if(!RC.podeSync){ alert('Só a diretoria ou o gerente comercial atualizam a lista de clientes.'); return; }
   if(RC.syncando) return;
-  RC.syncando=true; RC.syncMsg='Copiando os clientes do Comercial…'; render();
-  getDocs(query(collection(dbC,'comClientes'), limit(6000))).then(function(r){
-    var ops=[], vistos={};
-    r.docs.forEach(function(x){
-      var c=x.data()||{};
-      if(c.situacao==='prospect' && !c.erpId) return;            /* prospect sem ERP ainda não recebe entrega */
-      vistos[x.id]=1;
-      var b={ nome:String(c.nome||'').trim(), erpNome:String(c.erpNome||'').trim(), erpId:String(c.erpId||''),
-              cidade:String(c.cidade||'').trim(), rota:String(c.rota||'').trim(), vend:String(c.donoNome||'').trim(),
-              donoUid:String(c.donoUid||''), situacao:String(c.situacao||''), ativo:c.situacao!=='inativo' };
-      var a=RC.cli[x.id], muda=!a;
-      if(a) RC_BASE.forEach(function(k){ if(String(a[k]==null?'':a[k])!==String(b[k])) muda=true; });
-      if(muda) ops.push([x.id, b]);
+  RC.syncando=true; RC.syncMsg='Montando a lista de lojas (base do ERP + carteira do Comercial)…'; render();
+  Promise.all([
+    getDocs(collection(dbC,'logClientesMapa')),
+    getDocs(query(collection(dbC,'comClientes'), limit(6000))),
+    rcLer('fichas', getDocs(collection(dbC,'logClientesFicha'))),
+    rcLer('pezzi', getDoc(doc(dbC,'comPezzi','cfg'))),
+    rcLer('lojas', getDoc(doc(dbC,'comercialLojaProd','_idx'))),
+    rcLer('códigos', getDocs(collection(dbC,'logClientesCodErp')))
+  ]).then(function(r){
+    var base={}; r[0].docs.forEach(function(d){ var cl=(d.data()||{}).clientes||{}; Object.keys(cl).forEach(function(k){ base[k]=cl[k]; }); });
+    if(!Object.keys(base).length) throw { code:'base-vazia', message:'a base de clientes do ERP veio vazia' };
+    var porErp={}, porNome={};
+    r[1].docs.forEach(function(x){ var c=Object.assign({ id:x.id }, x.data()||{});
+      if(c.erpId) porErp[c.erpId]=c;
+      [c.erpNome, c.nome].forEach(function(n){ n=rzNormNome(n); if(n && !porNome[n]) porNome[n]=c; }); });
+    var fichas={}; if(r[2]) r[2].docs.forEach(function(d){ fichas[d.id]=d.data()||{}; });
+    /* quantas lojas cada razão social tem (rede) */
+    var nLojas={}; Object.keys(base).forEach(function(k){ var b=base[k]; var n=rzNormNome(b.nErp||b.n); nLojas[n]=(nLojas[n]||0)+1; });
+    /* apelidos do Pezzi: loja da aba Pezzi → loja da base, por nome + cidade + bairro (e rua, se empatar) */
+    var apPezzi={};
+    if(r[3] && r[3].exists() && r[4] && r[4].exists()){
+      var aps=(r[3].data()||{}).lojas||{}, lj=(r[4].data()||{}).lojas||{};
+      Object.keys(aps).forEach(function(k){
+        var ap=String((aps[k]||{}).apelido||'').trim(), x=lj[k]||{}; if(!ap || !x.n) return;
+        var nn=rzNormNome(x.n), ci=rzNormNome(x.ci), ba=rzNormNome(x.b);
+        var c=Object.keys(base).filter(function(id){ var b=base[id]; return rzNormNome(b.nErp||b.n)===nn && (!ci || rzNormNome(b.c)===ci); });
+        if(c.length>1 && ba) c=c.filter(function(id){ return rzNormNome(rcPartesRua(base[id].e)[1])===ba; });
+        if(c.length>1 && x.en){ var en=rzNormNome(x.en); c=c.filter(function(id){ var ru=rzNormNome(rcPartesRua(base[id].e)[0]); return ru && en.indexOf(ru)>=0; }); }
+        if(c.length===1) apPezzi[c[0]]=/pezzi/i.test(ap)?ap:'Pezzi '+ap;
+      });
+    }
+    var codLoja={}; if(r[5]) r[5].docs.forEach(function(d){ var v=d.data()||{}; var k=rcCodN(d.id); if(k && v.id && base[v.id]) codLoja[k]=v.id; });
+
+    var ops=[];
+    Object.keys(base).forEach(function(id){
+      var b=base[id], razao=String(b.nErp||b.n||'').trim(), nn=rzNormNome(razao), rede=nLojas[nn]||1;
+      var c=porErp[id] || porNome[nn] || null, ru=rcPartesRua(b.e);
+      var ap=String((fichas[id]||{}).nomeExibicao||'').trim() || apPezzi[id] || '';
+      if(!ap && c && rede===1 && c.nome && rzNormNome(c.nome)!==nn) ap=String(c.nome).trim();
+      var o={ nome:razao, erpNome:razao, apelido:ap, erpId:id, clienteId:c?c.id:'', cidade:String(b.c||''), bairro:String(ru[1]||''),
+              rua:String(ru[0]||''), rota:String(b.r||''), rede:rede, vend:c?String(c.donoNome||''):'', donoUid:c?String(c.donoUid||''):'',
+              situacao:b.x?'saiu do ERP':(c?String(c.situacao||''):''), ativo:!b.x && !(c && c.situacao==='inativo'), fonte:'erp' };
+      var a=RC.cli[id], muda=!a;
+      if(a) RC_BASE.forEach(function(k){ if(String(a[k]==null?'':a[k])!==String(o[k])) muda=true; });
+      if(muda) ops.push(['set', id, o]);
     });
-    /* saiu do Comercial: fica na lista (pode ter caixa lá), marcado como inativo */
-    Object.keys(RC.cli).forEach(function(id){ var a=RC.cli[id]; if(!vistos[id] && a.ativo!==false){
-      var b={}; RC_BASE.forEach(function(k){ b[k]=a[k]==null?'':a[k]; }); b.ativo=false; b.situacao='fora do Comercial'; ops.push([id, b]); } });
-    var partes=[], i;
+    /* linhas do formato antigo (uma por cliente da carteira): sem lançamento, saem; com lançamento, ficam inativas */
+    var antigosComDado=0;
+    Object.keys(RC.cli).forEach(function(id){ var a=RC.cli[id]; if(a.fonte==='erp' || base[id]) return;
+      if(!a.ultMov && rcGiro(a)==null && !rcSaldo(a)) ops.push(['del', id]);
+      else { antigosComDado++; if(a.ativo!==false) ops.push(['set', id, { ativo:false, situacao:'formato antigo: refazer a contagem na loja' }]); } });
+    var partes=[], i, feitos=0;
     for(i=0;i<ops.length;i+=400) partes.push(ops.slice(i,i+400));
-    var feitos=0;
     return partes.reduce(function(p, parte){
       return p.then(function(){
-        var b=writeBatch(dbC);
-        parte.forEach(function(o){ b.set(doc(dbC,'caixasClientes',o[0]), o[1], { merge:true }); });
-        return b.commit().then(function(){ feitos+=parte.length; RC.syncMsg='Copiando os clientes do Comercial… '+feitos+' de '+ops.length; render(); });
+        var bt=writeBatch(dbC);
+        parte.forEach(function(o){ if(o[0]==='del') bt.delete(doc(dbC,'caixasClientes',o[1])); else bt.set(doc(dbC,'caixasClientes',o[1]), o[2], { merge:true }); });
+        return bt.commit().then(function(){ feitos+=parte.length; RC.syncMsg='Atualizando a lista de lojas… '+feitos+' de '+ops.length; render(); });
       });
     }, Promise.resolve()).then(function(){
       return setDoc(doc(dbC,'frotaConfig','caixasRet'), { syncEm:agora(), syncPor:sessaoEmail }, { merge:true })
-        .catch(function(e){ console.warn('caixasRet/syncEm:', e); });
+        .then(function(){ if(JSON.stringify(codLoja)!==JSON.stringify(RC.cfg.codLoja||{})) return updateDoc(doc(dbC,'frotaConfig','caixasRet'), { codLoja:codLoja }); })
+        .catch(function(e){ console.warn('caixasRet:', e); });
     }).then(function(){
-      return rcSyncPezzi();
-    }).then(function(){
-      RC.syncando=false;
-      RC.syncMsg=ops.length ? ops.length+' cliente'+(ops.length>1?'s':'')+' atualizado'+(ops.length>1?'s':'')+' a partir do Comercial.' : 'Lista de clientes já estava igual à do Comercial.';
-      render();
-      if(manual) alert(RC.syncMsg);
+      RC.syncando=false; RC._idx=null;
+      RC.syncMsg=(ops.length ? 'Lista de lojas atualizada ('+ops.length+' mudança'+(ops.length>1?'s':'')+').' : 'Lista de lojas já estava em dia.')
+        +(antigosComDado?' '+antigosComDado+' cliente'+(antigosComDado>1?'s':'')+' do formato antigo (por rede) tinha'+(antigosComDado>1?'m':'')+' giro ou saldo: ficou inativo, refaça a contagem nas lojas.':'');
+      render(); if(manual) alert(RC.syncMsg);
     });
   }).catch(function(e){
     console.error('caixas/sync:', e);
     RC.syncando=false;
     RC.syncMsg=(e&&e.code==='permission-denied')
-      ? 'Não consegui copiar os clientes do Comercial: sem permissão (as regras novas do Firestore já foram publicadas?).'
-      : 'Não consegui copiar os clientes do Comercial: '+((e&&(e.code||e.message))||'erro');
-    render();
-    if(manual) alert(RC.syncMsg);
+      ? 'Não consegui montar a lista de lojas: sem permissão (as regras novas do Firestore já foram publicadas?).'
+      : 'Não consegui montar a lista de lojas: '+((e&&(e.message||e.code))||'erro');
+    render(); if(manual) alert(RC.syncMsg);
   });
 };
-
-/* nomes das lojas do Pezzi: o Comercial guarda o apelido por loja (comPezzi/cfg.lojas)
-   e o código de cada loja no ERP (comercialLojaProd/_idx). Aqui vira um mapa
-   código → "Pezzi <apelido>", que a expedição consegue ler. Se quem copia não lê a
-   aba Pezzi, mantém o mapa que já estava. */
-function rcSyncPezzi(){
-  return Promise.all([ getDoc(doc(dbC,'comPezzi','cfg')), getDoc(doc(dbC,'comercialLojaProd','_idx')) ]).then(function(r){
-    var cfg=r[0].exists()?(r[0].data()||{}):{}, idx=r[1].exists()?(r[1].data()||{}):{};
-    var aps=cfg.lojas||{}, lojas=idx.lojas||{}, porCod={}, m={};
-    Object.keys(aps).forEach(function(k){
-      var ap=String((aps[k]||{}).apelido||'').trim(), x=lojas[k]||{}; if(!ap || !x.c) return;
-      var nome=/pezzi/i.test(ap)?ap:'Pezzi '+ap, c=rcCodN(x.c), l=rcCodN(x.l);
-      (porCod[c]=porCod[c]||[]).push(nome);
-      if(l){ m[c+l]=nome; m[c+'0'+l]=nome; }
-    });
-    /* código sem a loja só vale quando uma loja só usa aquele código */
-    Object.keys(porCod).forEach(function(c){ if(porCod[c].length===1) m[c]=porCod[c][0]; });
-    if(!Object.keys(m).length) return;
-    if(JSON.stringify(m)===JSON.stringify(RC.cfg.apelidosCod||{})) return;
-    return updateDoc(doc(dbC,'frotaConfig','caixasRet'), { apelidosCod:m });
-  }).catch(function(e){ console.warn('caixas/apelidos do Pezzi:', e); });
-}
 
 /* ---------- tela: saldo por cliente ---------- */
 var RC_FILTROS=[['saldo','Com caixas'],['acima','Acima do giro'],['cobrar','Para cobrar'],['semgiro','Sem giro definido'],['todos','Todos']];
@@ -13254,7 +13270,7 @@ function rcFiltrar(l){
     if(f==='acima' && !(s.k==='acima'||s.k==='cobrar')) return false;
     if(f==='cobrar' && s.k!=='cobrar') return false;
     if(f==='semgiro' && !(s.k==='semgiro')) return false;
-    if(b && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade,c.rota,c.vend].join(' ')).indexOf(b)<0) return false;
+    if(b && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade,c.bairro,c.rua,c.rota,c.vend].join(' ')).indexOf(b)<0) return false;
     return true;
   });
 }
@@ -13279,9 +13295,9 @@ function renderRetCaixas(){
     if(st.k==='cobrar'){ nCob++; cxCob+=e; } if(st.k==='semgiro') semGiro++; });
   h+='<div class="tools">'
     +(rcPodeLanc()?'<button class="btn btn-sm" onclick="rcAbrirLanc(\'vale\')">+ Lançar retorno</button>'
-      +'<button class="btn btn-sm btn-ghost" onclick="rcAbrirLanc(\'contagem\')">Contagem nos clientes</button>':'')
+      +'<button class="btn btn-sm btn-ghost" onclick="rcAbrirLanc(\'contagem\')">Contagem nas lojas</button>':'')
     +(rcPodeGer()?'<button class="btn btn-sm btn-ghost" onclick="rcConfig()">Prazo e valor da caixa</button>':'')
-    +(RC.podeSync?'<button class="btn btn-sm btn-ghost" onclick="rcSync(true)"'+(RC.syncando?' disabled':'')+'>↻ Clientes do Comercial</button>':'')
+    +(RC.podeSync?'<button class="btn btn-sm btn-ghost" onclick="rcSync(true)" title="Base do ERP (uma linha por loja) + vendedor e apelido do Comercial"'+(RC.syncando?' disabled':'')+'>↻ Lojas</button>':'')
     +'<button class="btn btn-sm btn-ghost" onclick="rcExcel()" style="margin-left:auto">⤓ Excel</button></div>';
   h+='<div class="grid kpis" style="margin-bottom:14px">'
     +'<div class="card"><div class="klabel">Caixas em clientes</div><div class="kval">'+fmtN(em,0)+'</div><div class="khint">soma dos saldos</div></div>'
@@ -13291,10 +13307,10 @@ function renderRetCaixas(){
     +'</div>';
   h+='<div class="tools"><div class="fa-chips">'+RC_FILTROS.map(function(f){
       return '<button class="fa-chip'+(RC.filtro===f[0]?' on':'')+'" onclick="rcFiltro(\''+f[0]+'\')">'+f[1]+'</button>'; }).join('')+'</div>'
-    +'<input type="text" id="rc-busca" placeholder="Buscar cliente, cidade, rota ou vendedor" value="'+esc(RC.busca)+'" oninput="rcBuscar(this.value)" style="min-width:240px;flex:1"></div>';
+    +'<input type="text" id="rc-busca" placeholder="Buscar loja, bairro, rua, cidade, rota ou vendedor" value="'+esc(RC.busca)+'" oninput="rcBuscar(this.value)" style="min-width:240px;flex:1"></div>';
   if(!RC.lido && !ERR_LEIT.caixasClientes){ box.innerHTML=h+'<div class="card empty">Carregando…</div>'; return; }
   if(!todos.length){
-    box.innerHTML=h+'<div class="card empty">Nenhum cliente na lista ainda.'+(RC.podeSync?' Clique em <b>↻ Clientes do Comercial</b> para copiar a carteira.':' A diretoria copia a lista de clientes do Comercial ao abrir esta tela.')+'</div>';
+    box.innerHTML=h+'<div class="card empty">Nenhum cliente na lista ainda.'+(RC.podeSync?' Clique em <b>↻ Lojas</b> para montar a lista (base do ERP + carteira do Comercial).':' A diretoria monta a lista ao abrir esta tela.')+'</div>';
     return;
   }
   var l=rcFiltrar(todos); ordenarPor(l,'rc',RC_COLS);
@@ -13305,7 +13321,7 @@ function renderRetCaixas(){
     var s=rcSit(c), e=rcExcesso(c), g=rcGiro(c);
     h+='<tr class="clickrow" onclick="rcVerCliente(\''+esc(c.id)+'\')">'
       +'<td data-l="Cliente"><b>'+esc(rcNome(c)||'—')+'</b>'+(c.ativo===false?' <span class="pill" style="color:var(--muted)">inativo</span>':'')
-        +'<div class="rh-sub">'+esc([rcRazao(c),c.cidade,c.rota?'rota '+c.rota:''].filter(Boolean).join(' · ')||'—')+'</div></td>'
+        +'<div class="rh-sub">'+esc([rcRazao(c),c.rua,c.cidade,c.rota?'rota '+c.rota:''].filter(Boolean).join(' · ')||'—')+'</div></td>'
       +'<td data-l="Vendedor">'+esc(c.vend||'—')+'</td>'
       +'<td data-l="Giro" class="r num" onclick="event.stopPropagation()">'+(ger
           ? '<input type="number" min="0" step="1" class="rc-giro" value="'+(g==null?'':g)+'" placeholder="?" title="Definir o giro" onchange="rcSetGiro(\''+esc(c.id)+'\',this)">'
@@ -13455,17 +13471,22 @@ function rcIdx(){
   if(RC._idx && RC._idxN===Object.keys(RC.cli).length) return RC._idx;
   var porCod={}, porNome={};
   Object.keys(RC.cli).forEach(function(id){ var c=RC.cli[id];
-    (c.codErp||[]).forEach(function(k){ porCod[String(k)]=id; });
+    (c.codErp||[]).forEach(function(k){ porCod[rcCodN(k)]=id; });
     [c.nome, c.erpNome, rcNome(c)].forEach(function(n){ n=rzNormNome(n); if(n) (porNome[n]=porNome[n]||[]).indexOf(id)<0 && porNome[n].push(id); }); });
   RC._idx={ cod:porCod, nome:porNome }; RC._idxN=Object.keys(RC.cli).length; return RC._idx;
 }
-function rcAchar(codCli, nome, cidade){
-  var I=rcIdx();
-  if(codCli && I.cod[codCli] && RC.cli[I.cod[codCli]]) return { id:I.cod[codCli], como:'cod' };
+/* acha a LOJA do pedido: 1º código do ERP já ligado (aqui ou no Cobli Conversor),
+   2º nome; se a rede tem várias lojas, desempata pela cidade e pela rua do endereço */
+function rcAchar(codCli, nome, endereco){
+  var I=rcIdx(), k=rcCodN(codCli);
+  if(k && I.cod[k] && RC.cli[I.cod[k]]) return { id:I.cod[k], como:'cod' };
+  var cl=(RC.cfg.codLoja||{})[k]; if(k && cl && RC.cli[cl]) return { id:cl, como:'cod' };
   var l=(I.nome[rzNormNome(nome)]||[]).filter(function(id){ return RC.cli[id].ativo!==false; });
-  if(l.length>1 && cidade){ var cc=rzNormNome(cidade); var l2=l.filter(function(id){ return cc.indexOf(rzNormNome(RC.cli[id].cidade))>=0; }); if(l2.length===1) l=l2; }
+  var en=rzNormNome(endereco);
+  if(l.length>1 && en){ var l2=l.filter(function(id){ var c=rzNormNome(RC.cli[id].cidade); return c && en.indexOf(c)>=0; }); if(l2.length) l=l2; }
+  if(l.length>1 && en){ var l3=l.filter(function(id){ var r=rzNormNome(RC.cli[id].rua); return r && en.indexOf(r)>=0; }); if(l3.length) l=l3; }
   if(l.length===1) return { id:l[0], como:'nome' };
-  return { id:'', como:'' };
+  return { id:'', como:'', cands:l };
 }
 function rcConvs(){
   return (cxSalvas||[]).filter(function(c){ return (c.docs||[]).some(function(d){ return d.tipo==='relpedidos' && (d.pedidos||[]).length; }); });
@@ -13478,7 +13499,7 @@ function rcLinhasConv(conv){
       pedidos:[], carregamento:String(d.numero||''), rota:d.rota||'' }; ordem.push(k); }
     var o=por[k]; if(p.numero) o.pedidos.push(String(p.numero)); var sq=parseInt(p.seq,10); if(sq && sq<o.seq) o.seq=sq;
   }); });
-  return ordem.map(function(k){ var o=por[k], a=rcAchar(o.codCli, o.nome, o.cidade); o.id=a.id; o.como=a.como; o.deixou=''; o.recolheu=''; return o; })
+  return ordem.map(function(k){ var o=por[k], a=rcAchar(o.codCli, o.nome, [o.cidade, o.compl].filter(Boolean).join(' ')); o.id=a.id; o.como=a.como; o.cands=a.cands||null; o.deixou=''; o.recolheu=''; return o; })
     .sort(function(a,b){ return a.seq-b.seq; });
 }
 window.rcAbrirLanc=function(modo, convId){
@@ -13533,10 +13554,10 @@ function rcPintarResumo(){
 function rcOptsCli(sel, sugeridos){
   var ids=Object.keys(RC.cli).filter(function(id){ return RC.cli[id].ativo!==false || id===sel; })
     .sort(function(a,b){ return rcNome(RC.cli[a]).localeCompare(rcNome(RC.cli[b]),'pt-BR'); });
-  var o='<option value="">— escolher o cliente —</option>';
+  var o='<option value="">— escolher a loja —</option>';
   if(sugeridos && sugeridos.length) o+='<optgroup label="Parecidos">'+sugeridos.map(function(id){ var c=RC.cli[id];
-    return '<option value="'+esc(id)+'"'+(id===sel?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:''))+'</option>'; }).join('')+'</optgroup><optgroup label="Todos">';
-  o+=ids.map(function(id){ var c=RC.cli[id]; return '<option value="'+esc(id)+'"'+(id===sel && !(sugeridos&&sugeridos.indexOf(id)>=0)?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:''))+'</option>'; }).join('');
+    return '<option value="'+esc(id)+'"'+(id===sel?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:'')+(c.rua?' · '+c.rua:''))+'</option>'; }).join('')+'</optgroup><optgroup label="Todos">';
+  o+=ids.map(function(id){ var c=RC.cli[id]; return '<option value="'+esc(id)+'"'+(id===sel && !(sugeridos&&sugeridos.indexOf(id)>=0)?' selected':'')+'>'+esc(rcNome(c)+(c.cidade?' · '+c.cidade:'')+(c.rua?' · '+c.rua:''))+'</option>'; }).join('');
   return o+(sugeridos && sugeridos.length?'</optgroup>':'');
 }
 function rcParecidos(nome){
@@ -13549,8 +13570,8 @@ function rcParecidos(nome){
 function rcRenderLanc(box){
   var L=RC.lanc, vale=L.modo==='vale', h='';
   h+='<div class="tools"><button class="btn btn-sm btn-ghost" onclick="rcFecharLanc()">← Voltar ao saldo</button>'
-    +'<b style="font-size:15px">'+(vale?'Lançar retorno dos vales':'Contagem nos clientes')+'</b>'
-    +'<span class="rh-sub">'+(vale?'Digite o que veio escrito em cada vale assinado.':'O saldo de cada cliente passa a ser o número contado.')+'</span></div>';
+    +'<b style="font-size:15px">'+(vale?'Lançar retorno dos vales':'Contagem nas lojas')+'</b>'
+    +'<span class="rh-sub">'+(vale?'Digite o que veio escrito em cada vale assinado.':'O saldo de cada loja passa a ser o número contado.')+'</span></div>';
   h+='<div class="tools">';
   if(vale){
     var cs=rcConvs();
@@ -13559,19 +13580,17 @@ function rcRenderLanc(box){
         return '<option value="'+esc(c.firestoreId)+'"'+(c.firestoreId===L.convId?' selected':'')+'>'+esc((c.nome||'sem nome')+' · '+dataBR(c.em)+(feitos?' · '+feitos+' lançado'+(feitos>1?'s':''):''))+'</option>'; }).join('')+'</select>';
   }
   h+='<label class="rh-sub">Data <input type="date" value="'+esc(L.data)+'" onchange="rcData(this.value)"></label>'
-    +'<div style="position:relative;flex:1;min-width:240px"><input type="text" id="rc-add" placeholder="+ Adicionar cliente'+(vale?' fora do carregamento':'')+' (digite o nome)" oninput="rcAddBusca(this.value)" value="'+esc(L.busca)+'" style="width:100%">'
+    +'<div style="position:relative;flex:1;min-width:240px"><input type="text" id="rc-add" placeholder="+ Adicionar loja'+(vale?' fora do carregamento':'')+' (nome, bairro ou rua)" oninput="rcAddBusca(this.value)" value="'+esc(L.busca)+'" style="width:100%">'
     +'<div id="rc-add-l" class="rc-add-l"></div></div></div>';
   if(vale && !rcConvs().length) h+='<div class="card" style="margin-bottom:12px">Nenhum carregamento salvo com o <b>Relatório de pedidos</b>. No Caixas Conversor, adicione o PDF do relatório de pedidos e salve a conversão (ou envie ao Produlog): ela aparece aqui. Também dá para adicionar os clientes um a um pelo campo acima.</div>';
-  if(!L.linhas.length){ box.innerHTML=h+'<div class="card empty">'+(vale?'Escolha o carregamento ou adicione clientes.':'Adicione os clientes contados pelo campo acima.')+'</div>'; return; }
+  if(!L.linhas.length){ box.innerHTML=h+'<div class="card empty">'+(vale?'Escolha o carregamento ou adicione clientes.':'Adicione as lojas contadas pelo campo acima.')+'</div>'; return; }
   h+='<div class="tw"><div class="tscroll"><table class="rc-lanc"><thead><tr>'+(vale?'<th>Seq.</th>':'')+'<th>Cliente</th><th class="r">Saldo antes</th>'
     +(vale?'<th class="r">Deixou</th><th class="r">Recolheu</th>':'<th class="r">Contado</th>')+'<th class="r">Saldo depois</th><th class="r">Giro</th></tr></thead><tbody>';
   L.linhas.forEach(function(r, i){
     var c=RC.cli[r.id], ja=vale?rcJaLancado(L.convId, r.id):null, trava=!!(ja||r.ok||L.salvando);
     var cli=c ? '<b>'+esc(rcNome(c))+'</b>'
-      : '<select class="rc-sel" onchange="rcLinCli('+i+',this.value)">'+rcOptsCli('', rcParecidos(r.nome))+'</select>';
-    var apR=vale?rcApCod(r.codCli):'';
-    if(!c && apR) cli='<div style="margin-bottom:4px"><b>'+esc(apR)+'</b></div>'+cli;
-    var sub=vale ? esc([rzNormNome(r.nome)!==rzNormNome(c?rcNome(c):apR)?r.nome:'', r.compl, r.pedidos.length?'ped. '+r.pedidos.join(', '):''].filter(Boolean).join(' · ')) : esc(c?(c.cidade||''):'');
+      : '<select class="rc-sel" onchange="rcLinCli('+i+',this.value)">'+rcOptsCli('', (r.cands||[]).concat(rcParecidos(r.nome)).filter(function(x,ix,a){ return a.indexOf(x)===ix; }).slice(0,12))+'</select>';
+    var sub=vale ? esc([rzNormNome(r.nome)!==rzNormNome(c?rcNome(c):'')?r.nome:'', r.compl, r.pedidos.length?'ped. '+r.pedidos.join(', '):''].filter(Boolean).join(' · ')) : esc(c?(c.cidade||''):'');
     if(c && vale && !ja && !r.ok) sub+=' <a href="#" class="rc-troca" onclick="event.preventDefault();rcLinCli('+i+',\'\')">trocar</a>';
     var st=ja?'<span class="pill p-ok">já lançado em '+dataBR(ja.data)+' ('+ja.deixou+' / '+ja.recolheu+')</span>':(r.ok?'<span class="pill p-ok">salvo</span>':(r.erro?'<span class="pill p-bad">'+esc(r.erro)+'</span>':''));
     h+='<tr'+(ja||r.ok?' class="rc-feito"':'')+'>'+(vale?'<td class="num">'+(r.seq<9999?r.seq:'—')+'</td>':'')
@@ -13592,10 +13611,10 @@ window.rcAddBusca=function(v, soPintar){
   var L=RC.lanc; if(!L) return; L.busca=v;
   var el=document.getElementById('rc-add-l'); if(!el) return;
   var b=rzNormNome(v); if(b.length<2){ el.innerHTML=''; el.style.display='none'; return; }
-  var l=Object.keys(RC.cli).filter(function(id){ var c=RC.cli[id]; return c.ativo!==false && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade].join(' ')).indexOf(b)>=0; })
+  var l=Object.keys(RC.cli).filter(function(id){ var c=RC.cli[id]; return c.ativo!==false && rzNormNome([rcNome(c),c.nome,c.erpNome,c.cidade,c.bairro,c.rua].join(' ')).indexOf(b)>=0; })
     .sort(function(a,b2){ return rcNome(RC.cli[a]).localeCompare(rcNome(RC.cli[b2]),'pt-BR'); }).slice(0,12);
   el.style.display='block';
-  el.innerHTML=l.length ? l.map(function(id){ var c=RC.cli[id]; return '<button onclick="rcAddCli(\''+esc(id)+'\')"><b>'+esc(rcNome(c))+'</b><span>'+esc([c.cidade,'saldo '+rcSaldo(c)].filter(Boolean).join(' · '))+'</span></button>'; }).join('')
+  el.innerHTML=l.length ? l.map(function(id){ var c=RC.cli[id]; return '<button onclick="rcAddCli(\''+esc(id)+'\')"><b>'+esc(rcNome(c))+'</b><span>'+esc([c.rua,c.cidade,'saldo '+rcSaldo(c)].filter(Boolean).join(' · '))+'</span></button>'; }).join('')
     : '<div class="rh-sub" style="padding:8px 10px">Nenhum cliente com esse nome.</div>';
 };
 window.rcAddCli=function(id){
@@ -13620,7 +13639,7 @@ window.rcSalvarLanc=function(){
   fila.reduce(function(p, r){
     return p.then(function(){
       var c=RC.cli[r.id], extra={};
-      if(vale && r.codCli && (c.codErp||[]).indexOf(r.codCli)<0) extra.codErp=(c.codErp||[]).concat([r.codCli]).slice(-10);
+      if(vale && r.codCli && (c.codErp||[]).map(rcCodN).indexOf(rcCodN(r.codCli))<0) extra.codErp=(c.codErp||[]).concat([String(r.codCli)]).slice(-10);
       var mov=vale ? { tipo:'entrega', data:L.data, deixou:rcInt(r.deixou), recolheu:rcInt(r.recolheu), convId:L.convId||'',
                        carregamento:r.carregamento||'', pedidos:(r.pedidos||[]).slice(0,30), obs:'' }
                    : { tipo:'contagem', data:L.data, saldoDepois:rcInt(r.contado), obs:'' };
@@ -13657,11 +13676,10 @@ function rcPendencias(){
 }
 /* saldo de caixas do cliente do pedido, para o vale */
 function rcNoVale(p){
-  var apCod=rcApCod(p.codCli);
-  if(!RC.lido) return apCod ? { nome:apCod, saldo:null, giro:null } : null;
-  var a=rcAchar(String(p.codCli||''), p.cliente||'', p.endereco||'');
-  if(!a.id) return apCod ? { nome:apCod, saldo:null, giro:null } : null;
-  var c=RC.cli[a.id]; return { nome:apCod||rcNome(c), saldo:rcSaldo(c), giro:rcGiro(c) };
+  if(!RC.lido) return null;
+  var a=rcAchar(String(p.codCli||''), p.cliente||'', [p.endereco, p.compl].filter(Boolean).join(' '));
+  if(!a.id) return null;
+  var c=RC.cli[a.id]; return { nome:rcNome(c), saldo:rcSaldo(c), giro:rcGiro(c) };
 }
 
 var ERR_LEIT={};
