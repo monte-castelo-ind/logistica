@@ -1,0 +1,77 @@
+#  Confere o app  ·  Monte Castelo
+#
+#  Para que serve: todo app da Monte Castelo se chama index.html e todos se
+#  parecem. Em 26/12/2026 o ProduLog foi publicado por engano dentro do repo da
+#  Logística e o app da frota ficou fora do ar. Esta verificação roda sozinha a
+#  cada publicacao e avisa por e-mail em menos de um minuto se o arquivo que
+#  subiu nao for o app deste repositorio.
+#
+#  IMPORTANTE: ela AVISA, nao impede. O GitHub Pages publica de qualquer jeito.
+#  O ganho e descobrir na hora, em vez de dias depois.
+#
+#  Para usar em outro app, mude SO as tres linhas do bloco "env" abaixo.
+#  Se um dia o titulo do app mudar de proposito, atualize TITULO aqui junto.
+
+name: Confere o app
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html']
+  workflow_dispatch:        # permite rodar na mao pelo botao do GitHub
+
+jobs:
+  confere:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Confere se o index.html e o app certo
+        env:
+          # ---- unica parte que muda de repositorio para repositorio ----
+          TITULO: 'Logística'    # precisa aparecer no <title> do index.html
+          PALAVRA: 'frota'       # palavra que so existe neste app (deixe vazio para nao checar)
+          MINIMO: '200000'       # tamanho minimo em bytes, para pegar arquivo truncado
+          # ---------------------------------------------------------------
+        run: |
+          set -u
+
+          if [ ! -f index.html ]; then
+            echo "::error::Nao existe index.html na raiz do repositorio."
+            exit 1
+          fi
+
+          TAM=$(wc -c < index.html)
+          echo "Tamanho: $TAM bytes"
+          if [ "$TAM" -lt "$MINIMO" ]; then
+            echo "::error::index.html tem so $TAM bytes (o minimo esperado e $MINIMO). Parece arquivo truncado ou pagina errada."
+            exit 1
+          fi
+
+          TIT=$(tr -d '\r' < index.html | tr '\n' ' ' \
+                | grep -o '<title>[^<]*</title>' | head -1 \
+                | sed -e 's/<title>//' -e 's|</title>||' -e 's/^ *//' -e 's/ *$//')
+          echo "Titulo encontrado: '$TIT'"
+
+          if [ -z "$TIT" ]; then
+            echo "::error::O arquivo nao tem <title>. Esperava um titulo com '$TITULO'."
+            exit 1
+          fi
+
+          case "$TIT" in
+            *"$TITULO"*) echo "Titulo confere." ;;
+            *)
+              echo "::error::APP ERRADO NESTE REPOSITORIO. Esperava um titulo com '$TITULO' e veio '$TIT'. Provavelmente o arquivo de outro app foi publicado aqui. Veja o historico do index.html e restaure a versao anterior."
+              exit 1 ;;
+          esac
+
+          if [ -n "$PALAVRA" ]; then
+            N=$(grep -o -i "$PALAVRA" index.html | wc -l)
+            echo "Ocorrencias de '$PALAVRA': $N"
+            if [ "$N" -eq 0 ]; then
+              echo "::error::O titulo confere, mas a palavra '$PALAVRA' nao aparece nenhuma vez no arquivo. Confira se nao subiu uma versao incompleta."
+              exit 1
+            fi
+          fi
+
+          echo "Tudo certo: este e o app deste repositorio."
