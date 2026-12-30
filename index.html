@@ -101,6 +101,40 @@ main{flex:1;min-width:0;padding:22px 26px 60px}
 h1{font-size:21px;font-weight:700;letter-spacing:-.4px}
 .h1sub{font-size:12px;color:var(--muted);margin-top:2px}
 .page{display:none}.page.on{display:block}
+/* Registro dos carregamentos (30/12/2026) */
+.rg-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.rg-tools input{max-width:320px}.rg-tools select{width:auto;min-width:170px}
+.rg-pill{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:600}
+.rg-pill.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.rg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.rg-k{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:13px 15px}
+.rg-k b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.rg-k span{color:var(--muted);font-size:12.5px}
+.rg-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:2px 0 12px}
+.rg-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.rg-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px 17px;margin-bottom:11px}
+.rg-ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.rg-ct{font-size:15.5px;font-weight:800}.rg-cs{color:var(--muted);font-size:12.5px;margin-top:2px}
+.rg-st{font-size:11.5px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.rg-st.ok{background:rgba(22,179,100,.15);color:var(--green)}.rg-st.and{background:rgba(255,106,19,.15);color:#ff8a45}
+.rg-st.so{background:var(--card-2);color:var(--muted)}.rg-st.bad{background:rgba(239,68,68,.14);color:var(--red)}
+.rg-tl{margin:12px 0 0 6px;border-left:2px solid var(--border);padding-left:16px}
+.rg-ev{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:5px 0;font-size:13.5px;align-items:baseline}
+.rg-ev:before{content:"";position:absolute;left:-22px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--muted);border:2px solid var(--card)}
+.rg-ev.L:before{background:#ff6a13}.rg-ev.P:before{background:#38bdf8}.rg-ev.F:before{background:var(--green)}.rg-ev.W:before{background:#eab308}
+.rg-hr{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px;white-space:nowrap;min-width:44px}
+.rg-who{color:var(--muted);font-size:12.5px;white-space:nowrap;text-align:right}
+.rg-tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-right:6px;letter-spacing:.03em}
+.rg-tag.L{background:rgba(255,106,19,.15);color:#ff8a45}.rg-tag.P{background:rgba(56,189,248,.15);color:#38bdf8}
+.rg-det{color:var(--muted);font-size:12.5px}
+.rg-warn{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.4);border-radius:7px;padding:1px 7px;color:#ca8a04;font-weight:700}
+html[data-theme="dark"] .rg-warn{color:#facc15}
+.rg-mais{background:none;border:none;color:#ff8a45;font-size:12.5px;font-weight:700;padding:6px 0 0 22px}
+.rg-nota{color:var(--muted);font-size:12px;margin:14px 2px 4px}
+@media (max-width:760px){
+  .rg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rg-ev{grid-template-columns:auto 1fr}.rg-who{grid-column:2;text-align:left;margin-top:-3px}
+  .rg-ch{flex-direction:column}.rg-tools input{max-width:none}
+}
 .grid{display:grid;gap:13px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 .card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;box-shadow:var(--shadow)}
@@ -1488,6 +1522,7 @@ main{overflow-x:clip}
     <button class="navbtn admin-only" data-p="territorios" onclick="nav('territorios')" style="display:none"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="lbl">Territórios</span></button>
     <div class="side-sec lbl">Ajustes</div>
     <button class="navbtn config-only" data-p="config" onclick="nav('config')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"/></svg></span><span class="lbl">Configurações</span></button>
+    <button class="navbtn gestao-only" data-p="registro" onclick="nav('registro')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10M9 10h10M9 16h6"/><circle cx="4.5" cy="4" r="1.3"/><circle cx="4.5" cy="10" r="1.3"/><circle cx="4.5" cy="16" r="1.3"/><path d="M18 15v3l2 1.5"/></svg></span><span class="lbl">Registro dos carregamentos</span></button>
     <button class="navbtn tab-cel" id="tab-mais" onclick="abrirMais()"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span><span class="lbl">Mais</span><span class="lab-m">Mais</span></button>
     <div class="side-foot">
       <div class="cobli-card cobli-only" style="display:none">
@@ -1937,6 +1972,9 @@ main{overflow-x:clip}
         <div id="cbe-msg" class="rh-sub" style="margin-top:8px;line-height:1.6"></div>
       </div>
     </div>
+    <div class="page" id="page-registro">
+      <div id="rgBox"></div>
+    </div>
     <div class="page" id="page-config">
       <div class="card caixas-only" style="max-width:860px;margin-bottom:14px">
         <div class="klabel">Pacotes por caixa</div>
@@ -2040,7 +2078,7 @@ var pagina='painel', sessaoEmail='', sessaoUid='', sessaoNome='', ehAdmin=false,
 var podeCadastrar=false, podeCaixas=false, podeConfig=false, podeCobli=false;
 /* Painel e Custos são telas de gestão: quem só lança manutenção não precisa
    ver o gasto da frota inteira. */
-var PAGINAS_GESTAO=['painel','frotaagora','custos','rotas','roteirizar','rotashist','escala'];
+var PAGINAS_GESTAO=['painel','frotaagora','custos','rotas','roteirizar','rotashist','escala','registro'];
 /* Janela dos números da aba Veículos e do detalhe do veículo. Estava 90 em
    seis lugares diferentes; agora sai de um só. */
 var JANELA_DIAS=30;
@@ -2070,6 +2108,7 @@ const TITLES={
   docs:['Documentos','IPVA, licenciamento, seguro, CNH'],
   caixas:['Caixas Conversor','O PDF do carregamento vira número de caixas'],
   retcx:['Retorno de caixas','Caixas plásticas em cada loja: giro, saldo e cobrança'],
+  registro:['Registro dos carregamentos','Quem fez o quê em cada carregamento: Caixas Conversor e bipagem no Produlog'],
   estoque:['Pneus e óleos','Estoque da oficina — o que tem em casa'],
   bomba:['Bomba de diesel','Tanque interno: entradas, abastecimentos e saldo'],
   custos:['Custos e consumo','R$/km, R$/litro e km/L por veículo'],
@@ -6044,7 +6083,7 @@ var MTOPO_GRUPOS=[
   { nome:'Frota', ps:['painel','veiculos','mov','chk','docs','estoque','bomba','custos'] },
   { nome:'Expedição', ps:['caixas','retcx','cobli'] },
   { nome:'Rotas', ps:['rotas','roteirizar','rotashist','escala','territorios'] },
-  { ps:['config'] }
+  { ps:['config','registro'] }
 ];
 function mtopoMontar(){
   var box=document.getElementById('mtopoNav'); if(!box || box.childElementCount) return;
@@ -6141,6 +6180,7 @@ function render(){
   else if(pagina==='docs') renderDocs();
   else if(pagina==='caixas') renderCaixas();
   else if(pagina==='retcx') renderRetCaixas();
+  else if(pagina==='registro') renderRegistro();
   else if(pagina==='estoque') renderEstoque();
   else if(pagina==='bomba') renderBomba();
   else if(pagina==='custos') renderCustos();
@@ -9627,6 +9667,8 @@ function cxLerArquivos(lista){
             cxRegistrarNovos(d);
             cxZerarMontagem();
             cxConvAberta=null;
+            cxLog('pdf', 'PDF lido: '+(d.tipo==='relpedidos'?'relatório de pedidos':d.tipo==='pedido'?'pedido avulso'+(d.numero?' '+d.numero:''):'carregamento'),
+                  file.name+' · '+d.itens.length+' itens', { carreg:(d.numero && d.tipo!=='pedido')?[String(d.numero)]:[] });
             render();
           });
         }).catch(function(e){
@@ -10141,6 +10183,7 @@ window.marcarNaoVai=function(cod){
     }
     if(!m){ alert('Informe o motivo — é ele que explica a falta para quem recebe.'); mi.focus(); return; }
     cxNaoVai[cod]={qtd:q, motivo:m};
+    cxLog('naovai', 'Marcou "não vai"', L.cod+' '+L.nome+' · '+q+' '+un+' · '+m);
     fechar();
     render();
   };
@@ -10149,7 +10192,10 @@ window.marcarNaoVai=function(cod){
 };
 
 window.desmarcarNaoVai=function(cod){
+  var v=cxNV(cod), R=cxCalcular(), nm='', i;
+  for(i=0;i<R.linhas.length;i++) if(R.linhas[i].cod===cod) nm=R.linhas[i].nome;
   delete cxNaoVai[cod];
+  cxLog('naovai', 'Tirou o "não vai"', cod+(nm?' '+nm:'')+(v && v.qtd?' · '+v.qtd:''));
   render();
 };
 
@@ -10176,7 +10222,7 @@ window.salvarConversao=function(){
     naoVai: cxLimpo(cxNaoVai),
     resumo: cxResumo(R)
   })
-  .then(function(){ alert('Conversão salva.'); })
+  .then(function(r){ cxLog('salvo', 'Conversão salva', '"'+nome+'"', { conv:r.id }); alert('Conversão salva.'); })
   .catch(function(e){
     console.error('caixas/salvarConversao:', e);
     alert('Não foi possível salvar: '+(e.code||'')+(e.message?'\n\n'+e.message:''));
@@ -10208,9 +10254,9 @@ window.apagarConversao=function(){
   for(i=0;i<cxSalvas.length;i++) if(cxSalvas[i].firestoreId===cxConvAberta) c=cxSalvas[i];
   var nome=(c && c.nome) ? c.nome : 'esta conversão';
   if(!confirm('Apagar "'+nome+'" das conversões salvas?\n\nO que está na tela continua — só sai do histórico.')) return;
-  var id=cxConvAberta;
+  var id=cxConvAberta, plId=(c && c.produlog && c.produlog.id)||'';
   deleteDoc(doc(dbC,'frotaCaixasConv',id))
-    .then(function(){ cxConvAberta=null; render(); })
+    .then(function(){ cxLog('apagou', 'Apagou a conversão salva', '"'+nome+'"', { conv:id, pl:plId }); cxConvAberta=null; render(); })
     .catch(function(e){
       console.error('caixas/apagarConversao:', e);
       alert('Não foi possível apagar: '+(e.code||e.message));
@@ -10248,6 +10294,33 @@ window.apagarConversao=function(){
    isso for fechado, este envio vai precisar de login no projeto de lá. */
 var cxEnviando=false;
 
+/* ===== REGISTRO DOS CARREGAMENTOS (30/12/2026) =====
+   Cada ação no Caixas Conversor vira um documento em frotaCaixasLog: PDF lido, conversão salva,
+   "não vai", caixa mista, envio e reenvio ao Produlog, conversão apagada. A regra só deixa criar
+   (nada se edita nem se apaga), então o histórico fica mesmo quando a conversão é apagada.
+   Ajustes › Registro dos carregamentos junta isso com o que já estava gravado antes. */
+function cxCarregNums(){
+  var n=[];
+  cxDocs.forEach(function(d){ var x=String(d.numero||''); if(x && d.tipo!=='pedido' && n.indexOf(x)<0) n.push(x); });
+  return n;
+}
+function cxLog(tipo, txt, det, extra){
+  if(!sessaoEmail) return;
+  var conv=cxConvAtual(), pl=conv && conv.produlog;
+  var d={ tipo:tipo, txt:String(txt||''), det:String(det||'').slice(0,300), em:agora(),
+          por:sessaoEmail, nome:sessaoNome||sessaoEmail, carreg:cxCarregNums(),
+          conv:cxConvAberta||'', pl:(pl && pl.id)||'' };
+  if(extra) Object.keys(extra).forEach(function(k){ if(extra[k]!=null) d[k]=extra[k]; });
+  addDoc(collection(dbC,'frotaCaixasLog'), d)
+    .then(function(r){
+      if(RG.lido){ d.id=r.id; RG.logs.unshift(d); if(pagina==='registro') renderRegistro(); }
+    })
+    .catch(function(e){
+      console.error('registro/cxLog:', e);
+      cxAviso('⚠ Esta ação não entrou no Registro dos carregamentos ('+((e && e.code)||'erro')+'). Avise a diretoria: falta publicar a regra frotaCaixasLog.');
+      if(pagina==='caixas') render();
+    });
+}
 function cxConvAtual(){
   if(!cxConvAberta) return null;
   for(var i=0;i<cxSalvas.length;i++) if(cxSalvas[i].firestoreId===cxConvAberta) return cxSalvas[i];
@@ -10481,7 +10554,11 @@ window.enviarProdulog=function(){
       .catch(function(e){ console.warn('caixas/produlog confirma:', e); });
   })
   .then(function(){
-    cxEnviando=false; render();
+    cxEnviando=false;
+    cxLog(pl?'reenvio':'envio', pl?'Reenviado ao Produlog':(ehNovo?'Enviado ao Produlog':'Enviado ao Produlog (juntou com o carregamento de mesmo nome)'),
+          nome+' · '+linhas.length+' produtos · '+pacotes+' pacotes'+(cxUltMisto?' · '+cxUltMisto.clientes+' clientes':''),
+          { pl:alvoId, conv:cxConvAberta||'' });
+    render();
     alert((ehNovo?'Carregamento criado':'Carregamento atualizado')+' no Produlog:\n\n'
         + nome+'\n'+linhas.length+(linhas.length===1?' produto · ':' produtos · ')+pacotes+' pacotes'
         + (cxUltMisto?'\n\n🥐 Salgados por cliente: '+cxUltMisto.clientes+' cliente(s) para conferir.\n📦 Pães no compilado.':''));
@@ -10495,6 +10572,246 @@ window.enviarProdulog=function(){
         + '\n\nNada foi duplicado: pode tentar de novo.');
   });
 };
+
+/* ===== Ajustes › Registro dos carregamentos (tela) ===== */
+var RG={ lido:false, lendo:false, erro:'', logs:[], convs:[], pls:{}, per:7, busca:'', pessoa:'', alerta:false, abertos:{}, lim:30, quando:null };
+function rgDesde(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-(RG.per-1)); return d; }
+function rgData(s){
+  if(!s) return null;
+  if(s instanceof Date) return s;
+  s=String(s);
+  var m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ,]+(\d{1,2}):(\d{2}))?/);
+  if(m) return new Date(+m[3], +m[2]-1, +m[1], +(m[4]||0), +(m[5]||0));
+  var d=new Date(s); return isNaN(d.getTime())?null:d;
+}
+function rgHora(d, ref){
+  if(!d) return '··';
+  var h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  if(ref && d.toDateString()===ref.toDateString()) return h;
+  return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+h;
+}
+function rgDia(d){ return d ? ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear() : ''; }
+function rgCarregar(){
+  if(RG.lendo) return;
+  RG.lendo=true; RG.erro=''; renderRegistro();
+  var desde=rgDesde().toISOString();
+  var pL=getDocs(query(collection(dbC,'frotaCaixasLog'), where('em','>=',desde), orderBy('em','desc'), limit(2000)))
+    .then(function(s){ var a=[]; s.forEach(function(x){ var d=x.data(); d.id=x.id; a.push(d); }); return a; })
+    .catch(function(e){
+      console.error('registro/logs:', e);
+      RG.erro='O histórico novo não abriu ('+((e && e.code)||'erro')+'): falta publicar a regra frotaCaixasLog. Abaixo, só o que já estava gravado.';
+      return [];
+    });
+  var pC=getDocs(query(collection(dbC,'frotaCaixasConv'), where('em','>=',desde), orderBy('em','desc'), limit(400)))
+    .then(function(s){ var a=[]; s.forEach(function(x){ var d=x.data(); d.firestoreId=x.id; a.push(d); }); return a; });
+  Promise.all([pL,pC]).then(function(r){
+    RG.logs=r[0]; RG.convs=r[1];
+    var ids={};
+    RG.convs.forEach(function(c){ if(c.produlog && c.produlog.id) ids[c.produlog.id]=1; });
+    RG.logs.forEach(function(l){ if(l.pl) ids[l.pl]=1; });
+    /* carregamento finalizado não muda mais: fica guardado entre uma abertura e outra */
+    var lst=Object.keys(ids).filter(function(id){ var p=RG.pls[id]; return !p || p.status!=='concluido'; });
+    var dbP=dbProdulog();
+    return Promise.all(lst.map(function(id){
+      return getDoc(doc(dbP,'pl_carregamentos',id))
+        .then(function(s){ RG.pls[id]=s.exists()?s.data():false; })
+        .catch(function(e){ console.warn('registro/produlog '+id+':', e); RG.pls[id]=null; });
+    }));
+  }).then(function(){
+    RG.lido=true; RG.lendo=false; RG.quando=new Date(); renderRegistro();
+  }).catch(function(e){
+    RG.lendo=false; console.error('registro/carregar:', e);
+    RG.erro='Não foi possível carregar o registro: '+((e && e.code)||(e && e.message)||'erro');
+    renderRegistro();
+  });
+}
+/* junta conversões, histórico e Produlog do mesmo carregamento (pelo id da conversão, do Produlog e pelo nº do carregamento) */
+function rgMontar(){
+  var G=[], porChave={};
+  function novo(){ var g={ ev:[], convs:[], plId:'', nums:[], logs:[], vivo:true }; G.push(g); return g; }
+  function juntar(a, b){
+    if(a===b) return a;
+    b.vivo=false;
+    b.convs.forEach(function(c){ if(a.convs.indexOf(c)<0) a.convs.push(c); });
+    b.logs.forEach(function(l){ a.logs.push(l); });
+    b.nums.forEach(function(n){ if(a.nums.indexOf(n)<0) a.nums.push(n); });
+    if(!a.plId) a.plId=b.plId;
+    Object.keys(porChave).forEach(function(k){ if(porChave[k]===b) porChave[k]=a; });
+    return a;
+  }
+  function grupo(chaves){
+    var g=null;
+    chaves.forEach(function(k){ if(porChave[k]) g=g?juntar(g,porChave[k]):porChave[k]; });
+    if(!g) g=novo();
+    chaves.forEach(function(k){ porChave[k]=g; });
+    return g;
+  }
+  function numsConv(c){
+    var n=[]; (c.docs||[]).forEach(function(d){ var x=String(d.numero||''); if(x && d.tipo!=='pedido' && n.indexOf(x)<0) n.push(x); });
+    return n;
+  }
+  RG.convs.forEach(function(c){
+    var ns=numsConv(c), ch=['cv:'+c.firestoreId];
+    if(c.produlog && c.produlog.id) ch.push('pl:'+c.produlog.id);
+    ns.forEach(function(n){ ch.push('cr:'+n); });
+    var g=grupo(ch); g.convs.push(c);
+    ns.forEach(function(n){ if(g.nums.indexOf(n)<0) g.nums.push(n); });
+    if(c.produlog && c.produlog.id && !g.plId) g.plId=c.produlog.id;
+  });
+  RG.logs.forEach(function(l){
+    var ch=[];
+    if(l.conv) ch.push('cv:'+l.conv);
+    if(l.pl) ch.push('pl:'+l.pl);
+    (l.carreg||[]).forEach(function(n){ ch.push('cr:'+n); });
+    if(!ch.length) ch.push('lg:'+l.id);
+    var g=grupo(ch); g.logs.push(l);
+    (l.carreg||[]).forEach(function(n){ if(g.nums.indexOf(n)<0) g.nums.push(n); });
+    if(l.pl && !g.plId) g.plId=l.pl;
+  });
+  G=G.filter(function(g){ return g.vivo; });
+  /* nomes: o histórico e o Produlog guardam o nome; a conversão antiga só o e-mail */
+  var nomes={}; nomes[sessaoEmail]=sessaoNome||sessaoEmail;
+  RG.logs.forEach(function(l){ if(l.por && l.nome) nomes[l.por]=l.nome; });
+  Object.keys(RG.pls).forEach(function(k){ var p=RG.pls[k], o=p && p.origemLogistica; if(o && o.enviadoPor && o.enviadoNome) nomes[o.enviadoPor]=o.enviadoNome; });
+  function quem(email){ return email ? (nomes[email] || String(email).split('@')[0]) : ''; }
+  G.forEach(function(g){
+    var ev=[], pl=g.plId ? RG.pls[g.plId] : undefined;
+    g.pl=pl;
+    g.logs.forEach(function(l){
+      ev.push({ em:rgData(l.em), f:'L', txt:l.txt, det:l.det, quem:l.nome||quem(l.por),
+                alerta:(l.tipo==='reenvio' || l.tipo==='apagou'), conv:l.conv, tipo:l.tipo });
+    });
+    g.convs.forEach(function(c){
+      var temLog=function(t){ return g.logs.some(function(l){ return l.conv===c.firestoreId && t.indexOf(l.tipo)>=0; }); };
+      var pr=c.produlog;
+      var dSalvo=rgData(c.em), dEnv=pr && rgData(pr.enviadoEm);
+      if(!temLog(['salvo','envio','reenvio']) && dSalvo && !(dEnv && Math.abs(dEnv-dSalvo)<120000))
+        ev.push({ em:dSalvo, f:'L', txt:'Conversão salva', det:'"'+(c.nome||'')+'"', quem:quem(c.por), antigo:true });
+      if(pr && dEnv && !temLog(['envio','reenvio']))
+        ev.push({ em:dEnv, f:'L', txt:'Enviado ao Produlog', det:(pr.nome||'')+' · último envio registrado', quem:quem(pr.enviadoPor), antigo:true });
+    });
+    if(pl===false) ev.push({ em:null, f:'P', txt:'Carregamento não existe mais no Produlog', det:'foi excluído lá', quem:'', alerta:true });
+    if(pl){
+      var conf=pl.conferidoPor||'';
+      var dIni=rgData(pl.iniciadoEm);
+      if(dIni) ev.push({ em:dIni, f:'P', txt:'Bipagem iniciada', det:'', quem:conf?'conferente '+conf:'' });
+      var peds=pl.pedidos||{}, ks=Object.keys(peds), nConc=0;
+      ks.forEach(function(k){
+        var p=peds[k]; if(p.status!=='concluido') return; nConc++;
+        ev.push({ em:rgData(p.concluidoEm), f:'P', txt:'Pedido '+(p.num||'')+' concluído', det:(p.cliente||''), quem:p.concluidoPor||'' });
+      });
+      g.nPed=ks.length; g.nConc=nConc;
+      var its=pl.itens||[], sol=0, bip=0, falta=[];
+      its.forEach(function(i){ var a=parseInt(i.qtdSolicitada)||0, b=parseInt(i.qtdBipada)||0; sol+=a; bip+=Math.min(a,b); if(b<a) falta.push(i.nome+' '+b+'/'+a); });
+      g.pct=sol;
+      if(pl.status==='concluido'){
+        if(falta.length) ev.push({ em:rgData(pl.concluidoEm), f:'P', txt:'Finalizado com falta', det:bip+' de '+sol+' pacotes · '+falta.slice(0,3).join(', ')+(falta.length>3?' e mais '+(falta.length-3):''), quem:conf, alerta:true });
+        else ev.push({ em:rgData(pl.concluidoEm), f:'P', txt:'Carregamento finalizado', det:bip+' de '+sol+' pacotes', quem:conf, fim:true });
+      }
+    }
+    ev.sort(function(a,b){ if(!a.em) return 1; if(!b.em) return -1; return a.em-b.em; });
+    g.ev=ev;
+    g.ult=null; ev.forEach(function(e){ if(e.em && (!g.ult || e.em>g.ult)) g.ult=e.em; });
+    g.ini=ev.length && ev[0].em ? ev[0].em : g.ult;
+    g.alerta=ev.some(function(e){ return e.alerta; });
+    var c0=g.convs[0];
+    g.titulo=(pl && pl.nome) || (c0 && c0.nome) || (g.nums.length ? 'Carregamento '+g.nums.join(' + ') : 'Pedidos avulsos');
+    if(g.nums.length && g.titulo.indexOf(g.nums[0])<0) g.titulo='Carregamento '+g.nums.join(' + ')+' · '+g.titulo;
+    var nPedConv=0; if(c0) (c0.docs||[]).forEach(function(d){ nPedConv+= d.tipo==='relpedidos' ? (d.pedidos||[]).length : (d.tipo==='pedido'?1:0); });
+    g.pedidos=nPedConv || g.nPed || 0;
+    g.caixas=c0 && c0.resumo ? c0.resumo.totalGeral : null;
+    if(pl===false) g.st=['bad','Excluído no Produlog'];
+    else if(pl && pl.status==='concluido') g.st=[g.alerta?'and':'ok', g.alerta?'⚠ Finalizado com alerta':'✅ Finalizado'];
+    else if(pl && pl.status==='conferindo') g.st=['and','📡 Em bipagem'+(g.nPed?' · '+g.nConc+'/'+g.nPed+' clientes':'')];
+    else if(pl) g.st=['so','📦 No Produlog, esperando bipagem'];
+    else if(g.logs.some(function(l){ return l.tipo==='apagou'; })) g.st=['bad','Conversão apagada'];
+    else g.st=['so','Só no Caixas Conversor'];
+    g.pessoas=[]; ev.forEach(function(e){ var q=String(e.quem||'').replace(/^conferente /,''); if(q && g.pessoas.indexOf(q)<0) g.pessoas.push(q); });
+    g.chave=(g.plId?'pl:'+g.plId:'')||(c0?'cv:'+c0.firestoreId:'')||('cr:'+g.nums.join('+'))||('lg:'+(g.logs[0]&&g.logs[0].id));
+  });
+  G.sort(function(a,b){ return (b.ult||0)-(a.ult||0); });
+  return G;
+}
+window.rgPer=function(n){ RG.per=n; RG.lim=30; rgCarregar(); };
+window.rgBusca=function(v){ RG.busca=v; RG.lim=30; renderRegistro(true); };
+window.rgPessoa=function(v){ RG.pessoa=v; RG.lim=30; renderRegistro(); };
+window.rgAlerta=function(){ RG.alerta=!RG.alerta; RG.lim=30; renderRegistro(); };
+window.rgAbrir=function(k){ RG.abertos[k]=!RG.abertos[k]; renderRegistro(); };
+window.rgMais=function(){ RG.lim+=30; renderRegistro(); };
+window.rgAtualizar=function(){ rgCarregar(); };
+function rgEvHtml(e, ref){
+  var cls=e.alerta?'W':(e.fim?'F':e.f);
+  var txt=e.alerta ? '<span class="rg-warn">⚠ '+esc(e.txt)+'</span>' : esc(e.txt);
+  return '<div class="rg-ev '+cls+'"><span class="rg-hr">'+rgHora(e.em, ref)+'</span>'
+    + '<span><span class="rg-tag '+e.f+'">'+(e.f==='L'?'LOGÍSTICA':'PRODULOG')+'</span>'+txt
+    + (e.det?' <span class="rg-det">'+esc(e.det)+'</span>':'')+'</span>'
+    + '<span class="rg-who">'+(e.quem?'👤 '+esc(e.quem):'')+'</span></div>';
+}
+function renderRegistro(soLista){
+  var box=document.getElementById('rgBox'); if(!box) return;
+  if(!RG.lido && !RG.lendo && !RG.erro){ rgCarregar(); return; }
+  var G=RG.lido ? rgMontar() : [];
+  var desde=rgDesde(), b=String(RG.busca||'').trim().toLowerCase();
+  var pessoas=[];
+  G=G.filter(function(g){ return !g.ult || g.ult>=desde; });
+  G.forEach(function(g){ g.pessoas.forEach(function(p){ if(pessoas.indexOf(p)<0) pessoas.push(p); }); });
+  pessoas.sort(function(a,c){ return a.localeCompare(c,'pt-BR'); });
+  var F=G.filter(function(g){
+    if(RG.pessoa && g.pessoas.indexOf(RG.pessoa)<0) return false;
+    if(b){
+      var t=(g.titulo+' '+g.nums.join(' ')+' '+g.pessoas.join(' ')+' '+g.ev.map(function(e){ return e.txt+' '+(e.det||''); }).join(' ')).toLowerCase();
+      if(t.indexOf(b)<0) return false;
+    }
+    return true;
+  });
+  var nFin=F.filter(function(g){ return g.pl && g.pl.status==='concluido'; }).length;
+  var nBip=F.filter(function(g){ return g.pl && g.pl.status==='conferindo'; }).length;
+  var nAl=F.filter(function(g){ return g.alerta; }).length, nTot=F.length;
+  if(RG.alerta) F=F.filter(function(g){ return g.alerta; });
+  var lista='';
+  if(RG.lendo && !RG.lido) lista='<div class="rg-nota">Carregando o registro…</div>';
+  else if(!F.length) lista='<div class="rg-card" style="color:var(--muted)">Nenhum carregamento '+(b||RG.pessoa||RG.alerta?'com esse filtro':'no período')+'.</div>';
+  else lista=F.slice(0,RG.lim).map(function(g){
+    var ref=g.ini, ev=g.ev, corpo;
+    if(ev.length>8 && !RG.abertos[g.chave])
+      corpo=ev.slice(0,4).map(function(e){ return rgEvHtml(e,ref); }).join('')
+        + '<button class="rg-mais" onclick="rgAbrir(\''+esc(g.chave)+'\')">Ver os '+(ev.length-7)+' registros do meio ▾</button>'
+        + ev.slice(-3).map(function(e){ return rgEvHtml(e,ref); }).join('');
+    else corpo=ev.map(function(e){ return rgEvHtml(e,ref); }).join('')
+        + (ev.length>8?'<button class="rg-mais" onclick="rgAbrir(\''+esc(g.chave)+'\')">Mostrar menos ▴</button>':'');
+    var sub=[rgDia(g.ini)];
+    if(g.pedidos) sub.push(g.pedidos+(g.pedidos===1?' pedido':' pedidos'));
+    if(g.caixas!=null) sub.push(g.caixas+' caixas');
+    if(g.pct) sub.push(g.pct.toLocaleString('pt-BR')+' pacotes');
+    return '<div class="rg-card"><div class="rg-ch"><div><div class="rg-ct">'+esc(g.titulo)+'</div><div class="rg-cs">'+esc(sub.filter(Boolean).join(' · '))+'</div></div>'
+      + '<span class="rg-st '+g.st[0]+'">'+esc(g.st[1])+'</span></div>'
+      + '<div class="rg-tl">'+(corpo||'<div class="rg-det">Sem registros.</div>')+'</div></div>';
+  }).join('') + (F.length>RG.lim?'<button class="btn" style="width:100%;margin-top:4px" onclick="rgMais()">Mostrar mais ('+(F.length-RG.lim)+')</button>':'');
+  if(soLista){
+    var l=document.getElementById('rgLista'); if(l){ l.innerHTML=lista; return; }
+  }
+  var per=function(n,t){ return '<button class="rg-pill'+(RG.per===n?' on':'')+'" onclick="rgPer('+n+')">'+t+'</button>'; };
+  box.innerHTML=
+    '<div class="rg-tools">'
+    + '<input type="search" placeholder="🔍 Buscar nº do carregamento, rota ou pessoa" value="'+esc(RG.busca)+'" oninput="rgBusca(this.value)">'
+    + per(1,'Hoje')+per(7,'Últimos 7 dias')+per(30,'30 dias')
+    + '<select onchange="rgPessoa(this.value)"><option value="">Todas as pessoas</option>'
+    +   pessoas.map(function(p){ return '<option'+(p===RG.pessoa?' selected':'')+'>'+esc(p)+'</option>'; }).join('')+'</select>'
+    + '<button class="rg-pill'+(RG.alerta?' on':'')+'" onclick="rgAlerta()">Só com alerta ⚠</button>'
+    + '<button class="rg-pill" onclick="rgAtualizar()"'+(RG.lendo?' disabled':'')+'>'+(RG.lendo?'Atualizando…':'↻ Atualizar')+'</button>'
+    + '</div>'
+    + (RG.erro?'<div class="alert a-bad" style="margin-bottom:12px">'+esc(RG.erro)+'</div>':'')
+    + '<div class="rg-kpis">'
+    +   '<div class="rg-k"><b>'+nTot+'</b><span>carregamentos no período</span></div>'
+    +   '<div class="rg-k"><b style="color:var(--green)">'+nFin+'</b><span>finalizados no Produlog</span></div>'
+    +   '<div class="rg-k"><b style="color:#ff8a45">'+nBip+'</b><span>em bipagem</span></div>'
+    +   '<div class="rg-k"><b style="color:#eab308">'+nAl+'</b><span>com alerta (reenvio, exclusão, finalizado com falta)</span></div>'
+    + '</div>'
+    + '<div class="rg-leg"><span><i style="background:#ff6a13"></i>Logística</span><span><i style="background:#38bdf8"></i>Produlog</span><span><i style="background:var(--green)"></i>Finalizado</span><span><i style="background:#eab308"></i>Alerta</span>'
+    +   (RG.quando?'<span style="margin-left:auto">atualizado às '+RG.quando.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span>':'')+'</div>'
+    + '<div id="rgLista">'+lista+'</div>'
+    + '<div class="rg-nota">O histórico completo (PDF lido, "não vai", caixa mista, reenvio, conversão apagada) começa em 30/12/2026. Antes disso aparece o que já estava gravado: quem salvou a conversão, o último envio ao Produlog e a bipagem.</div>';
+}
 
 function pintarSalvas(){
   var sel=document.getElementById('cx-salvas');
@@ -10641,8 +10958,10 @@ window.cxTirarResto=function(cod){
   render();
 };
 
+function cxMistaTxt(lst){ return (lst||[]).map(function(x){ return x.qtd+'× '+x.nome; }).join(', '); }
 window.cxFecharResto=function(){
   if(!cxManual.atual.length) return;
+  cxLog('mista', 'Fechou caixa mista', cxMistaTxt(cxManual.atual));
   cxManual.caixas.push(cxManual.atual);
   cxManual.atual=[];
   render();
@@ -10652,6 +10971,7 @@ window.cxReabrirResto=function(idx){
   idx=Number(idx);
   if(!cxManual.caixas[idx]) return;
   var volta=cxManual.caixas.splice(idx,1)[0];
+  cxLog('mista', 'Desmontou uma caixa mista', cxMistaTxt(volta));
   cxManual.atual=cxJuntarIguais(cxManual.atual.concat(volta));
   render();
 };
@@ -10659,6 +10979,7 @@ window.cxReabrirResto=function(idx){
 window.cxLimparResto=function(){
   if(!cxManual.caixas.length && !cxManual.atual.length) return;
   if(!confirm('Desmontar as caixas do resto?')) return;
+  cxLog('mista', 'Desmontou todas as caixas mistas', cxManual.caixas.length+' caixa(s)');
   cxZerarMontagem();
   render();
 };
